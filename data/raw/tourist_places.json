@@ -1,0 +1,566 @@
+{
+  "meta": {
+    "version": "1.0",
+    "total": 14,
+    "description": "Tourist places and nature spots dataset for BharatVerse"
+  },
+  "tourist_places": [
+    {
+      "id": "spiti_valley",
+      "name": "Spiti Valley",
+      "state_id": "himachal_pradesh",
+      "type": "High-Altitude Desert Valley",
+      "category": [
+        "Adventure",
+        "Buddhist Heritage",
+        "Himalayan"
+      ],
+      "coordinates": {
+        "lat": 32.2461,
+        "lng": 78.0339
+      },
+      "description": "A cold desert mountain valley in the Himalayas at 3,800m altitude — home to ancient Tibetan Buddhist monasteries (Key, Tabo), fossilised sea creatures, snow leopards, and one of the most dramatic landscapes on earth. The world at the roof of India.",
+      "best_time_to_visit": "June to September (road open); February (frozen river trek)",
+      "activities": [
+        "Monastery visits",
+        "Snow leopard spotting",
+        "Fossil hunting",
+        "Chandratal Lake camping",
+        "Frozen river trek"
+      ],
+      "nearest_airport": "Kullu-Manali Airport (200km)",
+      "travel_tips": [
+        "Permit required for Inner Line",
+        "Altitude sickness precaution essential",
+        "Limited ATMs/network",
+        "Carry extra cash and medicines"
+      ],
+      "hidden_gem": true,
+      "popularity_score": 9.2,
+      "tags": [
+        "adventure",
+        "Buddhist",
+        "high altitude",
+        "remote",
+        "monasteries",
+        "snow leopard"
+      ]
+    },
+    {
+      "id": "kasol",
+      "name": "Kasol & Kheerganga",
+      "state_id": "himachal_pradesh",
+      "type": "Riverside Village / Trek",
+      "category": [
+        "Adventure",
+        "Nature",
+        "Backpacker"
+      ],
+      "coordinates": {
+        "lat": 32.0083,
+        "lng": 77.3167
+      },
+      "description": "Kasol is a tiny Parvati Valley village that has become India's trekking capital — surrounded by pine forests, the Parvati River, and Israeli cafes. The 13km Kheerganga trek ends at natural hot water springs with Himalayan views.",
+      "best_time_to_visit": "March to June / September to November",
+      "activities": [
+        "Kheerganga trek",
+        "Camping",
+        "River crossing",
+        "Chalal village walk",
+        "Star-gazing"
+      ],
+      "nearest_airport": "Kullu-Manali Airport (75km)",
+      "travel_tips": [
+        "Register trek at Barshaini",
+        "Don't litter on trails",
+        "Extremely cold nights"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 8.8,
+      "tags": [
+        "trek",
+        "backpacker",
+        "river",
+        "hot springs",
+        "pine forests",
+        "youth travel"
+      ]
+    },
+    {
+      "id": "alleppey_backwaters",
+      "name": "Alleppey (Alappuzha) Backwaters",
+      "state_id": "kerala",
+      "type": "Backwater Network",
+      "category": [
+        "Nature",
+        "Unique Experience",
+        "Houseboat"
+      ],
+      "coordinates": {
+        "lat": 9.4981,
+        "lng": 76.3388
+      },
+      "description": "Venice of the East — 1,500 km of interconnected canals, lakes, and rivers where rice paddy fields meet the Arabian Sea. Overnight houseboat stays drifting past coconut trees, fishing nets, and villages untouched by roads.",
+      "best_time_to_visit": "September to March (Nehru Trophy Boat Race in August)",
+      "activities": [
+        "Houseboat stay",
+        "Snake boat race viewing",
+        "Village canoe tour",
+        "Coir factory visit",
+        "Sunrise kayaking"
+      ],
+      "nearest_airport": "Cochin International Airport (75km)",
+      "travel_tips": [
+        "Book houseboats 3 months ahead in peak season",
+        "Negotiate directly for better rates",
+        "The best experience is a full overnight stay"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 9.5,
+      "tags": [
+        "houseboat",
+        "canals",
+        "nature",
+        "sunset",
+        "boat race",
+        "coconut"
+      ]
+    },
+    {
+      "id": "munnar",
+      "name": "Munnar Tea Gardens",
+      "state_id": "kerala",
+      "type": "Hill Station / Tea Estates",
+      "category": [
+        "Nature",
+        "Adventure",
+        "Hill Station"
+      ],
+      "coordinates": {
+        "lat": 10.0889,
+        "lng": 77.0595
+      },
+      "description": "Perched at 1,600m in the Western Ghats, Munnar's endless rolling hills carpeted in emerald tea bushes is one of India's most iconic landscapes. Headquarters of Kanan Devan Hills — India's largest tea plantation.",
+      "best_time_to_visit": "September to May (avoid July-August peak monsoon)",
+      "activities": [
+        "Tea garden walk",
+        "Eravikulam National Park (Nilgiri Tahr)",
+        "Mattupetty Dam boat ride",
+        "Top Station viewpoint",
+        "Tata Tea Museum"
+      ],
+      "nearest_airport": "Cochin International Airport (110km)",
+      "travel_tips": [
+        "Hire a local guide for plantation walks",
+        "The road from Cochin is spectacular but winding"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 9.3,
+      "tags": [
+        "tea",
+        "green hills",
+        "misty",
+        "nature",
+        "cool climate",
+        "trekking"
+      ]
+    },
+    {
+      "id": "jaisalmer",
+      "name": "Jaisalmer (Golden City)",
+      "state_id": "rajasthan",
+      "type": "Living Fort City / Desert",
+      "category": [
+        "Heritage",
+        "Adventure",
+        "Desert"
+      ],
+      "coordinates": {
+        "lat": 26.9157,
+        "lng": 70.9083
+      },
+      "description": "A golden sandstone city rising from the Thar Desert — the living Jaisalmer Fort still has 4,000 inhabitants. Camel safaris into the Sam Sand Dunes, ornate havelis with intricate jaali latticework, and one of India's most romantic sunsets.",
+      "best_time_to_visit": "October to March (Desert Festival in February)",
+      "activities": [
+        "Camel safari at Sam Dunes",
+        "Jaisalmer Fort exploration",
+        "Patwon Ki Haveli visit",
+        "Gadisar Lake sunset",
+        "Desert camping under stars"
+      ],
+      "nearest_airport": "Jaisalmer Airport (15km, limited flights)",
+      "travel_tips": [
+        "Stay inside the living fort for atmosphere",
+        "Negotiate camel safari prices",
+        "Sunrise and sunset are magical in the dunes"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 9.4,
+      "tags": [
+        "desert",
+        "fort",
+        "camel",
+        "golden city",
+        "sunset",
+        "camping",
+        "remote"
+      ]
+    },
+    {
+      "id": "ranthambore",
+      "name": "Ranthambore Tiger Reserve",
+      "state_id": "rajasthan",
+      "type": "Wildlife Sanctuary / Tiger Reserve",
+      "category": [
+        "Wildlife",
+        "Nature",
+        "Adventure"
+      ],
+      "coordinates": {
+        "lat": 26.0173,
+        "lng": 76.5026
+      },
+      "description": "India's most famous tiger territory — a landscape of crumbling Mughal ruins, ancient lakes, and dense forest where Bengal tigers are frequently spotted in broad daylight. The juxtaposition of Ranthambore Fort ruins with tigers below is unique.",
+      "best_time_to_visit": "October to June (July-September: monsoon closure)",
+      "activities": [
+        "Tiger safari (Jeep/Canter)",
+        "Bird watching (300+ species)",
+        "Ranthambore Fort (UNESCO)",
+        "Padam Talao lake photography"
+      ],
+      "nearest_airport": "Jaipur Airport (180km)",
+      "travel_tips": [
+        "Book safaris 90 days in advance online",
+        "Zone 1-5 have most tiger sightings",
+        "Morning safaris are better than afternoon"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 9.2,
+      "tags": [
+        "tigers",
+        "wildlife",
+        "jungle",
+        "safari",
+        "photography",
+        "Mughal ruins"
+      ]
+    },
+    {
+      "id": "gurudongmar_lake",
+      "name": "Gurudongmar Lake",
+      "state_id": "sikkim",
+      "type": "High-Altitude Lake",
+      "category": [
+        "Nature",
+        "Spiritual",
+        "Adventure"
+      ],
+      "coordinates": {
+        "lat": 27.9786,
+        "lng": 88.7124
+      },
+      "description": "One of the highest lakes in the world at 17,800 ft — a sacred body of water for Sikhs, Buddhists, and Hindus. Half the lake reportedly stays unfrozen even in -40°C winters, believed to be blessed by Guru Nanak. The azure water against snow peaks is otherworldly.",
+      "best_time_to_visit": "May to June / October to November",
+      "activities": [
+        "Lake visit",
+        "Yak photography",
+        "Kanchenjunga views",
+        "North Sikkim circuit"
+      ],
+      "nearest_airport": "Bagdogra Airport (170km)",
+      "travel_tips": [
+        "Inner Line Permit required",
+        "Altitude sickness is real at 17,800 ft — acclimatise in Gangtok for 2 days",
+        "Only accessible by jeep/SUV"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 9.1,
+      "tags": [
+        "high altitude",
+        "sacred lake",
+        "Guru Nanak",
+        "blue water",
+        "remote",
+        "Kanchenjunga"
+      ]
+    },
+    {
+      "id": "living_root_bridges",
+      "name": "Living Root Bridges, Meghalaya",
+      "state_id": "meghalaya",
+      "type": "Natural Living Structure",
+      "category": [
+        "Nature",
+        "Adventure",
+        "Unique"
+      ],
+      "coordinates": {
+        "lat": 25.2637,
+        "lng": 91.8788
+      },
+      "description": "Bioengineering centuries before the term existed — the Khasi tribe trains rubber fig tree roots across rivers, creating bridges that grow stronger over time. The Double Decker Root Bridge at Nongriat requires 3,000 steps to reach but rewards with a living, breathing wonder.",
+      "best_time_to_visit": "September to May",
+      "activities": [
+        "Root bridge trek (3,000 steps)",
+        "Swimming in crystal pools",
+        "Mawlynnong cleanest village visit",
+        "Dawki crystal-clear river boat ride"
+      ],
+      "nearest_airport": "Shillong Airport (80km)",
+      "travel_tips": [
+        "Trek is strenuous — carry water and wear good shoes",
+        "Hire a local guide from Tyrna village",
+        "Stay overnight in Nongriat village"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 9.0,
+      "tags": [
+        "living bridges",
+        "trek",
+        "jungle",
+        "bioengineering",
+        "Khasi",
+        "unique",
+        "roots"
+      ]
+    },
+    {
+      "id": "kaziranga",
+      "name": "Kaziranga National Park",
+      "state_id": "assam",
+      "type": "National Park",
+      "category": [
+        "Wildlife",
+        "UNESCO World Heritage",
+        "Rhino"
+      ],
+      "coordinates": {
+        "lat": 26.5775,
+        "lng": 93.1711
+      },
+      "description": "The last stronghold of the Great One-Horned Rhinoceros — Kaziranga contains more rhinos than anywhere on earth (over 2,400). Two-thirds of the world's remaining population lives here. Elephants, tigers, and wild water buffalo roam the Brahmaputra floodplains.",
+      "best_time_to_visit": "November to April (Park closed May-October: floods)",
+      "activities": [
+        "Elephant safari (rhino territory)",
+        "Jeep safari",
+        "Bird watching (500+ species)",
+        "Brahmaputra river cruise",
+        "Tea garden visit"
+      ],
+      "nearest_airport": "Jorhat Airport (100km)",
+      "travel_tips": [
+        "Elephant safaris start at 5:30am — book in advance",
+        "Stay at Diphlu River Lodge for the best access",
+        "Binoculars essential"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 9.3,
+      "tags": [
+        "rhino",
+        "UNESCO",
+        "elephant safari",
+        "wildlife",
+        "floodplains",
+        "biodiversity"
+      ]
+    },
+    {
+      "id": "valley_of_flowers",
+      "name": "Valley of Flowers",
+      "state_id": "uttarakhand",
+      "type": "Alpine Meadow",
+      "category": [
+        "Nature",
+        "UNESCO World Heritage",
+        "Trek"
+      ],
+      "coordinates": {
+        "lat": 30.728,
+        "lng": 79.605
+      },
+      "description": "A high-altitude Himalayan valley that becomes a carpet of wildflowers from July to September — 300+ species including Himalayan Blue Poppy, Cobra Lily, and Marsh Marigold, covering 87 sq km at 11,000 ft. Called 'The Himalayan Garden of Eden' by Frank Smythe who named it in 1931.",
+      "best_time_to_visit": "July to September (flowers in bloom)",
+      "activities": [
+        "Valley trekking (4km through flowers)",
+        "Hemkund Sahib pilgrimage",
+        "Bird watching",
+        "Photography"
+      ],
+      "nearest_airport": "Jolly Grant Airport Dehradun (273km)",
+      "travel_tips": [
+        "5-day trek from Govindghat",
+        "No camping inside the valley",
+        "Hemkund Sahib at 15,200 ft requires fitness preparation"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 9.1,
+      "tags": [
+        "flowers",
+        "UNESCO",
+        "alpine",
+        "trek",
+        "Himalayan",
+        "paradise",
+        "seasonal"
+      ]
+    },
+    {
+      "id": "kanha_tiger_reserve",
+      "name": "Kanha Tiger Reserve",
+      "state_id": "madhya_pradesh",
+      "type": "Tiger Reserve / National Park",
+      "category": [
+        "Wildlife",
+        "Nature",
+        "Adventure"
+      ],
+      "coordinates": {
+        "lat": 22.27,
+        "lng": 80.6106
+      },
+      "description": "The inspiration for Rudyard Kipling's Jungle Book — a 940 sq km reserve of sal forests and meadows (maidans) in central India. India's most responsible wildlife tourism with excellent lodge infrastructure and regular tiger, barasingha (hard ground swamp deer), and wild dog sightings.",
+      "best_time_to_visit": "October to June (closed July-September)",
+      "activities": [
+        "Tiger safari",
+        "Barasingha viewing at Sondar meadow",
+        "Night stays at eco-lodges",
+        "Village interaction",
+        "Bird watching"
+      ],
+      "nearest_airport": "Jabalpur Airport (165km)",
+      "travel_tips": [
+        "Book safaris and lodges 3-4 months ahead in winter",
+        "Kanha zone has best tiger density",
+        "Sunrise safaris yield the most wildlife"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 9.2,
+      "tags": [
+        "tigers",
+        "jungle book",
+        "wildlife",
+        "barasingha",
+        "sal forest",
+        "photography"
+      ]
+    },
+    {
+      "id": "chilika_lake",
+      "name": "Chilika Lake",
+      "state_id": "odisha",
+      "type": "Lagoon / Wetland",
+      "category": [
+        "Nature",
+        "Wildlife",
+        "Boating"
+      ],
+      "coordinates": {
+        "lat": 19.7,
+        "lng": 85.3167
+      },
+      "description": "Asia's largest coastal lagoon and India's most important bird sanctuary — over a million migratory birds from Central Asia, the Himalayas, and Siberia winter here. Home to India's largest colony of Irrawaddy dolphins. Chilika's silver waters at dawn are surreal.",
+      "best_time_to_visit": "November to February (migratory birds peak)",
+      "activities": [
+        "Dolphin spotting boat ride",
+        "Bird watching at Nalabana Island",
+        "Kalijai Temple visit",
+        "Chilika Utsav (December festival)"
+      ],
+      "nearest_airport": "Bhubaneswar Airport (100km)",
+      "travel_tips": [
+        "Nalabana Island is restricted – enter only with guide",
+        "Dawn boat rides have best dolphin sightings",
+        "The lake has significant fishermen communities"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 8.9,
+      "tags": [
+        "birds",
+        "dolphins",
+        "lagoon",
+        "migratory",
+        "boat ride",
+        "Asia's largest"
+      ]
+    },
+    {
+      "id": "dudhsagar_falls",
+      "name": "Dudhsagar Falls",
+      "state_id": "goa",
+      "type": "Waterfall",
+      "category": [
+        "Nature",
+        "Adventure",
+        "Hidden Gem"
+      ],
+      "coordinates": {
+        "lat": 15.3142,
+        "lng": 74.3148
+      },
+      "description": "India's second-highest waterfall — a four-tiered cascade of white foam (Dudhsagar means 'Sea of Milk') plunging 310m off the Western Ghats, with a railway bridge crossing in front of it. The monsoon spectacle of the train crossing the falls is iconic.",
+      "best_time_to_visit": "June to December (peak monsoon = peak falls)",
+      "activities": [
+        "Jeep safari through Bhagwan Mahaveer Wildlife Sanctuary",
+        "Swimming in the pool below the falls",
+        "Train photography",
+        "Spice plantation visit nearby"
+      ],
+      "nearest_airport": "Goa International Airport (100km)",
+      "travel_tips": [
+        "Accessible only by 4WD jeep – no personal vehicles",
+        "Check train timings for the bridge photo",
+        "Monsoon is slippery – wear proper footwear"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 8.9,
+      "tags": [
+        "waterfall",
+        "train bridge",
+        "monsoon",
+        "jungle",
+        "swimming",
+        "iconic photo"
+      ]
+    },
+    {
+      "id": "rann_of_kutch",
+      "name": "Rann of Kutch",
+      "state_id": "gujarat",
+      "type": "Salt Desert",
+      "category": [
+        "Nature",
+        "Cultural",
+        "Unique Landscape"
+      ],
+      "coordinates": {
+        "lat": 23.8333,
+        "lng": 69.75
+      },
+      "description": "The world's largest salt desert — a stark white expanse that stretches to the horizon, especially magical under a full moon. In winter, flamingos turn parts of the Rann pink. The Kutchi people's embroidered textiles and handicrafts are extraordinary.",
+      "best_time_to_visit": "November to February (Rann Utsav festival)",
+      "activities": [
+        "Full moon walk on white salt",
+        "Flamingo viewing at Flamingo City",
+        "Kutchi handicraft village tour",
+        "Camel and horse safaris",
+        "Bhunga (circular hut) stay"
+      ],
+      "nearest_airport": "Bhuj Airport (80km)",
+      "travel_tips": [
+        "Book during Rann Utsav for cultural experience",
+        "Full moon nights are unmissable",
+        "Night temperatures can drop to 5°C"
+      ],
+      "hidden_gem": false,
+      "popularity_score": 9.3,
+      "tags": [
+        "salt desert",
+        "flamingos",
+        "full moon",
+        "handicrafts",
+        "white desert",
+        "unique"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — BharatVerse{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="dash-sidebar">
+    <div class="dash-profile">
+      <div class="dash-avatar">U</div>
+      <div style="font-family:var(--font-display);font-size:1.2rem;color:var(--ivory)">Explorer</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.25rem">Cultural Enthusiast</div>
+      <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);
+                  display:flex;justify-content:space-around;font-size:0.78rem;color:var(--text-muted)">
+        <div style="text-align:center">
+          <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold-light)">0</div>
+          <div>States</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold-light)">0</div>
+          <div>Saved</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold-light)">0</div>
+          <div>Reviews</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <div>
+      {% set nav = [
+        ('overview',   '🏠', 'Overview'),
+        ('history',    '🗺️', 'Recently Viewed'),
+        ('saved',      '🔖', 'Saved Places'),
+        ('vr',         '🕶️', 'VR History'),
+        ('interests',  '🎯', 'My Interests'),
+        ('reviews',    '📝', 'My Reviews'),
+      ] %}
+      {% for sec, icon, label in nav %}
+      <div class="dash-nav-item {% if loop.first %}active{% endif %}" data-section="{{ sec }}">
+        <span>{{ icon }}</span> {{ label }}
+      </div>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <!-- Main area -->
+  <main class="dash-main">
+
+    <!-- Overview -->
+    <div class="dash-section active" id="dash-overview">
+      <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--ivory);margin-bottom:1.5rem">
+        Welcome back, <em style="color:var(--gold-light)">Explorer</em>
+      </h2>
+      <div class="dash-grid">
+        {% for icon, label, val in [
+          ('🗺️','States Explored','0'),
+          ('🔖','Places Saved','0'),
+          ('📝','Reviews Written','0'),
+          ('🕶️','VR Experiences','0'),
+        ] %}
+        <div class="stat-card">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem">{{ icon }}</div>
+          <div class="stat-card-value">{{ val }}</div>
+          <div class="stat-card-label">{{ label }}</div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div style="margin-top:2rem;background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-lg);padding:2rem;text-align:center">
+        <div style="font-size:3rem;margin-bottom:0.75rem">🗺️</div>
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--ivory);margin-bottom:0.5rem">
+          Start Exploring India
+        </h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:1.5rem">
+          Click any state on the map to begin your cultural journey.
+          Your history, saves, and recommendations will appear here.
+        </p>
+        <a href="/" class="btn-primary">Go to Map</a>
+      </div>
+    </div>
+
+    <!-- Placeholder sections -->
+    {% for sec, icon, label in [
+      ('history','🗺️','Recently Viewed States'),
+      ('saved','🔖','Saved Places'),
+      ('vr','🕶️','VR History'),
+      ('interests','🎯','My Interests'),
+      ('reviews','📝','My Reviews'),
+    ] %}
+    <div class="dash-section" id="dash-{{ sec }}">
+      <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--ivory);margin-bottom:1.5rem">
+        {{ icon }} {{ label }}
+      </h2>
+      <div style="background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-lg);padding:2.5rem;text-align:center;color:var(--text-muted)">
+        <div style="font-size:2.5rem;margin-bottom:0.5rem">{{ icon }}</div>
+        <p>Nothing here yet. Start exploring!</p>
+        <a href="/" class="btn-secondary" style="display:inline-flex;margin-top:1rem">Explore India</a>
+      </div>
+    </div>
+    {% endfor %}
+
+  </main>
+</div>
+{% endblock %}

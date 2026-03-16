@@ -1,0 +1,442 @@
+{
+  "heritage": {
+    "states": [
+      [
+        "west_bengal",
+        "West Bengal"
+      ],
+      [
+        "uttarakhand",
+        "Uttarakhand"
+      ],
+      [
+        "uttar_pradesh",
+        "Uttar Pradesh"
+      ],
+      [
+        "tripura",
+        "Tripura"
+      ],
+      [
+        "telangana",
+        "Telangana"
+      ],
+      [
+        "tamil_nadu",
+        "Tamil Nadu"
+      ],
+      [
+        "sikkim",
+        "Sikkim"
+      ],
+      [
+        "rajasthan",
+        "Rajasthan"
+      ]
+    ],
+    "foods": [
+      [
+        "vada_pav",
+        "Vada Pav"
+      ],
+      [
+        "puran_poli",
+        "Puran Poli"
+      ],
+      [
+        "dal_baati_churma",
+        "Dal Baati Churma"
+      ],
+      [
+        "puttu_kadala",
+        "Puttu & Kadala Curry"
+      ],
+      [
+        "dosa",
+        "Masala Dosa"
+      ],
+      [
+        "hilsa_mustard",
+        "Shorshe Ilish (Hilsa in Mustard)"
+      ]
+    ],
+    "monuments": [
+      [
+        "konark_sun_temple",
+        "Konark Sun Temple"
+      ],
+      [
+        "varanasi_ghats",
+        "Varanasi Ghats"
+      ],
+      [
+        "taj_mahal",
+        "Taj Mahal"
+      ],
+      [
+        "agra_fort",
+        "Agra Fort"
+      ],
+      [
+        "amber_fort",
+        "Amber Fort (Amer)"
+      ],
+      [
+        "ajanta_caves",
+        "Ajanta Caves"
+      ]
+    ]
+  },
+  "foodie": {
+    "states": [
+      [
+        "west_bengal",
+        "West Bengal"
+      ],
+      [
+        "uttarakhand",
+        "Uttarakhand"
+      ],
+      [
+        "uttar_pradesh",
+        "Uttar Pradesh"
+      ],
+      [
+        "tripura",
+        "Tripura"
+      ],
+      [
+        "telangana",
+        "Telangana"
+      ],
+      [
+        "tamil_nadu",
+        "Tamil Nadu"
+      ],
+      [
+        "sikkim",
+        "Sikkim"
+      ],
+      [
+        "rajasthan",
+        "Rajasthan"
+      ]
+    ],
+    "foods": [
+      [
+        "butter_chicken",
+        "Murgh Makhani (Butter Chicken)"
+      ],
+      [
+        "hyderabadi_biryani",
+        "Hyderabadi Biryani"
+      ],
+      [
+        "kerala_sadhya",
+        "Kerala Sadhya"
+      ],
+      [
+        "dosa",
+        "Masala Dosa"
+      ],
+      [
+        "idli_sambar",
+        "Idli Sambar"
+      ],
+      [
+        "tunday_kebab",
+        "Tunday Kebab"
+      ]
+    ],
+    "monuments": [
+      [
+        "taj_mahal",
+        "Taj Mahal"
+      ],
+      [
+        "agra_fort",
+        "Agra Fort"
+      ],
+      [
+        "mehrangarh_fort",
+        "Mehrangarh Fort"
+      ],
+      [
+        "amber_fort",
+        "Amber Fort (Amer)"
+      ],
+      [
+        "ajanta_caves",
+        "Ajanta Caves"
+      ],
+      [
+        "ellora_caves",
+        "Ellora Caves"
+      ]
+    ]
+  },
+  "adventure": {
+    "states": [
+      [
+        "west_bengal",
+        "West Bengal"
+      ],
+      [
+        "uttarakhand",
+        "Uttarakhand"
+      ],
+      [
+        "uttar_pradesh",
+        "Uttar Pradesh"
+      ],
+      [
+        "tripura",
+        "Tripura"
+      ],
+      [
+        "telangana",
+        "Telangana"
+      ],
+      [
+        "tamil_nadu",
+        "Tamil Nadu"
+      ],
+      [
+        "sikkim",
+        "Sikkim"
+      ],
+      [
+        "rajasthan",
+        "Rajasthan"
+      ]
+    ],
+    "foods": [
+      [
+        "vada_pav",
+        "Vada Pav"
+      ],
+      [
+        "misal_pav",
+        "Misal Pav"
+      ],
+      [
+        "puran_poli",
+        "Puran Poli"
+      ],
+      [
+        "kolhapuri_chicken",
+        "Kolhapuri Chicken"
+      ],
+      [
+        "dal_baati_churma",
+        "Dal Baati Churma"
+      ],
+      [
+        "laal_maas",
+        "Laal Maas"
+      ]
+    ],
+    "monuments": [
+      [
+        "taj_mahal",
+        "Taj Mahal"
+      ],
+      [
+        "agra_fort",
+        "Agra Fort"
+      ],
+      [
+        "mehrangarh_fort",
+        "Mehrangarh Fort"
+      ],
+      [
+        "amber_fort",
+        "Amber Fort (Amer)"
+      ],
+      [
+        "ajanta_caves",
+        "Ajanta Caves"
+      ],
+      [
+        "ellora_caves",
+        "Ellora Caves"
+      ]
+    ]
+  },
+  "spiritual": {
+    "states": [
+      [
+        "west_bengal",
+        "West Bengal"
+      ],
+      [
+        "uttarakhand",
+        "Uttarakhand"
+      ],
+      [
+        "uttar_pradesh",
+        "Uttar Pradesh"
+      ],
+      [
+        "tripura",
+        "Tripura"
+      ],
+      [
+        "telangana",
+        "Telangana"
+      ],
+      [
+        "tamil_nadu",
+        "Tamil Nadu"
+      ],
+      [
+        "sikkim",
+        "Sikkim"
+      ],
+      [
+        "rajasthan",
+        "Rajasthan"
+      ]
+    ],
+    "foods": [
+      [
+        "dalma",
+        "Dalma"
+      ],
+      [
+        "vada_pav",
+        "Vada Pav"
+      ],
+      [
+        "misal_pav",
+        "Misal Pav"
+      ],
+      [
+        "puran_poli",
+        "Puran Poli"
+      ],
+      [
+        "kolhapuri_chicken",
+        "Kolhapuri Chicken"
+      ],
+      [
+        "dal_baati_churma",
+        "Dal Baati Churma"
+      ]
+    ],
+    "monuments": [
+      [
+        "varanasi_ghats",
+        "Varanasi Ghats"
+      ],
+      [
+        "golden_temple",
+        "Golden Temple (Harmandir Sahib)"
+      ],
+      [
+        "taj_mahal",
+        "Taj Mahal"
+      ],
+      [
+        "agra_fort",
+        "Agra Fort"
+      ],
+      [
+        "mehrangarh_fort",
+        "Mehrangarh Fort"
+      ],
+      [
+        "amber_fort",
+        "Amber Fort (Amer)"
+      ]
+    ]
+  },
+  "nature": {
+    "states": [
+      [
+        "west_bengal",
+        "West Bengal"
+      ],
+      [
+        "uttarakhand",
+        "Uttarakhand"
+      ],
+      [
+        "uttar_pradesh",
+        "Uttar Pradesh"
+      ],
+      [
+        "tripura",
+        "Tripura"
+      ],
+      [
+        "telangana",
+        "Telangana"
+      ],
+      [
+        "tamil_nadu",
+        "Tamil Nadu"
+      ],
+      [
+        "sikkim",
+        "Sikkim"
+      ],
+      [
+        "rajasthan",
+        "Rajasthan"
+      ]
+    ],
+    "foods": [
+      [
+        "vada_pav",
+        "Vada Pav"
+      ],
+      [
+        "misal_pav",
+        "Misal Pav"
+      ],
+      [
+        "puran_poli",
+        "Puran Poli"
+      ],
+      [
+        "kolhapuri_chicken",
+        "Kolhapuri Chicken"
+      ],
+      [
+        "dal_baati_churma",
+        "Dal Baati Churma"
+      ],
+      [
+        "laal_maas",
+        "Laal Maas"
+      ]
+    ],
+    "monuments": [
+      [
+        "taj_mahal",
+        "Taj Mahal"
+      ],
+      [
+        "agra_fort",
+        "Agra Fort"
+      ],
+      [
+        "mehrangarh_fort",
+        "Mehrangarh Fort"
+      ],
+      [
+        "amber_fort",
+        "Amber Fort (Amer)"
+      ],
+      [
+        "ajanta_caves",
+        "Ajanta Caves"
+      ],
+      [
+        "ellora_caves",
+        "Ellora Caves"
+      ]
+    ]
+  }
+}

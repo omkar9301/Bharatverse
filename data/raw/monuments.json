@@ -1,0 +1,766 @@
+{
+  "meta": {
+    "version": "1.0",
+    "total": 20,
+    "description": "Monuments, temples, forts and palaces dataset for BharatVerse"
+  },
+  "monuments": [
+    {
+      "id": "taj_mahal",
+      "name": "Taj Mahal",
+      "state_id": "uttar_pradesh",
+      "city": "Agra",
+      "type": "Mausoleum",
+      "category": [
+        "Mughal Architecture",
+        "UNESCO World Heritage",
+        "Wonder of World"
+      ],
+      "era": "1632–1653",
+      "dynasty": "Mughal",
+      "built_by": "Emperor Shah Jahan",
+      "coordinates": {
+        "lat": 27.1751,
+        "lng": 78.0421
+      },
+      "description": "The world's greatest monument to love — built by Mughal Emperor Shah Jahan in memory of his wife Mumtaz Mahal. Crafted from white Makrana marble with inlaid semi-precious stones, its symmetry and grandeur are unmatched.",
+      "historical_importance": "UNESCO World Heritage Site, one of the Seven Wonders of the World. 20,000 workers and 1,000 elephants were involved in construction over 21 years.",
+      "entry_fee": {
+        "indian": "₹50",
+        "foreign": "₹1,100",
+        "children_under_15": "Free"
+      },
+      "visiting_hours": "Sunrise to Sunset (Friday closed for non-Muslims)",
+      "best_time": "October to March; dawn for the best light",
+      "vr_available": true,
+      "popularity_score": 10.0,
+      "unesco": true,
+      "tags": [
+        "wonder",
+        "love",
+        "marble",
+        "mughal",
+        "iconic",
+        "sunrise"
+      ]
+    },
+    {
+      "id": "agra_fort",
+      "name": "Agra Fort",
+      "state_id": "uttar_pradesh",
+      "city": "Agra",
+      "type": "Fort",
+      "category": [
+        "Mughal Architecture",
+        "UNESCO World Heritage"
+      ],
+      "era": "1565–1573",
+      "dynasty": "Mughal",
+      "built_by": "Emperor Akbar",
+      "coordinates": {
+        "lat": 27.18,
+        "lng": 78.0219
+      },
+      "description": "The red sandstone fortress on the Yamuna — the seat of Mughal power for over a century. Shah Jahan spent his final years imprisoned here, gazing at the Taj Mahal from its marble balcony.",
+      "historical_importance": "UNESCO World Heritage Site. Served as the main residence of Mughal emperors. Contains Diwan-i-Khas, Diwan-i-Aam, Moti Masjid.",
+      "entry_fee": {
+        "indian": "₹40",
+        "foreign": "₹600"
+      },
+      "visiting_hours": "Sunrise to Sunset (daily)",
+      "best_time": "October to March",
+      "vr_available": true,
+      "popularity_score": 9.2,
+      "unesco": true,
+      "tags": [
+        "fort",
+        "mughal",
+        "red sandstone",
+        "river view",
+        "history"
+      ]
+    },
+    {
+      "id": "varanasi_ghats",
+      "name": "Varanasi Ghats",
+      "state_id": "uttar_pradesh",
+      "city": "Varanasi",
+      "type": "Ghats (Sacred Riverfront)",
+      "category": [
+        "Spiritual Heritage",
+        "Living Heritage"
+      ],
+      "era": "8th Century onwards",
+      "dynasty": "Various",
+      "built_by": "Maratha and other kingdoms",
+      "coordinates": {
+        "lat": 25.3176,
+        "lng": 83.013
+      },
+      "description": "The 84 ghats of Varanasi are the spiritual heart of India — stone steps descending to the holy Ganga where pilgrims bathe at dawn, bodies are cremated, sadhus meditate, and the nightly Ganga Aarti fills the air with fire, chants, and marigolds.",
+      "historical_importance": "Varanasi is one of the oldest continuously inhabited cities on earth (>3,000 years). The Dashashwamedh Ghat and Manikarnika Ghat (cremation) are the most sacred.",
+      "entry_fee": {
+        "indian": "Free (boats chargeable)",
+        "foreign": "Free"
+      },
+      "visiting_hours": "24 hours; dawn and evening Aarti are essential",
+      "best_time": "October to March; Dev Deepawali in November",
+      "vr_available": true,
+      "popularity_score": 9.8,
+      "unesco": false,
+      "tags": [
+        "sacred",
+        "ghats",
+        "ganga",
+        "cremation",
+        "aarti",
+        "spiritual",
+        "dawn"
+      ]
+    },
+    {
+      "id": "mehrangarh_fort",
+      "name": "Mehrangarh Fort",
+      "state_id": "rajasthan",
+      "city": "Jodhpur",
+      "type": "Fort",
+      "category": [
+        "Rajput Architecture",
+        "Museum"
+      ],
+      "era": "1459",
+      "dynasty": "Rathore Rajput",
+      "built_by": "Rao Jodha",
+      "coordinates": {
+        "lat": 26.298,
+        "lng": 73.017
+      },
+      "description": "Perched 400 ft above the Blue City of Jodhpur on a sheer rocky outcrop, Mehrangarh is one of India's largest and most imposing forts. Its seven gates, each commemorating a victory, and the museum housing royal artifacts and howdahs are extraordinary.",
+      "historical_importance": "Built in 1459 by Rao Jodha. The cannon-ball marks on Jai Pol gate are from a 19th-century battle. The museum holds one of India's finest collections of royal palanquins, arms, and textiles.",
+      "entry_fee": {
+        "indian": "₹100",
+        "foreign": "₹600"
+      },
+      "visiting_hours": "9am–5pm daily",
+      "best_time": "October to March",
+      "vr_available": true,
+      "popularity_score": 9.5,
+      "unesco": true,
+      "tags": [
+        "fort",
+        "rajput",
+        "blue city",
+        "museum",
+        "perched",
+        "imposing"
+      ]
+    },
+    {
+      "id": "hawa_mahal",
+      "name": "Hawa Mahal",
+      "state_id": "rajasthan",
+      "city": "Jaipur",
+      "type": "Palace",
+      "category": [
+        "Rajput Architecture",
+        "Unique Structure"
+      ],
+      "era": "1799",
+      "dynasty": "Kachwaha Rajput",
+      "built_by": "Maharaja Sawai Pratap Singh",
+      "coordinates": {
+        "lat": 26.9239,
+        "lng": 75.8267
+      },
+      "description": "The Palace of Winds — a five-storey pink sandstone facade with 953 intricately carved windows (jharokhas), designed to allow royal women to observe street life while remaining hidden behind the purdah. Its honeycomb lattice design also keeps the interior cool.",
+      "historical_importance": "An architectural marvel designed by Lal Chand Ustad in the form of Lord Krishna's crown. Only 1.5 feet deep at its thinnest part.",
+      "entry_fee": {
+        "indian": "₹50",
+        "foreign": "₹200"
+      },
+      "visiting_hours": "9am–5pm daily",
+      "best_time": "October to March; sunrise for best photography",
+      "vr_available": true,
+      "popularity_score": 9.3,
+      "unesco": false,
+      "tags": [
+        "palace",
+        "pink city",
+        "honeycomb",
+        "photography",
+        "iconic",
+        "jaipur"
+      ]
+    },
+    {
+      "id": "amber_fort",
+      "name": "Amber Fort (Amer)",
+      "state_id": "rajasthan",
+      "city": "Jaipur",
+      "type": "Fort-Palace",
+      "category": [
+        "Rajput Architecture",
+        "UNESCO World Heritage",
+        "Hill Fort"
+      ],
+      "era": "1592",
+      "dynasty": "Kachwaha Rajput",
+      "built_by": "Raja Man Singh I",
+      "coordinates": {
+        "lat": 26.9855,
+        "lng": 75.8513
+      },
+      "description": "A fusion of Hindu and Mughal architecture — Amber Fort rises from the Aravalli Hills above a lake, its Sheesh Mahal (Mirror Palace) covered in thousands of mirror fragments that create a constellation of stars from a single candle flame.",
+      "historical_importance": "UNESCO World Heritage Site (Hill Forts of Rajasthan). Sheesh Mahal is considered one of the finest examples of mirror work in Rajput architecture.",
+      "entry_fee": {
+        "indian": "₹100",
+        "foreign": "₹500"
+      },
+      "visiting_hours": "8am–5:30pm daily",
+      "best_time": "October to March; evening light show",
+      "vr_available": true,
+      "popularity_score": 9.4,
+      "unesco": true,
+      "tags": [
+        "fort",
+        "mirror palace",
+        "hilltop",
+        "elephant ride",
+        "UNESCO",
+        "reflection"
+      ]
+    },
+    {
+      "id": "ajanta_caves",
+      "name": "Ajanta Caves",
+      "state_id": "maharashtra",
+      "city": "Aurangabad",
+      "type": "Rock-Cut Caves",
+      "category": [
+        "Buddhist Architecture",
+        "UNESCO World Heritage",
+        "Ancient Art"
+      ],
+      "era": "2nd Century BCE – 6th Century CE",
+      "dynasty": "Satavahana / Vakataka",
+      "built_by": "Buddhist Monks",
+      "coordinates": {
+        "lat": 20.5519,
+        "lng": 75.7033
+      },
+      "description": "Carved entirely by hand from a horseshoe-shaped cliff, Ajanta's 30 caves contain the world's finest surviving ancient paintings. Buddha's life, Jataka tales, and scenes of ancient Indian society are depicted in vivid, sophisticated murals that inspired painters for centuries.",
+      "historical_importance": "UNESCO World Heritage Site. The paintings date from 2nd century BCE, making them among the oldest surviving Indian artworks. The caves were forgotten for 1,300 years until rediscovered by a British officer in 1819.",
+      "entry_fee": {
+        "indian": "₹40",
+        "foreign": "₹600"
+      },
+      "visiting_hours": "9am–5:30pm (Tuesday closed)",
+      "best_time": "November to February",
+      "vr_available": true,
+      "popularity_score": 9.4,
+      "unesco": true,
+      "tags": [
+        "caves",
+        "Buddhist",
+        "ancient paintings",
+        "UNESCO",
+        "rock-cut",
+        "forgotten city"
+      ]
+    },
+    {
+      "id": "ellora_caves",
+      "name": "Ellora Caves",
+      "state_id": "maharashtra",
+      "city": "Aurangabad",
+      "type": "Rock-Cut Caves",
+      "category": [
+        "Hindu / Buddhist / Jain Architecture",
+        "UNESCO World Heritage"
+      ],
+      "era": "6th–11th Century CE",
+      "dynasty": "Rashtrakuta / Chalukya",
+      "built_by": "Rashtrakuta Kings",
+      "coordinates": {
+        "lat": 20.0258,
+        "lng": 75.178
+      },
+      "description": "34 rock-cut temples of three religions — Buddhist, Hindu, and Jain — at one site, representing the religious tolerance of ancient India. Kailasa Temple (Cave 16) is the largest monolithic sculpture on earth, carved top-down from a single basalt cliff.",
+      "historical_importance": "UNESCO World Heritage Site. Kailasa Temple required removing 200,000 tonnes of rock and took over 100 years to build. Dedicated to Lord Shiva.",
+      "entry_fee": {
+        "indian": "₹40",
+        "foreign": "₹600"
+      },
+      "visiting_hours": "9am–5:30pm (Tuesday closed)",
+      "best_time": "November to February",
+      "vr_available": true,
+      "popularity_score": 9.6,
+      "unesco": true,
+      "tags": [
+        "caves",
+        "Kailasa",
+        "monolithic",
+        "UNESCO",
+        "three religions",
+        "carved"
+      ]
+    },
+    {
+      "id": "meenakshi_temple",
+      "name": "Meenakshi Amman Temple",
+      "state_id": "tamil_nadu",
+      "city": "Madurai",
+      "type": "Temple",
+      "category": [
+        "Dravidian Architecture",
+        "Living Temple",
+        "Hindu"
+      ],
+      "era": "6th Century CE (rebuilt 17th century)",
+      "dynasty": "Nayak",
+      "built_by": "King Thirumalai Nayak",
+      "coordinates": {
+        "lat": 9.9195,
+        "lng": 78.1193
+      },
+      "description": "One of India's greatest living temples — a 14-gopuram (gateway tower) complex covering 45 acres. Each tower is covered in thousands of painted stucco figures of gods and mythical creatures. The temple's 'Hall of Thousand Pillars' reverberates with sacred music.",
+      "historical_importance": "One of the most visited temples in India (30,000 visitors daily). The tallest gopuram (South Tower) stands 51.9 metres. The temple has its own shopping street inside.",
+      "entry_fee": {
+        "indian": "Free (₹50 for camera)",
+        "foreign": "Free"
+      },
+      "visiting_hours": "5am–12:30pm, 4pm–10pm daily",
+      "best_time": "October to March; Chithirai Festival in April",
+      "vr_available": true,
+      "popularity_score": 9.7,
+      "unesco": false,
+      "tags": [
+        "temple",
+        "Dravidian",
+        "gopuram",
+        "living temple",
+        "Madurai",
+        "colourful"
+      ]
+    },
+    {
+      "id": "mahabalipuram",
+      "name": "Shore Temple & Mahabalipuram",
+      "state_id": "tamil_nadu",
+      "city": "Mahabalipuram",
+      "type": "Temple Complex",
+      "category": [
+        "Pallava Architecture",
+        "UNESCO World Heritage",
+        "Coastal"
+      ],
+      "era": "7th–8th Century CE",
+      "dynasty": "Pallava",
+      "built_by": "King Narasimhavarman II",
+      "coordinates": {
+        "lat": 12.6269,
+        "lng": 80.1927
+      },
+      "description": "A UNESCO World Heritage coastal temple complex with granite shore temples that have faced the Bay of Bengal for 1,300 years. The Descent of the Ganges rock relief (carved on two giant boulders) is the largest open-air bas-relief in the world.",
+      "historical_importance": "UNESCO World Heritage Site. One of India's earliest stone temples. The 2004 tsunami briefly exposed ancient submerged structures believed to be the 'Seven Pagodas' described by early Chinese travelers.",
+      "entry_fee": {
+        "indian": "₹40",
+        "foreign": "₹600"
+      },
+      "visiting_hours": "6am–6pm daily",
+      "best_time": "November to February",
+      "vr_available": true,
+      "popularity_score": 9.1,
+      "unesco": true,
+      "tags": [
+        "coastal",
+        "UNESCO",
+        "Pallava",
+        "bas-relief",
+        "shore temple",
+        "ancient"
+      ]
+    },
+    {
+      "id": "somnath_temple",
+      "name": "Somnath Temple",
+      "state_id": "gujarat",
+      "city": "Veraval",
+      "type": "Temple",
+      "category": [
+        "Jyotirlinga",
+        "Hindu",
+        "Reconstructed Heritage"
+      ],
+      "era": "Ancient (current structure 1951)",
+      "dynasty": "Various",
+      "built_by": "Multiple Kings",
+      "coordinates": {
+        "lat": 20.888,
+        "lng": 70.4014
+      },
+      "description": "The first of the twelve Jyotirlingas (manifestations of Shiva) and the site of one of India's most dramatic historical narratives — destroyed 17 times and rebuilt each time. The current temple stands defiantly with the Arabian Sea on three sides.",
+      "historical_importance": "Looted by Mahmud of Ghazni in 1025 CE. The temple's resilience symbolises Hindu regeneration. Sardar Patel oversaw its reconstruction after independence.",
+      "entry_fee": {
+        "indian": "Free",
+        "foreign": "Free"
+      },
+      "visiting_hours": "6am–9:30pm daily",
+      "best_time": "October to March; Mahashivratri special",
+      "vr_available": false,
+      "popularity_score": 9.2,
+      "unesco": false,
+      "tags": [
+        "Jyotirlinga",
+        "Shiva",
+        "resilience",
+        "coastal",
+        "pilgrimage",
+        "rebuilt"
+      ]
+    },
+    {
+      "id": "hampi",
+      "name": "Hampi Ruins (Vijayanagara Empire)",
+      "state_id": "karnataka",
+      "city": "Hampi",
+      "type": "Ruined City",
+      "category": [
+        "Vijayanagara Architecture",
+        "UNESCO World Heritage",
+        "Ancient Capital"
+      ],
+      "era": "14th–16th Century CE",
+      "dynasty": "Vijayanagara Empire",
+      "built_by": "Krishnadevaraya and predecessors",
+      "coordinates": {
+        "lat": 15.335,
+        "lng": 76.46
+      },
+      "description": "The ruined capital of the Vijayanagara Empire — once the world's second-largest medieval city (500,000 people). Spread across 26 sq km of surreal boulder-strewn landscape, with hundreds of temples, markets, stables, and the iconic stone chariot of Vittala Temple.",
+      "historical_importance": "UNESCO World Heritage Site. At its peak in the 1500s, Hampi was richer than Rome. Destroyed in 1565 in the Battle of Talikota. The musical pillars of Vittala Temple each produce a different note when struck.",
+      "entry_fee": {
+        "indian": "₹40",
+        "foreign": "₹600"
+      },
+      "visiting_hours": "Sunrise to Sunset",
+      "best_time": "October to February",
+      "vr_available": true,
+      "popularity_score": 9.5,
+      "unesco": true,
+      "tags": [
+        "ruins",
+        "UNESCO",
+        "Vijayanagara",
+        "boulders",
+        "stone chariot",
+        "medieval city"
+      ]
+    },
+    {
+      "id": "mysore_palace",
+      "name": "Mysore Palace",
+      "state_id": "karnataka",
+      "city": "Mysore",
+      "type": "Palace",
+      "category": [
+        "Indo-Saracenic Architecture",
+        "Royal Palace"
+      ],
+      "era": "1897–1912 (current structure)",
+      "dynasty": "Wadiyar",
+      "built_by": "Maharaja Krishnaraja Wadiyar IV",
+      "coordinates": {
+        "lat": 12.3052,
+        "lng": 76.6552
+      },
+      "description": "India's second most visited monument after the Taj Mahal — an Indo-Saracenic architectural marvel with turquoise domes, painted halls, and golden thrones. On Sundays and during Dasara, 100,000 bulbs illuminate the palace in a breathtaking spectacle.",
+      "historical_importance": "The Wadiyar dynasty's official residence for over a century. The Darbar Hall contains golden thrones used during Dasara. The painted ceilings depict scenes from the royal durbar.",
+      "entry_fee": {
+        "indian": "₹70",
+        "foreign": "₹200"
+      },
+      "visiting_hours": "10am–5:30pm daily",
+      "best_time": "October; Dasara Festival illumination",
+      "vr_available": true,
+      "popularity_score": 9.4,
+      "unesco": false,
+      "tags": [
+        "palace",
+        "illumination",
+        "Dasara",
+        "royal",
+        "painted halls",
+        "golden throne"
+      ]
+    },
+    {
+      "id": "konark_sun_temple",
+      "name": "Konark Sun Temple",
+      "state_id": "odisha",
+      "city": "Konark",
+      "type": "Temple",
+      "category": [
+        "Kalinga Architecture",
+        "UNESCO World Heritage",
+        "Solar Heritage"
+      ],
+      "era": "1250 CE",
+      "dynasty": "Eastern Ganga",
+      "built_by": "King Narasimhadeva I",
+      "coordinates": {
+        "lat": 19.8876,
+        "lng": 86.0945
+      },
+      "description": "A 13th-century architectural marvel designed as a colossal chariot of the Sun God with 24 intricately carved wheels and 7 horses. The temple's erotic sculptures are as famous as its engineering. Called the Black Pagoda by ancient mariners for navigation.",
+      "historical_importance": "UNESCO World Heritage Site. The 24 wheels function as precise sundials — you can read the time accurate to the minute from the shadows cast by the spokes.",
+      "entry_fee": {
+        "indian": "₹40",
+        "foreign": "₹600"
+      },
+      "visiting_hours": "6am–8pm daily",
+      "best_time": "December (Konark Dance Festival); October to March",
+      "vr_available": true,
+      "popularity_score": 9.3,
+      "unesco": true,
+      "tags": [
+        "sundial",
+        "chariot",
+        "UNESCO",
+        "solar",
+        "Kalinga",
+        "erotic sculpture",
+        "nautical"
+      ]
+    },
+    {
+      "id": "khajuraho",
+      "name": "Khajuraho Temples",
+      "state_id": "madhya_pradesh",
+      "city": "Khajuraho",
+      "type": "Temple Complex",
+      "category": [
+        "Chandela Architecture",
+        "UNESCO World Heritage",
+        "Erotic Sculpture"
+      ],
+      "era": "950–1050 CE",
+      "dynasty": "Chandela Rajput",
+      "built_by": "Chandela Kings",
+      "coordinates": {
+        "lat": 24.8318,
+        "lng": 79.9199
+      },
+      "description": "85 temples originally (25 survive), covered in extraordinarily detailed carvings depicting every aspect of human life — spiritual, sensual, and everything in between. The Kandariya Mahadeva Temple rises 30m and has 900 carvings, including some of the world's finest erotic art.",
+      "historical_importance": "UNESCO World Heritage Site. The erotic sculptures are interpreted as Tantric representations, astronomical alignments, and teachings about the transition from earthly to divine love.",
+      "entry_fee": {
+        "indian": "₹40",
+        "foreign": "₹600"
+      },
+      "visiting_hours": "Sunrise to Sunset",
+      "best_time": "February (Dance Festival) / October to March",
+      "vr_available": true,
+      "popularity_score": 9.2,
+      "unesco": true,
+      "tags": [
+        "erotic sculpture",
+        "UNESCO",
+        "Chandela",
+        "temple",
+        "intricate carving",
+        "sensual"
+      ]
+    },
+    {
+      "id": "victoria_memorial",
+      "name": "Victoria Memorial",
+      "state_id": "west_bengal",
+      "city": "Kolkata",
+      "type": "Memorial Museum",
+      "category": [
+        "British Colonial",
+        "Museum",
+        "White Marble"
+      ],
+      "era": "1906–1921",
+      "dynasty": "British Colonial",
+      "built_by": "Lord Curzon / British India",
+      "coordinates": {
+        "lat": 22.5448,
+        "lng": 88.3426
+      },
+      "description": "The crown jewel of Kolkata — a magnificent white Makrana marble building combining Mughal and British Renaissance architecture, built to commemorate Queen Victoria's reign. Its gardens, museum, and the bronze Angel of Victory atop the dome dominate the Maidan.",
+      "historical_importance": "Contains 25 galleries with 28,000 artefacts from the British colonial period. The building took 15 years to construct using the same marble as the Taj Mahal.",
+      "entry_fee": {
+        "indian": "₹30",
+        "foreign": "₹500"
+      },
+      "visiting_hours": "10am–5pm (Monday closed); Garden: 5:30am–7pm",
+      "best_time": "October to March",
+      "vr_available": false,
+      "popularity_score": 9.0,
+      "unesco": false,
+      "tags": [
+        "colonial",
+        "marble",
+        "museum",
+        "Kolkata",
+        "British era",
+        "garden"
+      ]
+    },
+    {
+      "id": "mahabodhi_temple",
+      "name": "Mahabodhi Temple, Bodh Gaya",
+      "state_id": "bihar",
+      "city": "Bodh Gaya",
+      "type": "Temple",
+      "category": [
+        "Buddhist Architecture",
+        "UNESCO World Heritage",
+        "Pilgrimage"
+      ],
+      "era": "3rd Century BCE (current 5th–6th Century CE)",
+      "dynasty": "Maurya / Gupta",
+      "built_by": "Emperor Ashoka (original)",
+      "coordinates": {
+        "lat": 24.6961,
+        "lng": 84.9914
+      },
+      "description": "The most sacred Buddhist site on earth — the spot where Siddhartha Gautama attained enlightenment under the Bodhi tree. The 55-metre Mahabodhi Temple and its surrounding complex draw millions of Buddhist pilgrims annually from across Asia.",
+      "historical_importance": "UNESCO World Heritage Site. The Bodhi tree is a direct descendant of the original tree under which the Buddha attained enlightenment in 528 BCE. Ashoka's original temple base still survives.",
+      "entry_fee": {
+        "indian": "Free",
+        "foreign": "Free"
+      },
+      "visiting_hours": "5am–9pm daily",
+      "best_time": "October to March; Buddha Purnima",
+      "vr_available": true,
+      "popularity_score": 9.5,
+      "unesco": true,
+      "tags": [
+        "Buddhist",
+        "enlightenment",
+        "UNESCO",
+        "Bodhi tree",
+        "pilgrimage",
+        "sacred"
+      ]
+    },
+    {
+      "id": "charminar",
+      "name": "Charminar",
+      "state_id": "telangana",
+      "city": "Hyderabad",
+      "type": "Monument",
+      "category": [
+        "Indo-Islamic Architecture",
+        "City Landmark"
+      ],
+      "era": "1591",
+      "dynasty": "Qutb Shahi",
+      "built_by": "Sultan Muhammad Quli Qutb Shah",
+      "coordinates": {
+        "lat": 17.3616,
+        "lng": 78.4747
+      },
+      "description": "Hyderabad's defining icon — a triumphal arch with four minarets (char = four, minar = tower) built in 1591 to commemorate the end of a plague. The mosque on the top floor, the bazaars around it, and the laad bazaar (bangle market) are living heritage.",
+      "historical_importance": "Built to mark the founding of Hyderabad. The surrounding Charminar bazaar area is still one of India's busiest traditional markets, famous for pearls, bangles, and biryani.",
+      "entry_fee": {
+        "indian": "₹25",
+        "foreign": "₹300"
+      },
+      "visiting_hours": "9:30am–5:30pm daily",
+      "best_time": "October to February; Ramadan evenings are magical",
+      "vr_available": false,
+      "popularity_score": 9.3,
+      "unesco": false,
+      "tags": [
+        "icon",
+        "four towers",
+        "Qutb Shahi",
+        "bazaar",
+        "pearls",
+        "Hyderabad"
+      ]
+    },
+    {
+      "id": "golden_temple",
+      "name": "Golden Temple (Harmandir Sahib)",
+      "state_id": "punjab",
+      "city": "Amritsar",
+      "type": "Gurdwara (Sikh Temple)",
+      "category": [
+        "Sikh Architecture",
+        "Spiritual",
+        "Living Heritage"
+      ],
+      "era": "1577 (1604 completed)",
+      "dynasty": "Sikh Gurus",
+      "built_by": "Guru Arjan Dev Ji",
+      "coordinates": {
+        "lat": 31.62,
+        "lng": 74.8765
+      },
+      "description": "The holiest shrine in Sikhism and one of the world's most visited places of worship — a resplendent gold-clad temple in the centre of the sacred Amrit Sarovar (Pool of Immortality). Serves 100,000 free meals daily regardless of faith (Langar).",
+      "historical_importance": "The Guru Granth Sahib (Sikh scripture) is installed here. The temple's four doors face all directions, symbolising its openness to all. Attacked in 1984 (Operation Blue Star), rebuilt and stronger.",
+      "entry_fee": {
+        "indian": "Free",
+        "foreign": "Free"
+      },
+      "visiting_hours": "24 hours (always open)",
+      "best_time": "October to March; Baisakhi and Gurpurabs",
+      "vr_available": true,
+      "popularity_score": 9.9,
+      "unesco": false,
+      "tags": [
+        "gold",
+        "Sikh",
+        "free food",
+        "sacred pool",
+        "24 hours",
+        "pilgrimage",
+        "inclusive"
+      ]
+    },
+    {
+      "id": "hadimba_temple",
+      "name": "Hadimba Temple",
+      "state_id": "himachal_pradesh",
+      "city": "Manali",
+      "type": "Temple",
+      "category": [
+        "Himachali Architecture",
+        "Forest Temple",
+        "Pagoda Style"
+      ],
+      "era": "1553",
+      "dynasty": "Kullu Kingdom",
+      "built_by": "Maharaja Bahadur Singh",
+      "coordinates": {
+        "lat": 32.2396,
+        "lng": 77.1887
+      },
+      "description": "A unique wooden pagoda temple with a four-tiered roof emerging from a cedar forest — dedicated to Hadimba Devi, the wife of the Mahabharata's Bhima. The carved wooden doorway is an intricate masterpiece; the interior is a natural cave with a rock as the deity.",
+      "historical_importance": "One of India's few temples in which a natural rock formation is worshipped as the deity. The cedar wood carving on the four-tiered shikhara took over a year.",
+      "entry_fee": {
+        "indian": "Free",
+        "foreign": "Free"
+      },
+      "visiting_hours": "8am–6pm daily",
+      "best_time": "March to June / September to November",
+      "vr_available": false,
+      "popularity_score": 8.8,
+      "unesco": false,
+      "tags": [
+        "wooden",
+        "pagoda",
+        "forest",
+        "cedar",
+        "Manali",
+        "unique",
+        "cave deity"
+      ]
+    }
+  ]
+}

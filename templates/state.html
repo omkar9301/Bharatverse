@@ -1,0 +1,407 @@
+{% extends "base.html" %}
+{% block title %}{{ state.name }} — BharatVerse{% endblock %}
+{% block meta_desc %}Explore {{ state.name }}: festivals, food, monuments and tourist places. {{ state.description[:120] }}{% endblock %}
+
+{% block content %}
+<div data-state-id="{{ state.id }}">
+
+<!-- ══════════════════ STATE HERO ══════════════════ -->
+<section class="state-hero">
+  <div class="state-hero-bg"></div>
+  <div class="state-hero-inner">
+
+    <div class="state-breadcrumb">
+      <a href="/">Home</a>
+      <span>›</span>
+      <a href="/explore">Explore</a>
+      <span>›</span>
+      {{ state.name }}
+    </div>
+
+    <h1 class="state-name-display">
+      {{ state.name }}
+      <em>{{ state.region }} India</em>
+    </h1>
+
+    <div class="state-meta-row">
+      <span class="state-meta-item">
+        <span class="state-meta-icon">🏙️</span> {{ state.capital }}
+      </span>
+      <span class="state-meta-item">
+        <span class="state-meta-icon">🗣️</span>
+        {{ state.languages | join(', ') }}
+      </span>
+      <span class="state-meta-item">
+        <span class="state-meta-icon">📅</span>
+        {{ state.best_time_to_visit }}
+      </span>
+      <span class="state-meta-item">
+        <span class="state-meta-icon">🌡️</span>
+        {{ state.climate }}
+      </span>
+      {% if state.unesco_sites %}
+      <span class="state-meta-item">
+        <span class="state-meta-icon">🏆</span>
+        {{ state.unesco_sites | length }} UNESCO site{{ 's' if state.unesco_sites|length > 1 }}
+      </span>
+      {% endif %}
+    </div>
+
+    <div class="state-tags-row">
+      {% for tag in state.cultural_tags[:6] %}
+      <span class="state-tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+
+    <p style="max-width:700px;color:var(--text-secondary);font-size:0.95rem;line-height:1.75;margin-top:1.25rem">
+      {{ state.description }}
+    </p>
+
+    <!-- Sentiment bar -->
+    <div id="stateSentiment" style="max-width:500px;margin-top:1.5rem">
+      <div class="skeleton" style="height:50px;border-radius:8px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ QUICK STATS ══════════════════ -->
+<div style="max-width:1400px;margin:0 auto;padding:1.5rem 2rem;
+            display:flex;gap:1.25rem;overflow-x:auto">
+  {% set cats = [
+    ('🎊', 'Festivals',      state.category_counts.festivals),
+    ('🍛', 'Foods',          state.category_counts.foods),
+    ('🏛️', 'Monuments',      state.category_counts.monuments),
+    ('🌿', 'Tourist Places', state.category_counts.tourist_places),
+  ] %}
+  {% for icon, label, count in cats %}
+  <div style="background:var(--bg-card);border:1px solid var(--border);
+              border-radius:var(--radius-lg);padding:1rem 1.5rem;
+              flex-shrink:0;min-width:130px">
+    <div style="font-size:1.5rem">{{ icon }}</div>
+    <div style="font-family:var(--font-display);font-size:1.8rem;color:var(--gold-light);line-height:1">
+      {{ count }}
+    </div>
+    <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.15rem">{{ label }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- ══════════════════ CATEGORY TABS ══════════════════ -->
+<nav class="category-tabs">
+  <button class="cat-tab active" data-tab="overview">
+    🗺️ Overview
+  </button>
+  <button class="cat-tab" data-tab="festivals">
+    🎊 Festivals
+    {% if state.category_counts.festivals %}
+    <span class="cat-count">{{ state.category_counts.festivals }}</span>
+    {% endif %}
+  </button>
+  <button class="cat-tab" data-tab="food">
+    🍛 Food
+    {% if state.category_counts.foods %}
+    <span class="cat-count">{{ state.category_counts.foods }}</span>
+    {% endif %}
+  </button>
+  <button class="cat-tab" data-tab="monuments">
+    🏛️ Monuments
+    {% if state.category_counts.monuments %}
+    <span class="cat-count">{{ state.category_counts.monuments }}</span>
+    {% endif %}
+  </button>
+  <button class="cat-tab" data-tab="tourist">
+    🌿 Tourist Places
+    {% if state.category_counts.tourist_places %}
+    <span class="cat-count">{{ state.category_counts.tourist_places }}</span>
+    {% endif %}
+  </button>
+  <button class="cat-tab" data-tab="similar">
+    🔗 Similar States
+  </button>
+</nav>
+
+<!-- ══════════════ OVERVIEW PANEL ══════════════ -->
+<div class="category-panel active" id="panel-overview">
+  <div class="category-content">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--ivory);margin-bottom:1rem">
+          Famous For
+        </h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.6rem">
+          {% for item in state.known_for %}
+          <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--text-secondary)">
+            <span style="color:var(--saffron);font-size:0.6rem">●</span>
+            {{ item }}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      {% if state.unesco_sites %}
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--ivory);margin-bottom:1rem">
+          UNESCO World Heritage Sites
+        </h3>
+        {% for site in state.unesco_sites %}
+        <div style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;
+                    border-bottom:1px solid var(--border);font-size:0.88rem;color:var(--text-secondary)">
+          <span class="unesco-badge">UNESCO</span>
+          {{ site }}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+    </div>
+
+    <!-- State animal / bird / flower -->
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:2rem">
+      {% if state.state_animal %}
+      <div style="background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-md);padding:1rem 1.5rem;text-align:center">
+        <div style="font-size:1.5rem;margin-bottom:0.3rem">🦁</div>
+        <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em">State Animal</div>
+        <div style="font-size:0.9rem;color:var(--ivory);margin-top:0.15rem">{{ state.state_animal }}</div>
+      </div>
+      {% endif %}
+      {% if state.state_bird %}
+      <div style="background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-md);padding:1rem 1.5rem;text-align:center">
+        <div style="font-size:1.5rem;margin-bottom:0.3rem">🦜</div>
+        <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em">State Bird</div>
+        <div style="font-size:0.9rem;color:var(--ivory);margin-top:0.15rem">{{ state.state_bird }}</div>
+      </div>
+      {% endif %}
+      {% if state.state_flower %}
+      <div style="background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-md);padding:1rem 1.5rem;text-align:center">
+        <div style="font-size:1.5rem;margin-bottom:0.3rem">🌺</div>
+        <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em">State Flower</div>
+        <div style="font-size:0.9rem;color:var(--ivory);margin-top:0.15rem">{{ state.state_flower }}</div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ FESTIVALS PANEL ══════════════ -->
+<div class="category-panel" id="panel-festivals">
+  <div class="category-content">
+    {% if state.categories.festivals %}
+    <div class="items-grid">
+      {% for festival in state.categories.festivals %}
+      <div class="card">
+        <div class="card-img-placeholder">🎊</div>
+        <div class="card-body">
+          <div class="card-tag">{{ festival.type }}</div>
+          <div class="card-title">{{ festival.name }}</div>
+          <div class="card-sub">
+            📅 {{ festival.month }} &nbsp;·&nbsp; {{ festival.duration_days }} days
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.6rem;line-height:1.55">
+            {{ festival.significance[:140] }}…
+          </p>
+          {% if festival.rituals %}
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:0.75rem">
+            {% for ritual in festival.rituals[:3] %}
+            <span style="font-size:0.65rem;padding:2px 7px;background:var(--saffron-dim);
+                          color:var(--saffron);border-radius:4px">{{ ritual }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% if festival.unesco_recognized %}
+          <div style="margin-top:0.6rem">
+            <span class="unesco-badge">UNESCO Recognized</span>
+          </div>
+          {% endif %}
+        </div>
+        <div class="card-footer">
+          <span class="card-score">⭐ {{ festival.popularity_score }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p style="color:var(--text-muted);padding:2rem 0">No festival data yet for {{ state.name }}.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ══════════════ FOOD PANEL ══════════════ -->
+<div class="category-panel" id="panel-food">
+  <div class="category-content">
+    {% if state.categories.foods %}
+    <div class="items-grid">
+      {% for food in state.categories.foods %}
+      <div class="card" onclick="window.location='/api/states/food/{{ food.id }}'">
+        <div class="card-img-placeholder">🍛</div>
+        <div class="card-body">
+          <div class="food-badges">
+            {% if food.is_vegetarian %}
+            <span class="badge badge-veg">Veg</span>
+            {% else %}
+            <span class="badge badge-nonveg">Non-Veg</span>
+            {% endif %}
+            {% if 'Spicy' in food.spice_level or 'spicy' in food.spice_level %}
+            <span class="badge badge-spicy">{{ food.spice_level }}</span>
+            {% endif %}
+          </div>
+          <div class="card-title">{{ food.name }}</div>
+          <div class="card-sub">{{ food.type }} · {{ food.price_range }}</div>
+          <p style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.6rem;line-height:1.55">
+            {{ food.description[:120] }}…
+          </p>
+          {% if food.best_places %}
+          <div style="margin-top:0.6rem;font-size:0.75rem;color:var(--text-muted)">
+            📍 {{ food.best_places[0] }}
+          </div>
+          {% endif %}
+        </div>
+        <div class="card-footer">
+          <span class="card-score">⭐ {{ food.popularity_score }}</span>
+          <span style="font-size:0.75rem;color:var(--text-muted)">{{ food.meal_time | join(' / ') if food.meal_time }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p style="color:var(--text-muted);padding:2rem 0">No food data yet for {{ state.name }}.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ══════════════ MONUMENTS PANEL ══════════════ -->
+<div class="category-panel" id="panel-monuments">
+  <div class="category-content">
+    {% if state.categories.monuments %}
+    <div class="items-grid">
+      {% for mon in state.categories.monuments %}
+      <div class="card">
+        <div class="card-img-placeholder">🏛️</div>
+        <div class="card-body">
+          <div class="monument-era">{{ mon.dynasty }} · {{ mon.era }}</div>
+          <div class="card-title">{{ mon.name }}</div>
+          <div class="card-sub">{{ mon.type }} · {{ mon.city }}</div>
+          <p style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.6rem;line-height:1.55">
+            {{ mon.description[:130] }}…
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.75rem">
+            {% if mon.unesco %}<span class="unesco-badge">UNESCO</span>{% endif %}
+            {% if mon.vr_available %}<span class="vr-badge">🕶️ VR Available</span>{% endif %}
+          </div>
+          {% if mon.entry_fee %}
+          <div style="margin-top:0.6rem;font-size:0.75rem;color:var(--text-muted)">
+            🎟️ Indians: {{ mon.entry_fee.indian }}
+            {% if mon.entry_fee.foreign %} · Foreign: {{ mon.entry_fee.foreign }}{% endif %}
+          </div>
+          {% endif %}
+        </div>
+        <div class="card-footer">
+          <span class="card-score">⭐ {{ mon.popularity_score }}</span>
+          {% if mon.vr_available %}
+          <button onclick="event.stopPropagation();alert('VR viewer coming in Phase 5!')"
+                  style="font-size:0.72rem;padding:4px 10px;background:rgba(99,102,241,0.15);
+                          border:1px solid rgba(99,102,241,0.3);color:#a5b4fc;border-radius:6px;cursor:pointer">
+            View in VR
+          </button>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p style="color:var(--text-muted);padding:2rem 0">No monument data yet for {{ state.name }}.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ══════════════ TOURIST PANEL ══════════════ -->
+<div class="category-panel" id="panel-tourist">
+  <div class="category-content">
+    {% if state.categories.tourist_places %}
+    <div class="items-grid">
+      {% for place in state.categories.tourist_places %}
+      <div class="card">
+        <div class="card-img-placeholder">🌿</div>
+        <div class="card-body">
+          <div class="card-tag">{{ place.type }}</div>
+          <div class="card-title">{{ place.name }}</div>
+          <div class="card-sub">📅 Best time: {{ place.best_time_to_visit }}</div>
+          <p style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.6rem;line-height:1.55">
+            {{ place.description[:130] }}…
+          </p>
+          {% if place.activities %}
+          <div style="margin-top:0.6rem;font-size:0.75rem;color:var(--text-muted)">
+            🎯 {{ place.activities[:2] | join(' · ') }}
+          </div>
+          {% endif %}
+          {% if place.hidden_gem %}
+          <span style="display:inline-block;margin-top:0.5rem;font-size:0.68rem;
+                        padding:2px 8px;background:rgba(212,168,67,0.12);
+                        border:1px solid var(--border-gold);color:var(--gold-light);border-radius:4px">
+            💎 Hidden Gem
+          </span>
+          {% endif %}
+        </div>
+        <div class="card-footer">
+          <span class="card-score">⭐ {{ place.popularity_score }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p style="color:var(--text-muted);padding:2rem 0">No tourist place data yet for {{ state.name }}.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ══════════════ SIMILAR STATES PANEL ══════════════ -->
+<div class="category-panel" id="panel-similar">
+  <div class="category-content">
+    {% if recommendations.similar_states %}
+    <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--ivory);margin-bottom:1.5rem">
+      States Similar to {{ state.name }}
+    </h3>
+    <div class="items-grid">
+      {% for s in recommendations.similar_states %}
+      <div class="card" onclick="window.location='/state/{{ s.id }}'">
+        <div class="card-img-placeholder">{{ BV_emoji(s.id) if BV_emoji else '🗺️' }}</div>
+        <div class="card-body">
+          <div class="card-title">{{ s.name }}</div>
+          <div class="card-sub">Similarity: {{ (s.similarity * 100)|int }}%</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if recommendations.top_foods %}
+    <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--ivory);margin:2rem 0 1rem">
+      Top Foods from {{ state.name }}
+    </h3>
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+      {% for food in recommendations.top_foods %}
+      <div style="background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-md);padding:0.75rem 1.1rem;font-size:0.85rem;color:var(--ivory)">
+        🍛 {{ food.name }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+</div><!-- end data-state-id -->
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Load sentiment for this state
+  BV.loadSentiment('{{ state.id }}', 'state', 'stateSentiment');
+
+  // Set chatbot context
+  document.body.dataset.stateId = '{{ state.id }}';
+</script>
+{% endblock %}

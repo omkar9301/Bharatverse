@@ -1,0 +1,57 @@
+# BharatVerse - Unified Requirements
+# Covers: Phase 1 (Dataset), Phase 2 (ML Training),
+#         Phase 3 (Flask Backend), Phase 4 (Frontend)
+#
+# Install: pip install -r requirements.txt
+# Python : 3.9 / 3.10 / 3.11 (recommended: 3.10)
+
+
+# Core Data and ML (Phase 1 + 2)
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+scipy>=1.10.0
+joblib>=1.3.0
+
+
+# NLP and Sentiment (Phase 2 + 3)
+nltk>=3.8.0
+vaderSentiment>=3.3.2
+
+
+# Deep Learning and Embeddings (Phase 2 + 3)
+torch>=2.0.0
+transformers>=4.35.0
+sentence-transformers>=2.6.0
+
+
+# Vector Search / RAG (Phase 2 + 3)
+faiss-cpu>=1.7.4
+# If you have an Nvidia GPU, comment the line above and use this:
+# faiss-gpu>=1.7.4
+
+
+# Flask Backend (Phase 3 + 4)
+flask>=3.0.0
+flask-cors>=4.0.0
+python-dotenv>=1.0.0
+
+
+# HTTP client for LLM API calls (Phase 3)
+requests>=2.31.0
+
+
+# Optional LLM SDKs - uncomment whichever you use
+# openai>=1.0.0
+# google-generativeai>=0.3.0
+
+
+# Utilities
+tqdm>=4.65.0
+colorama>=0.4.6
+
+
+# Production server - waitress works on Windows, Mac and Linux
+waitress>=3.0.0
+# On Mac or Linux you can use gunicorn instead:
+# gunicorn>=21.0.0

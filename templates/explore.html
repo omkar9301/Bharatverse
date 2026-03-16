@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Explore India — BharatVerse{% endblock %}
+
+{% block content %}
+<div class="explore-header">
+  <div class="section-eyebrow">All States</div>
+  <h1 class="section-title" style="font-size:clamp(2.5rem,4vw,4rem)">
+    Discover <em>Every State</em>
+  </h1>
+  <p style="color:var(--text-secondary);margin-top:0.75rem;max-width:500px">
+    28 states, 8 union territories — click any to explore its culture, food, and heritage.
+  </p>
+
+  <!-- Filter strip -->
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1.5rem" id="regionFilters">
+    <button class="interest-pill active" data-region="all" onclick="filterRegion(this,'all')">
+      All Regions
+    </button>
+    {% set regions = ['North', 'South', 'East', 'West', 'Central', 'North-East', 'North-West'] %}
+    {% for r in regions %}
+    <button class="interest-pill" data-region="{{ r }}" onclick="filterRegion(this,'{{ r }}')">
+      {{ r }}
+    </button>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="explore-grid" id="exploreGrid">
+  {% for state in trending %}
+  <div class="card state-card reveal"
+       data-region="{{ state.region }}"
+       onclick="window.location='/state/{{ state.id }}'">
+    <div class="card-img-placeholder" style="font-size:3.5rem">
+      <!-- Emoji per state via JS -->
+      <span data-state-id="{{ state.id }}"></span>
+    </div>
+    <div class="card-body">
+      <div class="card-tag">{{ state.region }}</div>
+      <div class="card-title">{{ state.name }}</div>
+      <div class="card-sub">
+        {% for item in state.known_for[:2] %}{{ item }}{% if not loop.last %} · {% endif %}{% endfor %}
+      </div>
+    </div>
+    <div class="card-footer">
+      <div style="display:flex;flex-wrap:wrap;gap:4px">
+        {% for tag in state.tags[:3] %}
+        <span style="font-size:0.65rem;padding:2px 6px;background:var(--ivory-dim);
+                      color:var(--ivory-muted);border-radius:4px">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Populate emojis
+document.querySelectorAll('[data-state-id]').forEach(el => {
+  el.textContent = BV.stateEmoji(el.dataset.stateId);
+});
+
+// Region filter
+function filterRegion(btn, region) {
+  document.querySelectorAll('#regionFilters .interest-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.state-card').forEach(card => {
+    const match = region === 'all' || card.dataset.region === region;
+    card.style.display = match ? '' : 'none';
+  });
+}
+
+// Search param pre-fill
+const urlQ = new URLSearchParams(window.location.search).get('q');
+if (urlQ && document.getElementById('globalSearch')) {
+  document.getElementById('globalSearch').value = urlQ;
+}
+</script>
+{% endblock %}

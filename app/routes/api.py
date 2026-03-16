@@ -1,0 +1,206 @@
+"""
+BharatVerse — app/routes/api.py
+General REST API endpoints.
+
+GET  /api/search?q=<query>
+GET  /api/trending
+GET  /api/recommend/interest?tag=<interest>
+GET  /api/recommend/personalized
+POST /api/sentiment
+POST /api/review
+GET  /api/health
+"""
+
+from flask import Blueprint, jsonify, request, current_app
+from app.services import (data_service, recommendation_service as rec_svc,
+                           sentiment_service as sent_svc)
+
+api_bp = Blueprint("api", __name__)
+
+
+def _ok(data, status=200):
+    return jsonify({"success": True,  "data": data}), status
+
+def _err(msg, status=400):
+    return jsonify({"success": False, "error": msg}), status
+
+
+# ── Health check ──────────────────────────────────────────────────────────────
+@api_bp.route("/health")
+def health():
+    ml = current_app.ml
+    return _ok({
+        "status":   "ok",
+        "models": {
+            "sentiment":    ml.sentiment_ready,
+            "recommender":  ml.recommender_ready,
+            "rag":          ml.rag_ready,
+        },
+        "data": {
+            "states":    len(ml.states_data    or {}),
+            "foods":     len(ml.foods_data     or {}),
+            "monuments": len(ml.monuments_data or {}),
+            "festivals": len(ml.festivals_data or {}),
+        }
+    })
+
+
+# ── Search ─────────────────────────────────────────────────────────────────────
+@api_bp.route("/search")
+def search():
+    q = request.args.get("q", "").strip()
+    if not q:
+        return _err("Query parameter 'q' is required")
+    if len(q) < 2:
+        return _err("Query too short (min 2 characters)")
+    limit  = min(int(request.args.get("limit", 10)), 50)
+    result = data_service.search(q, current_app.ml, limit=limit)
+    return _ok(result)
+
+
+# ── Trending ───────────────────────────────────────────────────────────────────
+@api_bp.route("/trending")
+def trending():
+    top_n  = min(int(request.args.get("n", 8)), 20)
+    result = rec_svc.trending(current_app.ml, top_n=top_n)
+    return _ok(result)
+
+
+# ── Interest-based recommendation ─────────────────────────────────────────────
+@api_bp.route("/recommend/interest")
+def recommend_by_interest():
+    tag = request.args.get("tag", "").lower().strip()
+    valid = ["heritage", "foodie", "adventure", "spiritual", "nature"]
+    if tag not in valid:
+        return _err(f"Invalid tag. Choose from: {valid}")
+    result = rec_svc.by_interest(tag, current_app.ml)
+    return _ok(result)
+
+
+# ── Personalized recommendation ────────────────────────────────────────────────
+@api_bp.route("/recommend/personalized", methods=["POST"])
+def recommend_personalized():
+    body           = request.get_json(silent=True) or {}
+    user_interests = body.get("interests", [])
+    viewed_states  = body.get("viewed_states", [])
+    top_n          = min(int(body.get("top_n", 5)), 10)
+
+    if not isinstance(user_interests, list):
+        return _err("'interests' must be a list")
+
+    result = rec_svc.personalized(user_interests, viewed_states, current_app.ml, top_n=top_n)
+    return _ok(result)
+
+
+# ── Similar items ──────────────────────────────────────────────────────────────
+@api_bp.route("/recommend/similar")
+def recommend_similar():
+    entity_type = request.args.get("type", "").lower()
+    entity_id   = request.args.get("id",   "").lower().strip()
+    top_n       = min(int(request.args.get("n", 4)), 10)
+    ml          = current_app.ml
+
+    if not entity_type or not entity_id:
+        return _err("Both 'type' and 'id' query params are required")
+
+    dispatch = {
+        "state":          lambda: rec_svc.similar_states(entity_id, ml, top_n),
+        "food":           lambda: rec_svc.similar_foods(entity_id, ml, top_n),
+        "monument":       lambda: rec_svc.similar_monuments(entity_id, ml, top_n),
+        "tourist_place":  lambda: rec_svc.similar_tourist_places(entity_id, ml, top_n),
+    }
+    fn = dispatch.get(entity_type)
+    if not fn:
+        return _err(f"Invalid type. Choose from: {list(dispatch.keys())}")
+
+    return _ok({"entity_type": entity_type, "entity_id": entity_id, "similar": fn()})
+
+
+# ── Sentiment analysis ────────────────────────────────────────────────────────
+@api_bp.route("/sentiment", methods=["POST"])
+def analyze_sentiment():
+    body = request.get_json(silent=True) or {}
+    text = body.get("text", "").strip()
+
+    if not text:
+        return _err("'text' field is required")
+    if len(text) > 5000:
+        return _err("Text too long (max 5000 characters)")
+
+    result = sent_svc.analyze(text, current_app.ml)
+    return _ok(result)
+
+
+# ── Batch sentiment ───────────────────────────────────────────────────────────
+@api_bp.route("/sentiment/batch", methods=["POST"])
+def batch_sentiment():
+    body    = request.get_json(silent=True) or {}
+    reviews = body.get("reviews", [])
+
+    if not isinstance(reviews, list) or len(reviews) == 0:
+        return _err("'reviews' must be a non-empty list")
+    if len(reviews) > 100:
+        return _err("Max 100 reviews per batch")
+
+    result = sent_svc.batch_analyze(reviews, current_app.ml)
+    return _ok(result)
+
+
+# ── Submit review ─────────────────────────────────────────────────────────────
+@api_bp.route("/review", methods=["POST"])
+def submit_review():
+    """
+    Accept a user review, run sentiment analysis, return the enriched review.
+    In Phase 5, this also saves to MongoDB.
+    """
+    body = request.get_json(silent=True) or {}
+    required = ["entity_id", "entity_type", "review_text", "rating"]
+    for field in required:
+        if field not in body:
+            return _err(f"Missing required field: '{field}'")
+
+    rating = int(body["rating"])
+    if not (1 <= rating <= 5):
+        return _err("Rating must be between 1 and 5")
+
+    sentiment = sent_svc.analyze(body["review_text"], current_app.ml)
+
+    review_doc = {
+        "entity_id":    body["entity_id"],
+        "entity_type":  body["entity_type"],
+        "review_text":  body["review_text"],
+        "rating":       rating,
+        "sentiment":    sentiment,
+        "reviewer_name": body.get("reviewer_name", "Anonymous"),
+        "status":       "saved"
+    }
+    # TODO Phase 5: save to MongoDB
+    return _ok(review_doc, status=201)
+
+
+# ── Suggest (autocomplete) ────────────────────────────────────────────────────
+@api_bp.route("/suggest")
+def suggest():
+    """Autocomplete suggestions for the search bar."""
+    q  = request.args.get("q", "").lower().strip()
+    if len(q) < 2:
+        return _ok([])
+
+    ml   = current_app.ml
+    hits = []
+
+    for s in ml.states_data.values():
+        if q in s["name"].lower():
+            hits.append({"label": s["name"], "type": "state", "id": s["id"]})
+
+    for f in ml.foods_data.values():
+        if q in f["name"].lower():
+            hits.append({"label": f["name"], "type": "food",
+                         "id": f["id"], "state": f.get("state_id","")})
+
+    for m in ml.monuments_data.values():
+        if q in m["name"].lower():
+            hits.append({"label": m["name"], "type": "monument",
+                         "id": m["id"], "state": m.get("state_id","")})
+
+    return _ok(hits[:12])

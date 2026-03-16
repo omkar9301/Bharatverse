@@ -1,0 +1,259 @@
+{
+  "maharashtra": {
+    "festivals": [
+      "ganesh_chaturthi",
+      "gudi_padwa",
+      "lavani_festival"
+    ],
+    "foods": [
+      "vada_pav",
+      "misal_pav",
+      "puran_poli",
+      "kolhapuri_chicken"
+    ],
+    "monuments": [
+      "ajanta_caves",
+      "ellora_caves"
+    ],
+    "tourist_places": []
+  },
+  "rajasthan": {
+    "festivals": [
+      "pushkar_fair",
+      "desert_festival",
+      "teej"
+    ],
+    "foods": [
+      "dal_baati_churma",
+      "laal_maas",
+      "pyaaz_kachori"
+    ],
+    "monuments": [
+      "mehrangarh_fort",
+      "hawa_mahal",
+      "amber_fort"
+    ],
+    "tourist_places": [
+      "jaisalmer",
+      "ranthambore"
+    ]
+  },
+  "kerala": {
+    "festivals": [
+      "onam",
+      "thrissur_pooram",
+      "vishu"
+    ],
+    "foods": [
+      "kerala_sadhya",
+      "fish_molee",
+      "puttu_kadala"
+    ],
+    "monuments": [],
+    "tourist_places": [
+      "alleppey_backwaters",
+      "munnar"
+    ]
+  },
+  "tamil_nadu": {
+    "festivals": [
+      "pongal",
+      "chithirai_festival"
+    ],
+    "foods": [
+      "chettinad_chicken",
+      "idli_sambar",
+      "dosa"
+    ],
+    "monuments": [
+      "meenakshi_temple",
+      "mahabalipuram"
+    ],
+    "tourist_places": []
+  },
+  "gujarat": {
+    "festivals": [
+      "navratri_garba",
+      "rann_utsav"
+    ],
+    "foods": [
+      "dhokla",
+      "thepla"
+    ],
+    "monuments": [
+      "somnath_temple"
+    ],
+    "tourist_places": [
+      "rann_of_kutch"
+    ]
+  },
+  "west_bengal": {
+    "festivals": [
+      "durga_puja",
+      "poila_boishakh"
+    ],
+    "foods": [
+      "hilsa_mustard",
+      "mishti_doi"
+    ],
+    "monuments": [
+      "victoria_memorial"
+    ],
+    "tourist_places": []
+  },
+  "uttar_pradesh": {
+    "festivals": [
+      "kumbh_mela",
+      "dev_deepawali"
+    ],
+    "foods": [
+      "lucknowi_biryani",
+      "tunday_kebab"
+    ],
+    "monuments": [
+      "taj_mahal",
+      "agra_fort",
+      "varanasi_ghats"
+    ],
+    "tourist_places": []
+  },
+  "punjab": {
+    "festivals": [
+      "baisakhi"
+    ],
+    "foods": [
+      "butter_chicken",
+      "amritsari_kulcha"
+    ],
+    "monuments": [
+      "golden_temple"
+    ],
+    "tourist_places": []
+  },
+  "assam": {
+    "festivals": [
+      "bihu"
+    ],
+    "foods": [
+      "duck_banana_flower"
+    ],
+    "monuments": [],
+    "tourist_places": [
+      "kaziranga"
+    ]
+  },
+  "karnataka": {
+    "festivals": [
+      "mysore_dasara"
+    ],
+    "foods": [
+      "bisi_bele_bath"
+    ],
+    "monuments": [
+      "hampi",
+      "mysore_palace"
+    ],
+    "tourist_places": []
+  },
+  "odisha": {
+    "festivals": [
+      "rath_yatra"
+    ],
+    "foods": [
+      "dalma"
+    ],
+    "monuments": [
+      "konark_sun_temple"
+    ],
+    "tourist_places": [
+      "chilika_lake"
+    ]
+  },
+  "telangana": {
+    "festivals": [
+      "bathukamma"
+    ],
+    "foods": [
+      "hyderabadi_biryani"
+    ],
+    "monuments": [
+      "charminar"
+    ],
+    "tourist_places": []
+  },
+  "nagaland": {
+    "festivals": [
+      "hornbill_festival"
+    ],
+    "foods": [
+      "smoked_pork_axone"
+    ],
+    "monuments": [],
+    "tourist_places": []
+  },
+  "madhya_pradesh": {
+    "festivals": [
+      "khajuraho_dance"
+    ],
+    "foods": [
+      "poha_jalebi"
+    ],
+    "monuments": [
+      "khajuraho"
+    ],
+    "tourist_places": [
+      "kanha_tiger_reserve"
+    ]
+  },
+  "bihar": {
+    "festivals": [],
+    "foods": [],
+    "monuments": [
+      "mahabodhi_temple"
+    ],
+    "tourist_places": []
+  },
+  "himachal_pradesh": {
+    "festivals": [],
+    "foods": [],
+    "monuments": [
+      "hadimba_temple"
+    ],
+    "tourist_places": [
+      "spiti_valley",
+      "kasol"
+    ]
+  },
+  "sikkim": {
+    "festivals": [],
+    "foods": [],
+    "monuments": [],
+    "tourist_places": [
+      "gurudongmar_lake"
+    ]
+  },
+  "meghalaya": {
+    "festivals": [],
+    "foods": [],
+    "monuments": [],
+    "tourist_places": [
+      "living_root_bridges"
+    ]
+  },
+  "uttarakhand": {
+    "festivals": [],
+    "foods": [],
+    "monuments": [],
+    "tourist_places": [
+      "valley_of_flowers"
+    ]
+  },
+  "goa": {
+    "festivals": [],
+    "foods": [],
+    "monuments": [],
+    "tourist_places": [
+      "dudhsagar_falls"
+    ]
+  }
+}

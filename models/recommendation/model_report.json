@@ -1,0 +1,19 @@
+{
+  "states_indexed": 28,
+  "foods_indexed": 27,
+  "monuments_indexed": 20,
+  "tourist_places_indexed": 14,
+  "interest_tags": [
+    "heritage",
+    "foodie",
+    "adventure",
+    "spiritual",
+    "nature"
+  ],
+  "similarity_matrices": {
+    "states": "28\u00d728",
+    "foods": "27\u00d727",
+    "monuments": "20\u00d720",
+    "tourist": "14\u00d714"
+  }
+}

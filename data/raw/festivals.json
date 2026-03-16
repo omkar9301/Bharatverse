@@ -1,0 +1,622 @@
+{
+  "meta": {
+    "version": "1.0",
+    "total": 24,
+    "description": "Festivals dataset for BharatVerse"
+  },
+  "festivals": [
+    {
+      "id": "ganesh_chaturthi",
+      "name": "Ganesh Chaturthi",
+      "state_id": "maharashtra",
+      "month": "August-September",
+      "season": "Monsoon",
+      "duration_days": 10,
+      "type": "Religious",
+      "significance": "Celebrates the birth of Lord Ganesha. Massive public celebrations with clay idols, processions, and eventual immersion in the sea. Mumbai's Lalbaugcha Raja draws millions.",
+      "regional_variations": "Pune's celebrations are the grandest; each neighbourhood has its own pandal (temporary shrine).",
+      "rituals": [
+        "Idol installation",
+        "Aarti twice daily",
+        "Modak offerings",
+        "Immersion procession"
+      ],
+      "popularity_score": 9.5,
+      "unesco_recognized": false,
+      "tags": [
+        "religious",
+        "music",
+        "food",
+        "procession"
+      ]
+    },
+    {
+      "id": "gudi_padwa",
+      "name": "Gudi Padwa",
+      "state_id": "maharashtra",
+      "month": "March-April",
+      "season": "Spring",
+      "duration_days": 1,
+      "type": "New Year",
+      "significance": "Maharashtrian New Year marking the beginning of spring. Gudis (silk-decorated bamboo poles) are erected outside homes. Traditional processions called shobha yatras move through cities.",
+      "regional_variations": "In Konkan, raw mango and neem leaves are central. Goa celebrates it as Samvatsara Padavo.",
+      "rituals": [
+        "Gudi erection at sunrise",
+        "Oil bath",
+        "Neem-jaggery prasad",
+        "New clothes"
+      ],
+      "popularity_score": 7.8,
+      "unesco_recognized": false,
+      "tags": [
+        "new year",
+        "spring",
+        "tradition"
+      ]
+    },
+    {
+      "id": "lavani_festival",
+      "name": "Maharashtra Lavani Festival",
+      "state_id": "maharashtra",
+      "month": "February",
+      "season": "Winter",
+      "duration_days": 3,
+      "type": "Cultural",
+      "significance": "Celebrates the traditional folk dance-drama Lavani, known for its power and vividness. Performed by women in nine-yard sarees, it blends devotion and sensuality.",
+      "regional_variations": "Pune hosts the main state festival; Kolhapur has its own strong tradition.",
+      "rituals": [
+        "Lavani performances",
+        "Tambat (copper) craft exhibition",
+        "Folk music concerts"
+      ],
+      "popularity_score": 7.2,
+      "unesco_recognized": false,
+      "tags": [
+        "dance",
+        "folk art",
+        "women",
+        "music"
+      ]
+    },
+    {
+      "id": "pushkar_fair",
+      "name": "Pushkar Camel Fair",
+      "state_id": "rajasthan",
+      "month": "October-November",
+      "season": "Autumn",
+      "duration_days": 5,
+      "type": "Cultural-Religious",
+      "significance": "One of the world's largest camel fairs, coinciding with Kartik Purnima. Over 50,000 camels, horses, and cattle traded. Includes camel races, turban-tying contests, and moustache competitions.",
+      "regional_variations": "The fair is in Pushkar town; the holy lake is central to religious activities.",
+      "rituals": [
+        "Camel trading",
+        "Holy lake bathing on Kartik Purnima",
+        "Folk performances",
+        "Puppet shows"
+      ],
+      "popularity_score": 9.2,
+      "unesco_recognized": false,
+      "tags": [
+        "camels",
+        "trade",
+        "religious",
+        "cultural"
+      ]
+    },
+    {
+      "id": "desert_festival",
+      "name": "Desert Festival",
+      "state_id": "rajasthan",
+      "month": "January-February",
+      "season": "Winter",
+      "duration_days": 3,
+      "type": "Cultural",
+      "significance": "Held against the golden backdrop of the Sam Sand Dunes near Jaisalmer. Features camel polo, turban-tying, folk music by Manganiyars and Langas, fire dances, and the Mr. Desert competition.",
+      "regional_variations": "Jaisalmer-specific; the fort and sand dunes are integral to the experience.",
+      "rituals": [
+        "Camel safari",
+        "Folk concert under stars",
+        "Turban competition",
+        "Ghoomar dance"
+      ],
+      "popularity_score": 9.0,
+      "unesco_recognized": false,
+      "tags": [
+        "desert",
+        "music",
+        "dance",
+        "camels"
+      ]
+    },
+    {
+      "id": "teej",
+      "name": "Teej",
+      "state_id": "rajasthan",
+      "month": "July-August",
+      "season": "Monsoon",
+      "duration_days": 2,
+      "type": "Religious",
+      "significance": "Women's festival worshipping Goddess Parvati and celebrating the union of Shiva-Parvati. Women wear green clothes, fast, apply mehndi, and swing on flower-decorated jhulas.",
+      "regional_variations": "Celebrated across North India; Rajasthan and Jaipur's processions are most elaborate.",
+      "rituals": [
+        "Fasting",
+        "Mehndi application",
+        "Swinging on jhulas",
+        "Procession of Parvati idol"
+      ],
+      "popularity_score": 8.0,
+      "unesco_recognized": false,
+      "tags": [
+        "women",
+        "religious",
+        "monsoon",
+        "mehndi"
+      ]
+    },
+    {
+      "id": "onam",
+      "name": "Onam",
+      "state_id": "kerala",
+      "month": "August-September",
+      "season": "Monsoon",
+      "duration_days": 10,
+      "type": "Harvest",
+      "significance": "Kerala's most important festival celebrating the mythical return of King Mahabali. Marked by elaborate flower carpets (Pookalam), boat races (Vallam Kali), Kathakali performances, and the grand Onasadya feast of 26+ dishes.",
+      "regional_variations": "Thrissur's Athachamayam procession is the official state opening; Alleppey's snake boat race is globally famous.",
+      "rituals": [
+        "Pookalam flower carpet",
+        "Onasadya feast",
+        "Vallam Kali boat race",
+        "Thiruvathira dance"
+      ],
+      "popularity_score": 9.8,
+      "unesco_recognized": false,
+      "tags": [
+        "harvest",
+        "feast",
+        "boat race",
+        "flowers",
+        "dance"
+      ]
+    },
+    {
+      "id": "thrissur_pooram",
+      "name": "Thrissur Pooram",
+      "state_id": "kerala",
+      "month": "April-May",
+      "season": "Summer",
+      "duration_days": 1,
+      "type": "Temple Festival",
+      "significance": "The mother of all temple festivals in India. Dozens of elephants adorned with golden caparisons (nettipattam) assemble at Vadakkunnathan Temple for a spectacular percussion battle between two groups.",
+      "regional_variations": "Unique to Thrissur; the Panchavadyam percussion ensemble is world-renowned.",
+      "rituals": [
+        "Elephant procession",
+        "Panchavadyam percussion",
+        "Kudamattam (umbrella exchange)",
+        "Vedikettu fireworks"
+      ],
+      "popularity_score": 9.7,
+      "unesco_recognized": false,
+      "tags": [
+        "elephants",
+        "percussion",
+        "temple",
+        "fireworks"
+      ]
+    },
+    {
+      "id": "vishu",
+      "name": "Vishu",
+      "state_id": "kerala",
+      "month": "April",
+      "season": "Spring",
+      "duration_days": 1,
+      "type": "New Year",
+      "significance": "Kerala's astronomical New Year. The kani (auspicious first sight) consists of gold, rice, fruits, vegetables, flowers — viewed at dawn for a prosperous year. Children receive vishukkaineetam (money gift) from elders.",
+      "regional_variations": "Similar to Bihu (Assam), Baisakhi (Punjab), Ugadi (Karnataka/AP).",
+      "rituals": [
+        "Vishu Kani arrangement at midnight",
+        "Viewing kani at dawn",
+        "Vishukkaineetam giving",
+        "Fireworks"
+      ],
+      "popularity_score": 8.5,
+      "unesco_recognized": false,
+      "tags": [
+        "new year",
+        "family",
+        "auspicious"
+      ]
+    },
+    {
+      "id": "pongal",
+      "name": "Pongal",
+      "state_id": "tamil_nadu",
+      "month": "January",
+      "season": "Winter",
+      "duration_days": 4,
+      "type": "Harvest",
+      "significance": "Tamil Nadu's most important harvest festival, thanking the Sun God, rain, and cattle. Sweet Pongal is cooked in clay pots outdoors; when it boils over, people shout 'Pongalo Pongal!'. Cattle are decorated and honored on Mattu Pongal.",
+      "regional_variations": "Jallikattu (bull-taming sport) is unique to Madurai and Pudukkottai districts.",
+      "rituals": [
+        "Kolam drawing",
+        "Pongal cooking outdoors",
+        "Sugarcane offering",
+        "Jallikattu (selective)"
+      ],
+      "popularity_score": 9.4,
+      "unesco_recognized": false,
+      "tags": [
+        "harvest",
+        "sun",
+        "cattle",
+        "cooking"
+      ]
+    },
+    {
+      "id": "chithirai_festival",
+      "name": "Chithirai Festival",
+      "state_id": "tamil_nadu",
+      "month": "April-May",
+      "season": "Summer",
+      "duration_days": 14,
+      "type": "Temple Festival",
+      "significance": "Madurai's greatest festival celebrating the celestial wedding of Lord Sundareswara (Shiva) and Goddess Meenakshi. Grand procession through Madurai's four major streets with the deities on golden chariots.",
+      "regional_variations": "Unique to Madurai; draws over a million pilgrims.",
+      "rituals": [
+        "Celestial wedding ceremony",
+        "Ther (chariot) procession",
+        "Kallazhagar procession to river",
+        "Classical music"
+      ],
+      "popularity_score": 9.3,
+      "unesco_recognized": false,
+      "tags": [
+        "temple",
+        "procession",
+        "devotion",
+        "chariot"
+      ]
+    },
+    {
+      "id": "navratri_garba",
+      "name": "Navratri Garba",
+      "state_id": "gujarat",
+      "month": "September-October",
+      "season": "Autumn",
+      "duration_days": 9,
+      "type": "Religious-Cultural",
+      "significance": "Gujarat's Navratri is the world's longest dance festival, entered into the Guinness World Records. Millions dance Garba (circle dance) and Dandiya Raas (stick dance) through 9 nights in honour of Goddess Amba/Durga.",
+      "regional_variations": "Vadodara and Ahmedabad have the most famous celebrations; traditional vs. fusion garba styles.",
+      "rituals": [
+        "Garba dance circles",
+        "Dandiya Raas",
+        "Garba lighting (deepak)",
+        "Aarti to Goddess"
+      ],
+      "popularity_score": 9.6,
+      "unesco_recognized": true,
+      "tags": [
+        "dance",
+        "music",
+        "goddess",
+        "night festival"
+      ]
+    },
+    {
+      "id": "rann_utsav",
+      "name": "Rann Utsav",
+      "state_id": "gujarat",
+      "month": "November-February",
+      "season": "Winter",
+      "duration_days": 90,
+      "type": "Cultural",
+      "significance": "India's longest festival, held on the white salt desert of Kutch under the full moon. Tented city, folk music, handicrafts, folk dances of Kutchi communities, camel rides, and cultural programmes.",
+      "regional_variations": "Held in Dhordo village, Kutch. The full moon night is the highlight.",
+      "rituals": [
+        "White Rann moonlit walk",
+        "Cultural performances",
+        "Handicraft fair",
+        "Tribal music"
+      ],
+      "popularity_score": 9.1,
+      "unesco_recognized": false,
+      "tags": [
+        "desert",
+        "music",
+        "craft",
+        "moonlit",
+        "nature"
+      ]
+    },
+    {
+      "id": "durga_puja",
+      "name": "Durga Puja",
+      "state_id": "west_bengal",
+      "month": "September-October",
+      "season": "Autumn",
+      "duration_days": 5,
+      "type": "Religious-Cultural",
+      "significance": "Bengal's greatest festival and cultural extravaganza. Thousands of elaborately decorated pandals (temporary structures) house magnificent clay idols of Goddess Durga. The entire city transforms into an open-air art gallery.",
+      "regional_variations": "Kolkata's North vs South Kolkata pandals are famous; Bishorjon (immersion) on Bijoya Dashami is cathartic.",
+      "rituals": [
+        "Mahalaya dawn chant",
+        "Puja rituals over 4 days",
+        "Dhunuchi dance",
+        "Sindoor Khela",
+        "Bishorjon immersion"
+      ],
+      "popularity_score": 9.9,
+      "unesco_recognized": true,
+      "tags": [
+        "goddess",
+        "art",
+        "pandal",
+        "community",
+        "immersion"
+      ]
+    },
+    {
+      "id": "poila_boishakh",
+      "name": "Poila Boishakh",
+      "state_id": "west_bengal",
+      "month": "April",
+      "season": "Spring",
+      "duration_days": 1,
+      "type": "New Year",
+      "significance": "Bengali New Year, celebrated with Tagore songs at dawn, new clothes, mishti (sweets), and the Prabhat Pheri (morning procession). Every Bengali shop opens a new ledger — Hal Khata.",
+      "regional_variations": "Celebrated identically in Bangladesh; Dhaka's Mangal Shobhajatra procession is UNESCO-recognized.",
+      "rituals": [
+        "Prabhat Pheri dawn procession",
+        "Tagore songs",
+        "Hal Khata opening",
+        "Ilish maach (hilsa fish) feast"
+      ],
+      "popularity_score": 8.8,
+      "unesco_recognized": false,
+      "tags": [
+        "new year",
+        "music",
+        "sweets",
+        "dawn"
+      ]
+    },
+    {
+      "id": "kumbh_mela",
+      "name": "Kumbh Mela",
+      "state_id": "uttar_pradesh",
+      "month": "January-March",
+      "season": "Winter",
+      "duration_days": 55,
+      "type": "Religious",
+      "significance": "The world's largest peaceful human gathering — over 400 million attended Prayagraj's 2019 Kumbh. Held at the Sangam (confluence of Ganga, Yamuna, Saraswati). Bathing on auspicious dates (Shahi Snan) believed to cleanse all sins.",
+      "regional_variations": "Kumbh rotates between Prayagraj, Haridwar, Ujjain, Nashik every 3 years. Ardh Kumbh every 6 years.",
+      "rituals": [
+        "Shahi Snan (royal bath)",
+        "Sadhu processions",
+        "Akhara camps",
+        "Spiritual discourses"
+      ],
+      "popularity_score": 10.0,
+      "unesco_recognized": true,
+      "tags": [
+        "pilgrimage",
+        "holy bath",
+        "sadhus",
+        "river",
+        "massive"
+      ]
+    },
+    {
+      "id": "dev_deepawali",
+      "name": "Dev Deepawali",
+      "state_id": "uttar_pradesh",
+      "month": "November",
+      "season": "Autumn",
+      "duration_days": 1,
+      "type": "Religious",
+      "significance": "Held 15 days after Diwali on Kartik Purnima, when gods descend to earth and the 84 ghats of Varanasi are illuminated with millions of diyas (oil lamps). The Ganga glows orange in the most breathtaking visual in India.",
+      "regional_variations": "Varanasi-specific. Now celebrated in other towns along the Ganga.",
+      "rituals": [
+        "Lighting 1 million diyas on ghats",
+        "Ganga Aarti",
+        "Boat rides",
+        "Fireworks"
+      ],
+      "popularity_score": 9.5,
+      "unesco_recognized": false,
+      "tags": [
+        "diyas",
+        "ghats",
+        "river",
+        "lights",
+        "night"
+      ]
+    },
+    {
+      "id": "baisakhi",
+      "name": "Baisakhi",
+      "state_id": "punjab",
+      "month": "April",
+      "season": "Spring",
+      "duration_days": 1,
+      "type": "Harvest-Religious",
+      "significance": "Punjab's most important festival — marks the Sikh New Year and the founding of the Khalsa Panth by Guru Gobind Singh in 1699. Bhangra and Giddha dances, new crops, Golden Temple celebrations.",
+      "regional_variations": "Golden Temple in Amritsar is the epicentre; rural Punjab celebrates with folk dances in fields.",
+      "rituals": [
+        "Golden Temple visit",
+        "Bhangra and Giddha dance",
+        "Nagar Kirtan procession",
+        "Parsad distribution"
+      ],
+      "popularity_score": 9.3,
+      "unesco_recognized": false,
+      "tags": [
+        "harvest",
+        "sikh",
+        "dance",
+        "new year",
+        "community"
+      ]
+    },
+    {
+      "id": "bihu",
+      "name": "Bihu (Rongali)",
+      "state_id": "assam",
+      "month": "April",
+      "season": "Spring",
+      "duration_days": 7,
+      "type": "Harvest-Cultural",
+      "significance": "Assam's identity festival, marking the Assamese New Year and spring harvest. Rongali Bihu features Bihu dance (energetic hip-shaking dance), Husori (house-to-house singing), and the exchange of Gamosa (white cloth with red border).",
+      "regional_variations": "Three Bihus exist: Rongali (spring), Kongali (autumn), Bhogali (winter harvest feast).",
+      "rituals": [
+        "Bihu dance",
+        "Husori singing",
+        "Gamosa gifting",
+        "Sattriya music",
+        "Community feasting"
+      ],
+      "popularity_score": 9.0,
+      "unesco_recognized": false,
+      "tags": [
+        "harvest",
+        "dance",
+        "music",
+        "new year",
+        "community"
+      ]
+    },
+    {
+      "id": "mysore_dasara",
+      "name": "Mysore Dasara",
+      "state_id": "karnataka",
+      "month": "September-October",
+      "season": "Autumn",
+      "duration_days": 10,
+      "type": "Cultural-Royal",
+      "significance": "One of India's most magnificent festivals — the Mysore Palace is illuminated by 100,000 bulbs. On Vijayadashami, a golden howdah (palanquin) carrying Goddess Chamundeshwari is carried by a decorated elephant through the streets.",
+      "regional_variations": "Mysore-centric; the royal family of Wadiyars still plays a ceremonial role.",
+      "rituals": [
+        "Palace illumination",
+        "Golden howdah procession",
+        "Wadiyar puja ceremony",
+        "Cultural programmes",
+        "Torch parade"
+      ],
+      "popularity_score": 9.7,
+      "unesco_recognized": false,
+      "tags": [
+        "royal",
+        "elephants",
+        "lights",
+        "procession",
+        "palace"
+      ]
+    },
+    {
+      "id": "rath_yatra",
+      "name": "Puri Rath Yatra",
+      "state_id": "odisha",
+      "month": "June-July",
+      "season": "Monsoon",
+      "duration_days": 9,
+      "type": "Religious",
+      "significance": "The world's grandest chariot festival — three massive wooden chariots (raths) carrying Lord Jagannath, Balabhadra, and Subhadra are pulled by thousands of devotees through Puri's Grand Road. The word 'Juggernaut' comes from this.",
+      "regional_variations": "Main festival at Puri; smaller versions held across Odisha and globally wherever Jagannath temples exist.",
+      "rituals": [
+        "Chariot construction from sacred trees",
+        "Chhera Pahanra (king sweeps chariot)",
+        "Gundicha Yatra",
+        "Return journey (Bahuda Yatra)"
+      ],
+      "popularity_score": 9.8,
+      "unesco_recognized": false,
+      "tags": [
+        "chariots",
+        "devotion",
+        "procession",
+        "massive",
+        "coastal"
+      ]
+    },
+    {
+      "id": "bathukamma",
+      "name": "Bathukamma",
+      "state_id": "telangana",
+      "month": "September-October",
+      "season": "Autumn",
+      "duration_days": 9,
+      "type": "Women's Festival",
+      "significance": "Telangana's floral festival of feminine beauty. Women stack wildflowers (primarily Tangedu and Gunugu) into conical towers, dance around them in circles singing Bathukamma songs, then immerse them in lakes.",
+      "regional_variations": "Unique to Telangana; the final Saddula Bathukamma on Durgashtami is the grandest.",
+      "rituals": [
+        "Flower stack arrangement",
+        "Circular dance singing Bathukamma songs",
+        "Flower immersion",
+        "Women's games"
+      ],
+      "popularity_score": 8.9,
+      "unesco_recognized": false,
+      "tags": [
+        "flowers",
+        "women",
+        "dance",
+        "song",
+        "nature"
+      ]
+    },
+    {
+      "id": "hornbill_festival",
+      "name": "Hornbill Festival",
+      "state_id": "nagaland",
+      "month": "December",
+      "season": "Winter",
+      "duration_days": 10,
+      "type": "Cultural",
+      "significance": "The Festival of Festivals — all 16 Naga tribes gather in warrior regalia to showcase their songs, dances, food, and traditions. Named after the Great Hornbill, revered across Naga tribes. Held at Kisama Heritage Village.",
+      "regional_variations": "Unique to Nagaland; held at Kisama near Kohima.",
+      "rituals": [
+        "Naga war dance",
+        "Log drum festival",
+        "Traditional wrestling",
+        "Indigenous fire-making",
+        "Morungs (traditional youth dormitory) display"
+      ],
+      "popularity_score": 9.4,
+      "unesco_recognized": false,
+      "tags": [
+        "tribal",
+        "warrior",
+        "dance",
+        "music",
+        "craft",
+        "unique"
+      ]
+    },
+    {
+      "id": "khajuraho_dance",
+      "name": "Khajuraho Dance Festival",
+      "state_id": "madhya_pradesh",
+      "month": "February",
+      "season": "Winter",
+      "duration_days": 7,
+      "type": "Classical Arts",
+      "significance": "Classical dance forms — Bharatanatyam, Kathak, Odissi, Manipuri, Kuchipudi, Mohiniattam — performed against the backdrop of the 10th-century Khajuraho temples under the stars. One of India's most prestigious dance festivals.",
+      "regional_variations": "Unique to Khajuraho; the temples themselves are the backdrop.",
+      "rituals": [
+        "Sunrise and evening classical dance recitals",
+        "Temple visit",
+        "Craft bazaar"
+      ],
+      "popularity_score": 9.2,
+      "unesco_recognized": false,
+      "tags": [
+        "classical dance",
+        "temples",
+        "arts",
+        "night",
+        "heritage"
+      ]
+    }
+  ]
+}

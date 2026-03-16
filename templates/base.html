@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}BharatVerse — Explore India's Heritage{% endblock %}</title>
+  <meta name="description" content="{% block meta_desc %}AI-powered immersive cultural intelligence platform for India's heritage, food, festivals and monuments.{% endblock %}"/>
+
+  <!-- Fonts: Cormorant Garamond (display) + DM Sans (body) + Tiro Devanagari (accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}"/>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ══════════════════ NAVBAR ══════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <span class="logo-symbol">भ</span>
+      <span class="logo-text">BharatVerse</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="/"         class="nav-link {% if request.endpoint == 'main.index'   %}active{% endif %}">Home</a>
+      <a href="/explore"  class="nav-link {% if request.endpoint == 'main.explore' %}active{% endif %}">Explore</a>
+      <a href="#interests" class="nav-link">Categories</a>
+      <a href="/dashboard" class="nav-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}">Dashboard</a>
+    </div>
+
+    <div class="nav-actions">
+      <div class="nav-search-wrap">
+        <input type="text" id="globalSearch" class="nav-search" placeholder="Search state, food, monument…" autocomplete="off"/>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <button class="btn-login">Sign In</button>
+    </div>
+
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════ MAIN CONTENT ══════════════════ -->
+<main class="main-content">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-symbol">भ</span>
+      <p>BharatVerse</p>
+      <small>AI-Powered Cultural Intelligence Platform</small>
+    </div>
+    <div class="footer-links">
+      <span>Explore India — All 28 States</span>
+      <span>Heritage · Food · Festivals · Nature</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════ AI CHATBOT BUBBLE ══════════════════ -->
+<div class="chatbot-container" id="chatbotContainer">
+
+  <!-- Pulse bubble -->
+  <div class="chatbot-trigger" id="chatbotTrigger" title="Ask BharatVerse AI">
+    <div class="chatbot-pulse"></div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1-4.5h-2V7h2v5z"/>
+    </svg>
+    <span class="chatbot-badge">AI</span>
+  </div>
+
+  <!-- Welcome bubble -->
+  <div class="chatbot-welcome" id="chatbotWelcome">
+    🙏 Namaste! Want help exploring India?
+    <button class="welcome-close" id="welcomeClose">×</button>
+  </div>
+
+  <!-- Chat window -->
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">भ</div>
+        <div>
+          <strong>BharatVerse AI</strong>
+          <span class="chat-status">● Online</span>
+        </div>
+      </div>
+      <button class="chat-close" id="chatClose">×</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg assistant">
+        <p>🙏 Namaste! I'm your BharatVerse guide. Ask me about any Indian state, food, monument, or festival!</p>
+      </div>
+    </div>
+
+    <div class="chat-suggestions" id="chatSuggestions"></div>
+
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" class="chat-input" placeholder="Ask about India…" autocomplete="off"/>
+      <button class="chat-send" id="chatSend">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ SCRIPTS ══════════════════ -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

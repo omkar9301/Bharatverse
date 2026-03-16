@@ -1,0 +1,80 @@
+{
+  "accuracy": 1.0,
+  "f1_macro": 1.0,
+  "confusion_matrix": [
+    [
+      59,
+      0,
+      0
+    ],
+    [
+      0,
+      100,
+      0
+    ],
+    [
+      0,
+      0,
+      231
+    ]
+  ],
+  "class_labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "top_features": {
+    "negative": [
+      "vader_neg",
+      "tourists",
+      "place",
+      "enjoy",
+      "many tourists",
+      "to enjoy",
+      "impossible to",
+      "impossible",
+      "tourists at",
+      "not worth",
+      "poorly",
+      "and poorly",
+      "stale",
+      "famous",
+      "famous place"
+    ],
+    "neutral": [
+      "but",
+      "could",
+      "decent",
+      "not",
+      "visit to",
+      "but not",
+      "but the",
+      "early to",
+      "audio",
+      "audio guide",
+      "memorable",
+      "be better",
+      "could be",
+      "india",
+      "is decent"
+    ],
+    "positive": [
+      "vader_compound",
+      "my",
+      "how",
+      "pure",
+      "how magnificent",
+      "describe",
+      "magnificent",
+      "words cannot",
+      "words",
+      "cannot describe",
+      "cannot",
+      "describe how",
+      "every",
+      "aroma",
+      "the aroma"
+    ]
+  },
+  "test_size": 390
+}

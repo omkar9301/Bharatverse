@@ -1,0 +1,1166 @@
+[
+  {
+    "type": "state",
+    "id": "maharashtra",
+    "name": "Maharashtra",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "state_summary",
+    "id": "maharashtra_summary",
+    "name": "Maharashtra",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "state",
+    "id": "rajasthan",
+    "name": "Rajasthan",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "state_summary",
+    "id": "rajasthan_summary",
+    "name": "Rajasthan",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "state",
+    "id": "kerala",
+    "name": "Kerala",
+    "state_id": "kerala"
+  },
+  {
+    "type": "state_summary",
+    "id": "kerala_summary",
+    "name": "Kerala",
+    "state_id": "kerala"
+  },
+  {
+    "type": "state",
+    "id": "tamil_nadu",
+    "name": "Tamil Nadu",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "state_summary",
+    "id": "tamil_nadu_summary",
+    "name": "Tamil Nadu",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "state",
+    "id": "gujarat",
+    "name": "Gujarat",
+    "state_id": "gujarat"
+  },
+  {
+    "type": "state_summary",
+    "id": "gujarat_summary",
+    "name": "Gujarat",
+    "state_id": "gujarat"
+  },
+  {
+    "type": "state",
+    "id": "west_bengal",
+    "name": "West Bengal",
+    "state_id": "west_bengal"
+  },
+  {
+    "type": "state_summary",
+    "id": "west_bengal_summary",
+    "name": "West Bengal",
+    "state_id": "west_bengal"
+  },
+  {
+    "type": "state",
+    "id": "uttar_pradesh",
+    "name": "Uttar Pradesh",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "state_summary",
+    "id": "uttar_pradesh_summary",
+    "name": "Uttar Pradesh",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "state",
+    "id": "karnataka",
+    "name": "Karnataka",
+    "state_id": "karnataka"
+  },
+  {
+    "type": "state_summary",
+    "id": "karnataka_summary",
+    "name": "Karnataka",
+    "state_id": "karnataka"
+  },
+  {
+    "type": "state",
+    "id": "punjab",
+    "name": "Punjab",
+    "state_id": "punjab"
+  },
+  {
+    "type": "state_summary",
+    "id": "punjab_summary",
+    "name": "Punjab",
+    "state_id": "punjab"
+  },
+  {
+    "type": "state",
+    "id": "himachal_pradesh",
+    "name": "Himachal Pradesh",
+    "state_id": "himachal_pradesh"
+  },
+  {
+    "type": "state_summary",
+    "id": "himachal_pradesh_summary",
+    "name": "Himachal Pradesh",
+    "state_id": "himachal_pradesh"
+  },
+  {
+    "type": "state",
+    "id": "goa",
+    "name": "Goa",
+    "state_id": "goa"
+  },
+  {
+    "type": "state_summary",
+    "id": "goa_summary",
+    "name": "Goa",
+    "state_id": "goa"
+  },
+  {
+    "type": "state",
+    "id": "odisha",
+    "name": "Odisha",
+    "state_id": "odisha"
+  },
+  {
+    "type": "state_summary",
+    "id": "odisha_summary",
+    "name": "Odisha",
+    "state_id": "odisha"
+  },
+  {
+    "type": "state",
+    "id": "madhya_pradesh",
+    "name": "Madhya Pradesh",
+    "state_id": "madhya_pradesh"
+  },
+  {
+    "type": "state_summary",
+    "id": "madhya_pradesh_summary",
+    "name": "Madhya Pradesh",
+    "state_id": "madhya_pradesh"
+  },
+  {
+    "type": "state",
+    "id": "assam",
+    "name": "Assam",
+    "state_id": "assam"
+  },
+  {
+    "type": "state_summary",
+    "id": "assam_summary",
+    "name": "Assam",
+    "state_id": "assam"
+  },
+  {
+    "type": "state",
+    "id": "telangana",
+    "name": "Telangana",
+    "state_id": "telangana"
+  },
+  {
+    "type": "state_summary",
+    "id": "telangana_summary",
+    "name": "Telangana",
+    "state_id": "telangana"
+  },
+  {
+    "type": "state",
+    "id": "uttarakhand",
+    "name": "Uttarakhand",
+    "state_id": "uttarakhand"
+  },
+  {
+    "type": "state_summary",
+    "id": "uttarakhand_summary",
+    "name": "Uttarakhand",
+    "state_id": "uttarakhand"
+  },
+  {
+    "type": "state",
+    "id": "bihar",
+    "name": "Bihar",
+    "state_id": "bihar"
+  },
+  {
+    "type": "state_summary",
+    "id": "bihar_summary",
+    "name": "Bihar",
+    "state_id": "bihar"
+  },
+  {
+    "type": "state",
+    "id": "andhra_pradesh",
+    "name": "Andhra Pradesh",
+    "state_id": "andhra_pradesh"
+  },
+  {
+    "type": "state_summary",
+    "id": "andhra_pradesh_summary",
+    "name": "Andhra Pradesh",
+    "state_id": "andhra_pradesh"
+  },
+  {
+    "type": "state",
+    "id": "sikkim",
+    "name": "Sikkim",
+    "state_id": "sikkim"
+  },
+  {
+    "type": "state_summary",
+    "id": "sikkim_summary",
+    "name": "Sikkim",
+    "state_id": "sikkim"
+  },
+  {
+    "type": "state",
+    "id": "meghalaya",
+    "name": "Meghalaya",
+    "state_id": "meghalaya"
+  },
+  {
+    "type": "state_summary",
+    "id": "meghalaya_summary",
+    "name": "Meghalaya",
+    "state_id": "meghalaya"
+  },
+  {
+    "type": "state",
+    "id": "nagaland",
+    "name": "Nagaland",
+    "state_id": "nagaland"
+  },
+  {
+    "type": "state_summary",
+    "id": "nagaland_summary",
+    "name": "Nagaland",
+    "state_id": "nagaland"
+  },
+  {
+    "type": "state",
+    "id": "manipur",
+    "name": "Manipur",
+    "state_id": "manipur"
+  },
+  {
+    "type": "state_summary",
+    "id": "manipur_summary",
+    "name": "Manipur",
+    "state_id": "manipur"
+  },
+  {
+    "type": "state",
+    "id": "arunachal_pradesh",
+    "name": "Arunachal Pradesh",
+    "state_id": "arunachal_pradesh"
+  },
+  {
+    "type": "state_summary",
+    "id": "arunachal_pradesh_summary",
+    "name": "Arunachal Pradesh",
+    "state_id": "arunachal_pradesh"
+  },
+  {
+    "type": "state",
+    "id": "mizoram",
+    "name": "Mizoram",
+    "state_id": "mizoram"
+  },
+  {
+    "type": "state_summary",
+    "id": "mizoram_summary",
+    "name": "Mizoram",
+    "state_id": "mizoram"
+  },
+  {
+    "type": "state",
+    "id": "tripura",
+    "name": "Tripura",
+    "state_id": "tripura"
+  },
+  {
+    "type": "state_summary",
+    "id": "tripura_summary",
+    "name": "Tripura",
+    "state_id": "tripura"
+  },
+  {
+    "type": "state",
+    "id": "jharkhand",
+    "name": "Jharkhand",
+    "state_id": "jharkhand"
+  },
+  {
+    "type": "state_summary",
+    "id": "jharkhand_summary",
+    "name": "Jharkhand",
+    "state_id": "jharkhand"
+  },
+  {
+    "type": "state",
+    "id": "chhattisgarh",
+    "name": "Chhattisgarh",
+    "state_id": "chhattisgarh"
+  },
+  {
+    "type": "state_summary",
+    "id": "chhattisgarh_summary",
+    "name": "Chhattisgarh",
+    "state_id": "chhattisgarh"
+  },
+  {
+    "type": "state",
+    "id": "haryana",
+    "name": "Haryana",
+    "state_id": "haryana"
+  },
+  {
+    "type": "state_summary",
+    "id": "haryana_summary",
+    "name": "Haryana",
+    "state_id": "haryana"
+  },
+  {
+    "type": "festival",
+    "id": "ganesh_chaturthi",
+    "name": "Ganesh Chaturthi",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "festival",
+    "id": "gudi_padwa",
+    "name": "Gudi Padwa",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "festival",
+    "id": "lavani_festival",
+    "name": "Maharashtra Lavani Festival",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "festival",
+    "id": "pushkar_fair",
+    "name": "Pushkar Camel Fair",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "festival",
+    "id": "desert_festival",
+    "name": "Desert Festival",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "festival",
+    "id": "teej",
+    "name": "Teej",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "festival",
+    "id": "onam",
+    "name": "Onam",
+    "state_id": "kerala"
+  },
+  {
+    "type": "festival",
+    "id": "thrissur_pooram",
+    "name": "Thrissur Pooram",
+    "state_id": "kerala"
+  },
+  {
+    "type": "festival",
+    "id": "vishu",
+    "name": "Vishu",
+    "state_id": "kerala"
+  },
+  {
+    "type": "festival",
+    "id": "pongal",
+    "name": "Pongal",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "festival",
+    "id": "chithirai_festival",
+    "name": "Chithirai Festival",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "festival",
+    "id": "navratri_garba",
+    "name": "Navratri Garba",
+    "state_id": "gujarat"
+  },
+  {
+    "type": "festival",
+    "id": "rann_utsav",
+    "name": "Rann Utsav",
+    "state_id": "gujarat"
+  },
+  {
+    "type": "festival",
+    "id": "durga_puja",
+    "name": "Durga Puja",
+    "state_id": "west_bengal"
+  },
+  {
+    "type": "festival",
+    "id": "poila_boishakh",
+    "name": "Poila Boishakh",
+    "state_id": "west_bengal"
+  },
+  {
+    "type": "festival",
+    "id": "kumbh_mela",
+    "name": "Kumbh Mela",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "festival",
+    "id": "dev_deepawali",
+    "name": "Dev Deepawali",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "festival",
+    "id": "baisakhi",
+    "name": "Baisakhi",
+    "state_id": "punjab"
+  },
+  {
+    "type": "festival",
+    "id": "bihu",
+    "name": "Bihu (Rongali)",
+    "state_id": "assam"
+  },
+  {
+    "type": "festival",
+    "id": "mysore_dasara",
+    "name": "Mysore Dasara",
+    "state_id": "karnataka"
+  },
+  {
+    "type": "festival",
+    "id": "rath_yatra",
+    "name": "Puri Rath Yatra",
+    "state_id": "odisha"
+  },
+  {
+    "type": "festival",
+    "id": "bathukamma",
+    "name": "Bathukamma",
+    "state_id": "telangana"
+  },
+  {
+    "type": "festival",
+    "id": "hornbill_festival",
+    "name": "Hornbill Festival",
+    "state_id": "nagaland"
+  },
+  {
+    "type": "festival",
+    "id": "khajuraho_dance",
+    "name": "Khajuraho Dance Festival",
+    "state_id": "madhya_pradesh"
+  },
+  {
+    "type": "food",
+    "id": "vada_pav",
+    "name": "Vada Pav",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "food_qa",
+    "id": "vada_pav_qa",
+    "name": "Vada Pav",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "food",
+    "id": "misal_pav",
+    "name": "Misal Pav",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "food_qa",
+    "id": "misal_pav_qa",
+    "name": "Misal Pav",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "food",
+    "id": "puran_poli",
+    "name": "Puran Poli",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "food_qa",
+    "id": "puran_poli_qa",
+    "name": "Puran Poli",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "food",
+    "id": "kolhapuri_chicken",
+    "name": "Kolhapuri Chicken",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "food_qa",
+    "id": "kolhapuri_chicken_qa",
+    "name": "Kolhapuri Chicken",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "food",
+    "id": "dal_baati_churma",
+    "name": "Dal Baati Churma",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "food_qa",
+    "id": "dal_baati_churma_qa",
+    "name": "Dal Baati Churma",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "food",
+    "id": "laal_maas",
+    "name": "Laal Maas",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "food_qa",
+    "id": "laal_maas_qa",
+    "name": "Laal Maas",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "food",
+    "id": "pyaaz_kachori",
+    "name": "Pyaaz Kachori",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "food_qa",
+    "id": "pyaaz_kachori_qa",
+    "name": "Pyaaz Kachori",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "food",
+    "id": "kerala_sadhya",
+    "name": "Kerala Sadhya",
+    "state_id": "kerala"
+  },
+  {
+    "type": "food_qa",
+    "id": "kerala_sadhya_qa",
+    "name": "Kerala Sadhya",
+    "state_id": "kerala"
+  },
+  {
+    "type": "food",
+    "id": "fish_molee",
+    "name": "Fish Molee",
+    "state_id": "kerala"
+  },
+  {
+    "type": "food_qa",
+    "id": "fish_molee_qa",
+    "name": "Fish Molee",
+    "state_id": "kerala"
+  },
+  {
+    "type": "food",
+    "id": "puttu_kadala",
+    "name": "Puttu & Kadala Curry",
+    "state_id": "kerala"
+  },
+  {
+    "type": "food_qa",
+    "id": "puttu_kadala_qa",
+    "name": "Puttu & Kadala Curry",
+    "state_id": "kerala"
+  },
+  {
+    "type": "food",
+    "id": "chettinad_chicken",
+    "name": "Chettinad Chicken Curry",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "food_qa",
+    "id": "chettinad_chicken_qa",
+    "name": "Chettinad Chicken Curry",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "food",
+    "id": "idli_sambar",
+    "name": "Idli Sambar",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "food_qa",
+    "id": "idli_sambar_qa",
+    "name": "Idli Sambar",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "food",
+    "id": "dosa",
+    "name": "Masala Dosa",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "food_qa",
+    "id": "dosa_qa",
+    "name": "Masala Dosa",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "food",
+    "id": "dhokla",
+    "name": "Khaman Dhokla",
+    "state_id": "gujarat"
+  },
+  {
+    "type": "food_qa",
+    "id": "dhokla_qa",
+    "name": "Khaman Dhokla",
+    "state_id": "gujarat"
+  },
+  {
+    "type": "food",
+    "id": "thepla",
+    "name": "Thepla",
+    "state_id": "gujarat"
+  },
+  {
+    "type": "food_qa",
+    "id": "thepla_qa",
+    "name": "Thepla",
+    "state_id": "gujarat"
+  },
+  {
+    "type": "food",
+    "id": "hilsa_mustard",
+    "name": "Shorshe Ilish (Hilsa in Mustard)",
+    "state_id": "west_bengal"
+  },
+  {
+    "type": "food_qa",
+    "id": "hilsa_mustard_qa",
+    "name": "Shorshe Ilish (Hilsa in Mustard)",
+    "state_id": "west_bengal"
+  },
+  {
+    "type": "food",
+    "id": "mishti_doi",
+    "name": "Mishti Doi",
+    "state_id": "west_bengal"
+  },
+  {
+    "type": "food_qa",
+    "id": "mishti_doi_qa",
+    "name": "Mishti Doi",
+    "state_id": "west_bengal"
+  },
+  {
+    "type": "food",
+    "id": "lucknowi_biryani",
+    "name": "Lucknowi Biryani (Dum Pukht)",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "food_qa",
+    "id": "lucknowi_biryani_qa",
+    "name": "Lucknowi Biryani (Dum Pukht)",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "food",
+    "id": "tunday_kebab",
+    "name": "Tunday Kebab",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "food_qa",
+    "id": "tunday_kebab_qa",
+    "name": "Tunday Kebab",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "food",
+    "id": "butter_chicken",
+    "name": "Murgh Makhani (Butter Chicken)",
+    "state_id": "punjab"
+  },
+  {
+    "type": "food_qa",
+    "id": "butter_chicken_qa",
+    "name": "Murgh Makhani (Butter Chicken)",
+    "state_id": "punjab"
+  },
+  {
+    "type": "food",
+    "id": "amritsari_kulcha",
+    "name": "Amritsari Kulcha",
+    "state_id": "punjab"
+  },
+  {
+    "type": "food_qa",
+    "id": "amritsari_kulcha_qa",
+    "name": "Amritsari Kulcha",
+    "state_id": "punjab"
+  },
+  {
+    "type": "food",
+    "id": "hyderabadi_biryani",
+    "name": "Hyderabadi Biryani",
+    "state_id": "telangana"
+  },
+  {
+    "type": "food_qa",
+    "id": "hyderabadi_biryani_qa",
+    "name": "Hyderabadi Biryani",
+    "state_id": "telangana"
+  },
+  {
+    "type": "food",
+    "id": "bisi_bele_bath",
+    "name": "Bisi Bele Bath",
+    "state_id": "karnataka"
+  },
+  {
+    "type": "food_qa",
+    "id": "bisi_bele_bath_qa",
+    "name": "Bisi Bele Bath",
+    "state_id": "karnataka"
+  },
+  {
+    "type": "food",
+    "id": "duck_banana_flower",
+    "name": "Duck with Banana Flower (Kol Phulor Mankho)",
+    "state_id": "assam"
+  },
+  {
+    "type": "food_qa",
+    "id": "duck_banana_flower_qa",
+    "name": "Duck with Banana Flower (Kol Phulor Mankho)",
+    "state_id": "assam"
+  },
+  {
+    "type": "food",
+    "id": "dalma",
+    "name": "Dalma",
+    "state_id": "odisha"
+  },
+  {
+    "type": "food_qa",
+    "id": "dalma_qa",
+    "name": "Dalma",
+    "state_id": "odisha"
+  },
+  {
+    "type": "food",
+    "id": "poha_jalebi",
+    "name": "Indori Poha with Jalebi",
+    "state_id": "madhya_pradesh"
+  },
+  {
+    "type": "food_qa",
+    "id": "poha_jalebi_qa",
+    "name": "Indori Poha with Jalebi",
+    "state_id": "madhya_pradesh"
+  },
+  {
+    "type": "food",
+    "id": "smoked_pork_axone",
+    "name": "Smoked Pork with Axone",
+    "state_id": "nagaland"
+  },
+  {
+    "type": "food_qa",
+    "id": "smoked_pork_axone_qa",
+    "name": "Smoked Pork with Axone",
+    "state_id": "nagaland"
+  },
+  {
+    "type": "monument",
+    "id": "taj_mahal",
+    "name": "Taj Mahal",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "monument_qa",
+    "id": "taj_mahal_qa",
+    "name": "Taj Mahal",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "monument",
+    "id": "agra_fort",
+    "name": "Agra Fort",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "monument_qa",
+    "id": "agra_fort_qa",
+    "name": "Agra Fort",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "monument",
+    "id": "varanasi_ghats",
+    "name": "Varanasi Ghats",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "monument_qa",
+    "id": "varanasi_ghats_qa",
+    "name": "Varanasi Ghats",
+    "state_id": "uttar_pradesh"
+  },
+  {
+    "type": "monument",
+    "id": "mehrangarh_fort",
+    "name": "Mehrangarh Fort",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "monument_qa",
+    "id": "mehrangarh_fort_qa",
+    "name": "Mehrangarh Fort",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "monument",
+    "id": "hawa_mahal",
+    "name": "Hawa Mahal",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "monument_qa",
+    "id": "hawa_mahal_qa",
+    "name": "Hawa Mahal",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "monument",
+    "id": "amber_fort",
+    "name": "Amber Fort (Amer)",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "monument_qa",
+    "id": "amber_fort_qa",
+    "name": "Amber Fort (Amer)",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "monument",
+    "id": "ajanta_caves",
+    "name": "Ajanta Caves",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "monument_qa",
+    "id": "ajanta_caves_qa",
+    "name": "Ajanta Caves",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "monument",
+    "id": "ellora_caves",
+    "name": "Ellora Caves",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "monument_qa",
+    "id": "ellora_caves_qa",
+    "name": "Ellora Caves",
+    "state_id": "maharashtra"
+  },
+  {
+    "type": "monument",
+    "id": "meenakshi_temple",
+    "name": "Meenakshi Amman Temple",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "monument_qa",
+    "id": "meenakshi_temple_qa",
+    "name": "Meenakshi Amman Temple",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "monument",
+    "id": "mahabalipuram",
+    "name": "Shore Temple & Mahabalipuram",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "monument_qa",
+    "id": "mahabalipuram_qa",
+    "name": "Shore Temple & Mahabalipuram",
+    "state_id": "tamil_nadu"
+  },
+  {
+    "type": "monument",
+    "id": "somnath_temple",
+    "name": "Somnath Temple",
+    "state_id": "gujarat"
+  },
+  {
+    "type": "monument_qa",
+    "id": "somnath_temple_qa",
+    "name": "Somnath Temple",
+    "state_id": "gujarat"
+  },
+  {
+    "type": "monument",
+    "id": "hampi",
+    "name": "Hampi Ruins (Vijayanagara Empire)",
+    "state_id": "karnataka"
+  },
+  {
+    "type": "monument_qa",
+    "id": "hampi_qa",
+    "name": "Hampi Ruins (Vijayanagara Empire)",
+    "state_id": "karnataka"
+  },
+  {
+    "type": "monument",
+    "id": "mysore_palace",
+    "name": "Mysore Palace",
+    "state_id": "karnataka"
+  },
+  {
+    "type": "monument_qa",
+    "id": "mysore_palace_qa",
+    "name": "Mysore Palace",
+    "state_id": "karnataka"
+  },
+  {
+    "type": "monument",
+    "id": "konark_sun_temple",
+    "name": "Konark Sun Temple",
+    "state_id": "odisha"
+  },
+  {
+    "type": "monument_qa",
+    "id": "konark_sun_temple_qa",
+    "name": "Konark Sun Temple",
+    "state_id": "odisha"
+  },
+  {
+    "type": "monument",
+    "id": "khajuraho",
+    "name": "Khajuraho Temples",
+    "state_id": "madhya_pradesh"
+  },
+  {
+    "type": "monument_qa",
+    "id": "khajuraho_qa",
+    "name": "Khajuraho Temples",
+    "state_id": "madhya_pradesh"
+  },
+  {
+    "type": "monument",
+    "id": "victoria_memorial",
+    "name": "Victoria Memorial",
+    "state_id": "west_bengal"
+  },
+  {
+    "type": "monument_qa",
+    "id": "victoria_memorial_qa",
+    "name": "Victoria Memorial",
+    "state_id": "west_bengal"
+  },
+  {
+    "type": "monument",
+    "id": "mahabodhi_temple",
+    "name": "Mahabodhi Temple, Bodh Gaya",
+    "state_id": "bihar"
+  },
+  {
+    "type": "monument_qa",
+    "id": "mahabodhi_temple_qa",
+    "name": "Mahabodhi Temple, Bodh Gaya",
+    "state_id": "bihar"
+  },
+  {
+    "type": "monument",
+    "id": "charminar",
+    "name": "Charminar",
+    "state_id": "telangana"
+  },
+  {
+    "type": "monument_qa",
+    "id": "charminar_qa",
+    "name": "Charminar",
+    "state_id": "telangana"
+  },
+  {
+    "type": "monument",
+    "id": "golden_temple",
+    "name": "Golden Temple (Harmandir Sahib)",
+    "state_id": "punjab"
+  },
+  {
+    "type": "monument_qa",
+    "id": "golden_temple_qa",
+    "name": "Golden Temple (Harmandir Sahib)",
+    "state_id": "punjab"
+  },
+  {
+    "type": "monument",
+    "id": "hadimba_temple",
+    "name": "Hadimba Temple",
+    "state_id": "himachal_pradesh"
+  },
+  {
+    "type": "monument_qa",
+    "id": "hadimba_temple_qa",
+    "name": "Hadimba Temple",
+    "state_id": "himachal_pradesh"
+  },
+  {
+    "type": "tourist_place",
+    "id": "spiti_valley",
+    "name": "Spiti Valley",
+    "state_id": "himachal_pradesh"
+  },
+  {
+    "type": "tourist_place",
+    "id": "kasol",
+    "name": "Kasol & Kheerganga",
+    "state_id": "himachal_pradesh"
+  },
+  {
+    "type": "tourist_place",
+    "id": "alleppey_backwaters",
+    "name": "Alleppey (Alappuzha) Backwaters",
+    "state_id": "kerala"
+  },
+  {
+    "type": "tourist_place",
+    "id": "munnar",
+    "name": "Munnar Tea Gardens",
+    "state_id": "kerala"
+  },
+  {
+    "type": "tourist_place",
+    "id": "jaisalmer",
+    "name": "Jaisalmer (Golden City)",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "tourist_place",
+    "id": "ranthambore",
+    "name": "Ranthambore Tiger Reserve",
+    "state_id": "rajasthan"
+  },
+  {
+    "type": "tourist_place",
+    "id": "gurudongmar_lake",
+    "name": "Gurudongmar Lake",
+    "state_id": "sikkim"
+  },
+  {
+    "type": "tourist_place",
+    "id": "living_root_bridges",
+    "name": "Living Root Bridges, Meghalaya",
+    "state_id": "meghalaya"
+  },
+  {
+    "type": "tourist_place",
+    "id": "kaziranga",
+    "name": "Kaziranga National Park",
+    "state_id": "assam"
+  },
+  {
+    "type": "tourist_place",
+    "id": "valley_of_flowers",
+    "name": "Valley of Flowers",
+    "state_id": "uttarakhand"
+  },
+  {
+    "type": "tourist_place",
+    "id": "kanha_tiger_reserve",
+    "name": "Kanha Tiger Reserve",
+    "state_id": "madhya_pradesh"
+  },
+  {
+    "type": "tourist_place",
+    "id": "chilika_lake",
+    "name": "Chilika Lake",
+    "state_id": "odisha"
+  },
+  {
+    "type": "tourist_place",
+    "id": "dudhsagar_falls",
+    "name": "Dudhsagar Falls",
+    "state_id": "goa"
+  },
+  {
+    "type": "tourist_place",
+    "id": "rann_of_kutch",
+    "name": "Rann of Kutch",
+    "state_id": "gujarat"
+  },
+  {
+    "type": "faq",
+    "id": "best_beach_india",
+    "name": "best_beach_india",
+    "state_id": ""
+  },
+  {
+    "type": "faq",
+    "id": "best_wildlife_india",
+    "name": "best_wildlife_india",
+    "state_id": ""
+  },
+  {
+    "type": "faq",
+    "id": "best_food_india",
+    "name": "best_food_india",
+    "state_id": ""
+  },
+  {
+    "type": "faq",
+    "id": "best_time_visit_india",
+    "name": "best_time_visit_india",
+    "state_id": ""
+  },
+  {
+    "type": "faq",
+    "id": "india_unesco_sites",
+    "name": "india_unesco_sites",
+    "state_id": ""
+  },
+  {
+    "type": "faq",
+    "id": "spiritual_india",
+    "name": "spiritual_india",
+    "state_id": ""
+  }
+]

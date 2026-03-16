@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+{% block title %}BharatVerse — Explore India's Heritage Digitally{% endblock %}
+
+{% block content %}
+
+<!-- ════════════════════════ HERO ════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+
+    <!-- Left: Text -->
+    <div class="hero-text">
+      <div class="hero-label">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+          <circle cx="6" cy="6" r="6"/>
+        </svg>
+        AI-Powered Cultural Intelligence
+      </div>
+
+      <h1 class="hero-title">
+        Explore <em>India's</em>
+        <strong>Heritage Digitally</strong>
+      </h1>
+
+      <p class="hero-sub">
+        Discover 28 states, 400+ monuments, 200+ festivals, and the soul of
+        every region — guided by AI that understands India as deeply as you do.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/explore" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+          Explore the Map
+        </a>
+        <a href="#interests" class="btn-secondary">
+          By Interest
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-value">28</div>
+          <div class="hero-stat-label">States</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">400+</div>
+          <div class="hero-stat-label">Monuments</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">200+</div>
+          <div class="hero-stat-label">Festivals</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">AI</div>
+          <div class="hero-stat-label">Powered</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: India Map (SVG placeholder — replace with real TopoJSON in Phase 5) -->
+    <div class="map-wrap">
+      <div class="map-container" id="indiaMapContainer">
+        <!-- Simplified India outline SVG -->
+        <svg class="india-map-svg" viewBox="0 0 500 560" id="indiaMap">
+          <defs>
+            <filter id="mapGlow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Individual state paths: data-id, data-name, data-capital, data-region -->
+          <!-- NOTE: These are placeholder simplified paths. 
+               Replace with accurate GeoJSON paths from:
+               https://github.com/geohacker/india (MIT license)
+               or use Leaflet.js with choropleth in Phase 5 -->
+
+          <!-- Jammu & Kashmir -->
+          <path class="state-path" data-id="jammu_kashmir" data-name="Jammu & Kashmir" data-capital="Srinagar" data-region="North"
+            d="M120,20 L200,15 L230,50 L200,80 L160,90 L120,70 Z"/>
+
+          <!-- Himachal Pradesh -->
+          <path class="state-path" data-id="himachal_pradesh" data-name="Himachal Pradesh" data-capital="Shimla" data-region="North"
+            d="M160,90 L200,80 L220,110 L190,130 L160,120 Z"/>
+
+          <!-- Punjab -->
+          <path class="state-path" data-id="punjab" data-name="Punjab" data-capital="Chandigarh" data-region="North"
+            d="M120,70 L160,90 L160,120 L130,130 L110,110 Z"/>
+
+          <!-- Haryana -->
+          <path class="state-path" data-id="haryana" data-name="Haryana" data-capital="Chandigarh" data-region="North"
+            d="M130,130 L160,120 L180,150 L155,170 L130,160 Z"/>
+
+          <!-- Uttarakhand -->
+          <path class="state-path" data-id="uttarakhand" data-name="Uttarakhand" data-capital="Dehradun" data-region="North"
+            d="M190,130 L240,115 L255,145 L220,165 L180,150 Z"/>
+
+          <!-- Uttar Pradesh -->
+          <path class="state-path" data-id="uttar_pradesh" data-name="Uttar Pradesh" data-capital="Lucknow" data-region="North"
+            d="M130,160 L155,170 L220,165 L260,180 L270,220 L230,240 L180,230 L140,200 Z"/>
+
+          <!-- Rajasthan -->
+          <path class="state-path" data-id="rajasthan" data-name="Rajasthan" data-capital="Jaipur" data-region="North-West"
+            d="M60,130 L130,130 L130,160 L140,200 L110,250 L60,240 L40,200 L50,160 Z"/>
+
+          <!-- Gujarat -->
+          <path class="state-path" data-id="gujarat" data-name="Gujarat" data-capital="Gandhinagar" data-region="West"
+            d="M40,200 L60,240 L75,280 L50,310 L20,300 L10,260 L20,230 Z"/>
+
+          <!-- Maharashtra -->
+          <path class="state-path" data-id="maharashtra" data-name="Maharashtra" data-capital="Mumbai" data-region="West"
+            d="M75,280 L110,250 L180,230 L210,260 L200,300 L160,320 L110,310 L80,300 Z"/>
+
+          <!-- Bihar -->
+          <path class="state-path" data-id="bihar" data-name="Bihar" data-capital="Patna" data-region="East"
+            d="M270,220 L320,210 L335,235 L310,260 L260,255 L230,240 Z"/>
+
+          <!-- Jharkhand -->
+          <path class="state-path" data-id="jharkhand" data-name="Jharkhand" data-capital="Ranchi" data-region="East"
+            d="M260,255 L310,260 L320,290 L290,310 L255,300 Z"/>
+
+          <!-- West Bengal -->
+          <path class="state-path" data-id="west_bengal" data-name="West Bengal" data-capital="Kolkata" data-region="East"
+            d="M320,210 L360,200 L370,240 L355,280 L320,290 L310,260 L335,235 Z"/>
+
+          <!-- Odisha -->
+          <path class="state-path" data-id="odisha" data-name="Odisha" data-capital="Bhubaneswar" data-region="East"
+            d="M255,300 L290,310 L320,290 L330,320 L305,350 L265,340 L250,320 Z"/>
+
+          <!-- Chhattisgarh -->
+          <path class="state-path" data-id="chhattisgarh" data-name="Chhattisgarh" data-capital="Raipur" data-region="Central"
+            d="M200,300 L255,300 L250,320 L265,340 L240,360 L205,355 L190,330 Z"/>
+
+          <!-- Madhya Pradesh -->
+          <path class="state-path" data-id="madhya_pradesh" data-name="Madhya Pradesh" data-capital="Bhopal" data-region="Central"
+            d="M110,250 L180,230 L230,240 L260,255 L255,300 L200,300 L160,320 L110,310 Z"/>
+
+          <!-- Telangana -->
+          <path class="state-path" data-id="telangana" data-name="Telangana" data-capital="Hyderabad" data-region="South"
+            d="M190,330 L205,355 L240,360 L245,390 L215,400 L185,380 L175,355 Z"/>
+
+          <!-- Andhra Pradesh -->
+          <path class="state-path" data-id="andhra_pradesh" data-name="Andhra Pradesh" data-capital="Amaravati" data-region="South"
+            d="M185,380 L215,400 L245,390 L250,420 L220,440 L185,420 L170,400 Z"/>
+
+          <!-- Karnataka -->
+          <path class="state-path" data-id="karnataka" data-name="Karnataka" data-capital="Bengaluru" data-region="South"
+            d="M140,355 L175,355 L185,380 L170,400 L145,415 L120,400 L115,370 Z"/>
+
+          <!-- Goa -->
+          <path class="state-path" data-id="goa" data-name="Goa" data-capital="Panaji" data-region="West"
+            d="M115,370 L130,365 L135,380 L120,385 Z"/>
+
+          <!-- Kerala -->
+          <path class="state-path" data-id="kerala" data-name="Kerala" data-capital="Thiruvananthapuram" data-region="South"
+            d="M135,415 L145,415 L120,400 L115,430 L120,460 L130,490 L120,510 L110,480 L115,450 Z"/>
+
+          <!-- Tamil Nadu -->
+          <path class="state-path" data-id="tamil_nadu" data-name="Tamil Nadu" data-capital="Chennai" data-region="South"
+            d="M145,415 L185,420 L195,450 L175,480 L155,500 L130,490 L120,460 L115,430 Z"/>
+
+          <!-- Assam -->
+          <path class="state-path" data-id="assam" data-name="Assam" data-capital="Dispur" data-region="North-East"
+            d="M360,200 L400,195 L420,215 L400,235 L370,240 Z"/>
+
+          <!-- Meghalaya -->
+          <path class="state-path" data-id="meghalaya" data-name="Meghalaya" data-capital="Shillong" data-region="North-East"
+            d="M370,240 L400,235 L410,255 L385,265 L360,260 Z"/>
+
+          <!-- Nagaland -->
+          <path class="state-path" data-id="nagaland" data-name="Nagaland" data-capital="Kohima" data-region="North-East"
+            d="M420,215 L445,210 L450,235 L425,240 L400,235 Z"/>
+
+          <!-- Manipur -->
+          <path class="state-path" data-id="manipur" data-name="Manipur" data-capital="Imphal" data-region="North-East"
+            d="M425,240 L450,235 L455,260 L435,270 L410,265 Z"/>
+
+          <!-- Mizoram -->
+          <path class="state-path" data-id="mizoram" data-name="Mizoram" data-capital="Aizawl" data-region="North-East"
+            d="M410,265 L435,270 L440,295 L415,300 L400,285 Z"/>
+
+          <!-- Tripura -->
+          <path class="state-path" data-id="tripura" data-name="Tripura" data-capital="Agartala" data-region="North-East"
+            d="M385,265 L410,265 L400,285 L380,280 Z"/>
+
+          <!-- Arunachal Pradesh -->
+          <path class="state-path" data-id="arunachal_pradesh" data-name="Arunachal Pradesh" data-capital="Itanagar" data-region="North-East"
+            d="M370,160 L440,155 L460,185 L445,210 L400,195 L360,200 L355,180 Z"/>
+
+          <!-- Sikkim -->
+          <path class="state-path" data-id="sikkim" data-name="Sikkim" data-capital="Gangtok" data-region="North-East"
+            d="M355,180 L360,200 L340,205 L335,185 Z"/>
+        </svg>
+      </div>
+
+      <!-- Map tooltip -->
+      <div class="map-tooltip" id="mapTooltip">
+        <div class="map-tooltip-name" id="tooltipName"></div>
+        <div class="map-tooltip-sub"  id="tooltipSub"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ TRENDING ════════════════════ -->
+<section class="strip-section reveal">
+  <div class="section-header" style="max-width:1400px;margin:0 auto;padding:0 2rem 1.5rem">
+    <div>
+      <div class="section-eyebrow">Right Now</div>
+      <h2 class="section-title">Trending <em>States</em></h2>
+    </div>
+    <a href="/explore" class="btn-secondary" style="font-size:0.8rem;padding:0.5rem 1.2rem">See All</a>
+  </div>
+  <div class="strip-scroll" id="trendingStrip">
+    <!-- Populated by JS -->
+    {% for _ in range(6) %}
+    <div class="state-chip skeleton" style="height:140px"></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ════════════════════ INTERESTS ════════════════════ -->
+<section class="interests-section reveal" id="interests">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Personalized</div>
+      <h2 class="section-title">Explore by <em>Interest</em></h2>
+    </div>
+  </div>
+
+  <div class="interest-pills">
+    <button class="interest-pill" data-tag="heritage">
+      <span class="pill-icon">🏛️</span> Heritage
+    </button>
+    <button class="interest-pill" data-tag="foodie">
+      <span class="pill-icon">🍛</span> Foodie
+    </button>
+    <button class="interest-pill" data-tag="adventure">
+      <span class="pill-icon">🏔️</span> Adventure
+    </button>
+    <button class="interest-pill" data-tag="spiritual">
+      <span class="pill-icon">🪔</span> Spiritual
+    </button>
+    <button class="interest-pill" data-tag="nature">
+      <span class="pill-icon">🌿</span> Nature
+    </button>
+  </div>
+
+  <div class="interest-results" id="interestResults"></div>
+</section>
+
+<!-- ════════════════════ FEATURES ════════════════════ -->
+<section style="padding:5rem 0" class="reveal">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Platform</div>
+      <h2 class="section-title">What's Inside <em>BharatVerse</em></h2>
+    </div>
+  </div>
+  <div style="max-width:1400px;margin:0 auto;padding:0 2rem;
+              display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem">
+    {% set features = [
+      ('🗺️','Interactive Map','Click any of India\'s 28 states to dive into its culture, food, festivals and monuments.'),
+      ('🤖','AI Chatbot','Ask anything about India. Our RAG-powered chatbot retrieves answers from our knowledge base.'),
+      ('🎯','Personalised Recs','The more you explore, the smarter the recommendations. Heritage or foodie — we know you.'),
+      ('🕶️','VR Monuments','Step inside Ajanta Caves, Taj Mahal, and Hampi with our 360° VR viewer.'),
+      ('😊','Sentiment Analysis','Every review is scored by AI. See what travellers really think.'),
+      ('🌐','All 28 States','From Nagaland\'s Hornbill Festival to Kerala\'s backwaters — every state covered.'),
+    ] %}
+    {% for icon, title, desc in features %}
+    <div class="card" style="pointer-events:none">
+      <div class="card-body" style="padding:1.5rem">
+        <div style="font-size:2rem;margin-bottom:0.75rem">{{ icon }}</div>
+        <div class="card-title">{{ title }}</div>
+        <div class="card-sub" style="margin-top:0.4rem">{{ desc }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* Map interaction */
+(function() {
+  const paths   = document.querySelectorAll('.state-path');
+  const tooltip = document.getElementById('mapTooltip');
+  const tName   = document.getElementById('tooltipName');
+  const tSub    = document.getElementById('tooltipSub');
+  const mapCont = document.getElementById('indiaMapContainer');
+
+  paths.forEach(path => {
+    path.addEventListener('mouseenter', e => {
+      tName.textContent = path.dataset.name || '';
+      tSub.textContent  = `${path.dataset.capital} · ${path.dataset.region}`;
+      tooltip.classList.add('visible');
+    });
+    path.addEventListener('mousemove', e => {
+      const rect = mapCont.getBoundingClientRect();
+      let x = e.clientX - rect.left + 12;
+      let y = e.clientY - rect.top  + 12;
+      // Keep within container
+      if (x + 160 > rect.width) x = e.clientX - rect.left - 170;
+      tooltip.style.left = x + 'px';
+      tooltip.style.top  = y + 'px';
+    });
+    path.addEventListener('mouseleave', () => tooltip.classList.remove('visible'));
+    path.addEventListener('click', () => {
+      const id = path.dataset.id;
+      if (id) window.location.href = `/state/${id}`;
+    });
+  });
+})();
+</script>
+{% endblock %}

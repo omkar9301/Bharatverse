@@ -1,0 +1,136 @@
+{
+  "state_to_foods": {
+    "maharashtra": [
+      "vada_pav",
+      "misal_pav",
+      "kolhapuri_chicken",
+      "puran_poli"
+    ],
+    "rajasthan": [
+      "dal_baati_churma",
+      "laal_maas",
+      "pyaaz_kachori"
+    ],
+    "kerala": [
+      "kerala_sadhya",
+      "puttu_kadala",
+      "fish_molee"
+    ],
+    "tamil_nadu": [
+      "dosa",
+      "idli_sambar",
+      "chettinad_chicken"
+    ],
+    "gujarat": [
+      "dhokla",
+      "thepla"
+    ],
+    "west_bengal": [
+      "hilsa_mustard",
+      "mishti_doi"
+    ],
+    "uttar_pradesh": [
+      "tunday_kebab",
+      "lucknowi_biryani"
+    ],
+    "karnataka": [
+      "bisi_bele_bath"
+    ],
+    "punjab": [
+      "butter_chicken",
+      "amritsari_kulcha"
+    ],
+    "himachal_pradesh": [],
+    "goa": [],
+    "odisha": [
+      "dalma"
+    ],
+    "madhya_pradesh": [
+      "poha_jalebi"
+    ],
+    "assam": [
+      "duck_banana_flower"
+    ],
+    "telangana": [
+      "hyderabadi_biryani"
+    ],
+    "uttarakhand": [],
+    "bihar": [],
+    "andhra_pradesh": [],
+    "sikkim": [],
+    "meghalaya": [],
+    "nagaland": [
+      "smoked_pork_axone"
+    ],
+    "manipur": [],
+    "arunachal_pradesh": [],
+    "mizoram": [],
+    "tripura": [],
+    "jharkhand": [],
+    "chhattisgarh": [],
+    "haryana": []
+  },
+  "state_to_monuments": {
+    "maharashtra": [
+      "ellora_caves",
+      "ajanta_caves"
+    ],
+    "rajasthan": [
+      "mehrangarh_fort",
+      "amber_fort",
+      "hawa_mahal"
+    ],
+    "kerala": [],
+    "tamil_nadu": [
+      "meenakshi_temple",
+      "mahabalipuram"
+    ],
+    "gujarat": [
+      "somnath_temple"
+    ],
+    "west_bengal": [
+      "victoria_memorial"
+    ],
+    "uttar_pradesh": [
+      "taj_mahal",
+      "varanasi_ghats",
+      "agra_fort"
+    ],
+    "karnataka": [
+      "hampi",
+      "mysore_palace"
+    ],
+    "punjab": [
+      "golden_temple"
+    ],
+    "himachal_pradesh": [
+      "hadimba_temple"
+    ],
+    "goa": [],
+    "odisha": [
+      "konark_sun_temple"
+    ],
+    "madhya_pradesh": [
+      "khajuraho"
+    ],
+    "assam": [],
+    "telangana": [
+      "charminar"
+    ],
+    "uttarakhand": [],
+    "bihar": [
+      "mahabodhi_temple"
+    ],
+    "andhra_pradesh": [],
+    "sikkim": [],
+    "meghalaya": [],
+    "nagaland": [],
+    "manipur": [],
+    "arunachal_pradesh": [],
+    "mizoram": [],
+    "tripura": [],
+    "jharkhand": [],
+    "chhattisgarh": [],
+    "haryana": []
+  }
+}

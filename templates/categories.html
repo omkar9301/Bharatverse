@@ -1,0 +1,379 @@
+{% extends "base.html" %}
+{% block title %}Categories — BharatVerse{% endblock %}
+{% block meta_desc %}Browse India's heritage by category — Festivals, Food, Monuments, Tourist Places across all 28 states.{% endblock %}
+
+{% block content %}
+<div style="max-width:1400px;margin:0 auto;padding:3.5rem 2rem 5rem">
+
+  <!-- Page header -->
+  <div style="margin-bottom:3rem">
+    <div class="section-eyebrow">Browse</div>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,4vw,4rem)">
+      Explore by <em>Category</em>
+    </h1>
+    <p style="color:var(--text-secondary);margin-top:0.75rem;max-width:520px;line-height:1.75">
+      Dive into India's culture through its festivals, food, monuments, and nature.
+      Filter by state or interest to find exactly what you're looking for.
+    </p>
+  </div>
+
+  <!-- Category selector tabs -->
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:2.5rem" id="catSelector">
+    <button class="cat-selector-btn active" data-cat="festivals" onclick="switchCat(this,'festivals')">
+      🎊 Festivals
+    </button>
+    <button class="cat-selector-btn" data-cat="foods" onclick="switchCat(this,'foods')">
+      🍛 Food
+    </button>
+    <button class="cat-selector-btn" data-cat="monuments" onclick="switchCat(this,'monuments')">
+      🏛️ Monuments
+    </button>
+    <button class="cat-selector-btn" data-cat="tourist" onclick="switchCat(this,'tourist')">
+      🌿 Tourist Places
+    </button>
+  </div>
+
+  <!-- Filters row -->
+  <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;
+              padding:1rem 1.25rem;background:var(--bg-card);
+              border:1px solid var(--border);border-radius:var(--radius-lg);
+              margin-bottom:2rem" id="filtersRow">
+
+    <span style="font-size:0.78rem;color:var(--text-muted);font-weight:500;
+                 text-transform:uppercase;letter-spacing:0.08em">Filter:</span>
+
+    <!-- State filter -->
+    <select id="stateFilter" onchange="applyFilters()"
+            style="background:var(--bg-surface);border:1px solid var(--border);
+                   color:var(--ivory);border-radius:var(--radius-md);
+                   padding:0.4rem 0.75rem;font-size:0.82rem;font-family:var(--font-body);
+                   outline:none;cursor:pointer">
+      <option value="">All States</option>
+    </select>
+
+    <!-- Food-specific filters (shown only on food tab) -->
+    <div id="foodFilters" style="display:flex;gap:0.5rem;flex-wrap:wrap">
+      <select id="vegFilter" onchange="applyFilters()"
+              style="background:var(--bg-surface);border:1px solid var(--border);
+                     color:var(--ivory);border-radius:var(--radius-md);
+                     padding:0.4rem 0.75rem;font-size:0.82rem;font-family:var(--font-body);
+                     outline:none;cursor:pointer">
+        <option value="">Veg & Non-Veg</option>
+        <option value="veg">Vegetarian Only</option>
+        <option value="nonveg">Non-Vegetarian Only</option>
+      </select>
+      <select id="spiceFilter" onchange="applyFilters()"
+              style="background:var(--bg-surface);border:1px solid var(--border);
+                     color:var(--ivory);border-radius:var(--radius-md);
+                     padding:0.4rem 0.75rem;font-size:0.82rem;font-family:var(--font-body);
+                     outline:none;cursor:pointer">
+        <option value="">All Spice Levels</option>
+        <option value="Mild">Mild</option>
+        <option value="Medium">Medium</option>
+        <option value="Spicy">Spicy</option>
+        <option value="Very Spicy">Very Spicy</option>
+      </select>
+    </div>
+
+    <!-- Monument-specific filters -->
+    <div id="monumentFilters" style="display:none;gap:0.5rem;flex-wrap:wrap">
+      <label style="display:flex;align-items:center;gap:0.4rem;
+                    font-size:0.82rem;color:var(--text-secondary);cursor:pointer">
+        <input type="checkbox" id="unescoFilter" onchange="applyFilters()"
+               style="accent-color:var(--saffron)"/>
+        UNESCO only
+      </label>
+      <label style="display:flex;align-items:center;gap:0.4rem;
+                    font-size:0.82rem;color:var(--text-secondary);cursor:pointer">
+        <input type="checkbox" id="vrFilter" onchange="applyFilters()"
+               style="accent-color:var(--saffron)"/>
+        VR Available
+      </label>
+    </div>
+
+    <!-- Result count -->
+    <span id="resultCount"
+          style="margin-left:auto;font-size:0.78rem;color:var(--text-muted)">
+    </span>
+  </div>
+
+  <!-- Grid -->
+  <div id="categoryGrid" style="display:grid;
+       grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem">
+    <!-- Populated by JS -->
+    {% for _ in range(8) %}
+    <div class="skeleton" style="height:280px;border-radius:16px"></div>
+    {% endfor %}
+  </div>
+
+  <!-- Empty state -->
+  <div id="emptyState" style="display:none;text-align:center;padding:4rem 2rem;
+       color:var(--text-muted)">
+    <div style="font-size:3rem;margin-bottom:1rem">🔍</div>
+    <p style="font-size:1rem">No results match your filters.</p>
+    <button onclick="clearFilters()" class="btn-secondary"
+            style="margin-top:1rem;display:inline-flex">Clear Filters</button>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.cat-selector-btn {
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.7rem 1.4rem;
+  border:1px solid var(--border);border-radius:40px;
+  font-size:0.88rem;font-weight:500;font-family:var(--font-body);
+  color:var(--text-secondary);background:var(--bg-card);
+  cursor:pointer;transition:all 0.2s;
+}
+.cat-selector-btn:hover {
+  border-color:var(--saffron);color:var(--ivory);
+}
+.cat-selector-btn.active {
+  background:var(--saffron);border-color:var(--saffron);
+  color:#fff;box-shadow:0 4px 16px rgba(249,115,22,0.35);
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ── Data store ────────────────────────────────────────────────
+let allData = { festivals: [], foods: [], monuments: [], tourist: [] };
+let currentCat = 'festivals';
+
+// ── Populate state dropdown ────────────────────────────────────
+async function loadStates() {
+  const res = await BV.API.get('/states/');
+  if (!res.success) return;
+  const sel = document.getElementById('stateFilter');
+  res.data.states.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = s.name;
+    sel.appendChild(opt);
+  });
+}
+
+// ── Load all category data ─────────────────────────────────────
+async function loadAll() {
+  const [fv, fd, mn, tp] = await Promise.all([
+    BV.API.get('/states/').then(r => {
+      // pull festivals from all states
+      return BV.API.get('/search?q=festival&limit=50');
+    }),
+    BV.API.get('/search?q=food&limit=50'),
+    BV.API.get('/search?q=monument&limit=50'),
+    BV.API.get('/search?q=tourist&limit=50'),
+  ]);
+
+  // Better: load directly from known endpoints
+  await loadCategoryData();
+}
+
+async function loadCategoryData() {
+  // Load all foods
+  const statesRes = await BV.API.get('/states/');
+  if (!statesRes.success) return;
+
+  const states = statesRes.data.states;
+  let festivals = [], foods = [], monuments = [], tourist = [];
+
+  // Fetch per state (parallel)
+  await Promise.all(states.map(async s => {
+    const [fv, fd, mn, tp] = await Promise.all([
+      BV.API.get(`/states/${s.id}/festivals`),
+      BV.API.get(`/states/${s.id}/foods`),
+      BV.API.get(`/states/${s.id}/monuments`),
+      BV.API.get(`/states/${s.id}/tourist`),
+    ]);
+    if (fv.success) festivals.push(...fv.data.festivals);
+    if (fd.success) foods.push(...fd.data.foods);
+    if (mn.success) monuments.push(...mn.data.monuments);
+    if (tp.success) tourist.push(...tp.data.tourist_places);
+  }));
+
+  allData = { festivals, foods, monuments, tourist };
+  renderGrid();
+}
+
+// ── Switch category tab ────────────────────────────────────────
+function switchCat(btn, cat) {
+  document.querySelectorAll('.cat-selector-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat = cat;
+
+  // Show/hide relevant filters
+  document.getElementById('foodFilters').style.display     = cat === 'foods'     ? 'flex' : 'none';
+  document.getElementById('monumentFilters').style.display = cat === 'monuments' ? 'flex' : 'none';
+
+  renderGrid();
+}
+
+// ── Apply filters & re-render ──────────────────────────────────
+function applyFilters() { renderGrid(); }
+
+function clearFilters() {
+  document.getElementById('stateFilter').value = '';
+  document.getElementById('vegFilter').value   = '';
+  document.getElementById('spiceFilter').value = '';
+  document.getElementById('unescoFilter').checked = false;
+  document.getElementById('vrFilter').checked    = false;
+  renderGrid();
+}
+
+// ── Render grid ────────────────────────────────────────────────
+function renderGrid() {
+  const grid      = document.getElementById('categoryGrid');
+  const empty     = document.getElementById('emptyState');
+  const countEl   = document.getElementById('resultCount');
+  const stateVal  = document.getElementById('stateFilter').value;
+  const vegVal    = document.getElementById('vegFilter').value;
+  const spiceVal  = document.getElementById('spiceFilter').value;
+  const unescoVal = document.getElementById('unescoFilter').checked;
+  const vrVal     = document.getElementById('vrFilter').checked;
+
+  let items = [...(allData[currentCat] || [])];
+
+  // State filter
+  if (stateVal) items = items.filter(i => i.state_id === stateVal);
+
+  // Category-specific filters
+  if (currentCat === 'foods') {
+    if (vegVal === 'veg')    items = items.filter(i => i.is_vegetarian);
+    if (vegVal === 'nonveg') items = items.filter(i => !i.is_vegetarian);
+    if (spiceVal)            items = items.filter(i => i.spice_level && i.spice_level.includes(spiceVal));
+  }
+  if (currentCat === 'monuments') {
+    if (unescoVal) items = items.filter(i => i.unesco);
+    if (vrVal)     items = items.filter(i => i.vr_available);
+  }
+
+  countEl.textContent = `${items.length} result${items.length !== 1 ? 's' : ''}`;
+
+  if (items.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  grid.innerHTML = items.map(item => renderCard(item, currentCat)).join('');
+}
+
+// ── Card renderers ─────────────────────────────────────────────
+function renderCard(item, cat) {
+  const stateLabel = (item.state_id || '').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+
+  if (cat === 'festivals') {
+    return `
+    <div class="card reveal" onclick="window.location='/state/${item.state_id}#panel-festivals'">
+      <div class="card-img-placeholder">🎊</div>
+      <div class="card-body">
+        <div class="card-tag">${item.type || 'Festival'}</div>
+        <div class="card-title">${item.name}</div>
+        <div class="card-sub">${stateLabel} &nbsp;·&nbsp; ${item.month || ''}</div>
+        <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:0.5rem;
+                  line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;
+                  -webkit-box-orient:vertical;overflow:hidden">
+          ${item.significance || ''}
+        </p>
+        ${item.unesco_recognized
+          ? `<div style="margin-top:0.6rem"><span class="unesco-badge">UNESCO Recognized</span></div>`
+          : ''}
+      </div>
+      <div class="card-footer">
+        <span class="card-score">⭐ ${item.popularity_score || ''}</span>
+        <span style="font-size:0.72rem;color:var(--text-muted)">${item.duration_days || ''} days</span>
+      </div>
+    </div>`;
+  }
+
+  if (cat === 'foods') {
+    const vegBadge = item.is_vegetarian
+      ? `<span class="badge badge-veg">Veg</span>`
+      : `<span class="badge badge-nonveg">Non-Veg</span>`;
+    return `
+    <div class="card reveal" onclick="window.location='/food/${item.id}'">
+      <div class="card-img-placeholder">🍛</div>
+      <div class="card-body">
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.4rem">
+          ${vegBadge}
+          <span class="badge badge-spicy">${item.spice_level || ''}</span>
+        </div>
+        <div class="card-title">${item.name}</div>
+        <div class="card-sub">${stateLabel} &nbsp;·&nbsp; ${item.price_range || ''}</div>
+        <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:0.5rem;
+                  line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;
+                  -webkit-box-orient:vertical;overflow:hidden">
+          ${item.description || ''}
+        </p>
+      </div>
+      <div class="card-footer">
+        <span class="card-score">⭐ ${item.popularity_score || ''}</span>
+        <span style="font-size:0.72rem;color:var(--text-muted)">${(item.meal_time || []).join(' / ')}</span>
+      </div>
+    </div>`;
+  }
+
+  if (cat === 'monuments') {
+    return `
+    <div class="card reveal" onclick="window.location='/monument/${item.id}'">
+      <div class="card-img-placeholder">🏛️</div>
+      <div class="card-body">
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.4rem">
+          ${item.unesco ? `<span class="unesco-badge">UNESCO</span>` : ''}
+          ${item.vr_available ? `<span class="vr-badge">🕶️ VR</span>` : ''}
+        </div>
+        <div class="monument-era">${item.dynasty || ''} · ${item.era || ''}</div>
+        <div class="card-title">${item.name}</div>
+        <div class="card-sub">${item.city || ''}, ${stateLabel}</div>
+        <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:0.5rem;
+                  line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;
+                  -webkit-box-orient:vertical;overflow:hidden">
+          ${item.description || ''}
+        </p>
+      </div>
+      <div class="card-footer">
+        <span class="card-score">⭐ ${item.popularity_score || ''}</span>
+        <span style="font-size:0.72rem;color:var(--text-muted)">${item.type || ''}</span>
+      </div>
+    </div>`;
+  }
+
+  if (cat === 'tourist') {
+    return `
+    <div class="card reveal" onclick="window.location='/state/${item.state_id}'">
+      <div class="card-img-placeholder">🌿</div>
+      <div class="card-body">
+        <div class="card-tag">${item.type || 'Tourist Place'}</div>
+        <div class="card-title">${item.name}</div>
+        <div class="card-sub">${stateLabel}</div>
+        <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:0.5rem;
+                  line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;
+                  -webkit-box-orient:vertical;overflow:hidden">
+          ${item.description || ''}
+        </p>
+        ${item.hidden_gem
+          ? `<span style="display:inline-block;margin-top:0.5rem;font-size:0.68rem;
+                           padding:2px 8px;background:rgba(212,168,67,0.12);
+                           border:1px solid var(--border-gold);color:var(--gold-light);
+                           border-radius:4px">💎 Hidden Gem</span>`
+          : ''}
+      </div>
+      <div class="card-footer">
+        <span class="card-score">⭐ ${item.popularity_score || ''}</span>
+        <span style="font-size:0.72rem;color:var(--text-muted)">${item.best_time_to_visit || ''}</span>
+      </div>
+    </div>`;
+  }
+  return '';
+}
+
+// ── Init ──────────────────────────────────────────────────────
+loadStates();
+loadCategoryData();
+</script>
+{% endblock %}

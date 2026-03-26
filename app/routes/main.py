@@ -32,11 +32,32 @@ def explore():
     return render_template("explore.html",
                            trending=rec_svc.trending(ml, top_n=8))
 
+@main_bp.route("/categories")
+def categories_page():
+    return render_template("categories.html")
+
 
 @main_bp.route("/dashboard")
 def dashboard():
     return render_template("dashboard.html")
 
+@main_bp.route("/food/<food_id>")
+def food_page(food_id: str):
+    ml   = current_app.ml
+    food = data_service.get_food_detail(food_id, ml)
+    if not food:
+        return render_template("404.html"), 404
+    similar = rec_svc.similar_foods(food_id, ml, top_n=4)
+    return render_template("food_detail.html", food=food, similar=similar)
+
+@main_bp.route("/monument/<monument_id>")
+def monument_page(monument_id: str):
+    ml  = current_app.ml
+    mon = data_service.get_monument_detail(monument_id, ml)
+    if not mon:
+        return render_template("404.html"), 404
+    similar = rec_svc.similar_monuments(monument_id, ml, top_n=4)
+    return render_template("monument_detail.html", monument=mon, similar=similar)
 
 @main_bp.errorhandler(404)
 def not_found(e):

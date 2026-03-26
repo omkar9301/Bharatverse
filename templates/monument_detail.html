@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% block title %}{{ monument.name }} — BharatVerse{% endblock %}
+{% block meta_desc %}{{ monument.description[:120] }}{% endblock %}
+
+{% block content %}
+<div style="max-width:1100px;margin:0 auto;padding:3rem 2rem 5rem">
+
+  <!-- Breadcrumb -->
+  <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:2rem">
+    <a href="/" style="color:var(--saffron)">Home</a>
+    <span style="margin:0 0.4rem">›</span>
+    <a href="/state/{{ monument.state_id }}" style="color:var(--saffron)">
+      {{ monument.state_id | replace('_',' ') | title }}
+    </a>
+    <span style="margin:0 0.4rem">›</span>
+    {{ monument.name }}
+  </div>
+
+  <!-- Hero row -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
+
+    <!-- Left: image placeholder -->
+    <div style="background:linear-gradient(135deg,var(--bg-card-hover),var(--bg-surface));
+                border-radius:var(--radius-xl);aspect-ratio:4/3;
+                display:flex;align-items:center;justify-content:center;
+                font-size:7rem;border:1px solid var(--border);position:relative">
+      🏛️
+      {% if monument.vr_available %}
+      <button onclick="alert('VR experience coming in Phase 5!')"
+              style="position:absolute;bottom:1rem;right:1rem;
+                     padding:0.5rem 1rem;border-radius:20px;
+                     background:rgba(99,102,241,0.85);color:#fff;
+                     font-size:0.78rem;font-weight:600;cursor:pointer;
+                     border:none;display:flex;align-items:center;gap:0.4rem">
+        🕶️ View in VR
+      </button>
+      {% endif %}
+    </div>
+
+    <!-- Right: info -->
+    <div>
+      <!-- Badges -->
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
+        {% if monument.unesco %}
+        <span class="unesco-badge">🏆 UNESCO World Heritage</span>
+        {% endif %}
+        {% if monument.vr_available %}
+        <span class="vr-badge">🕶️ VR Available</span>
+        {% endif %}
+        <span class="badge" style="background:var(--gold-dim);color:var(--gold-light)">
+          {{ monument.type }}
+        </span>
+      </div>
+
+      <!-- Name -->
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);
+                 font-weight:300;color:var(--ivory);line-height:1.15;margin-bottom:0.4rem">
+        {{ monument.name }}
+      </h1>
+      <div style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.75rem">
+        {{ monument.city }} &nbsp;·&nbsp;
+        {{ monument.state_id | replace('_',' ') | title }}
+      </div>
+      <div style="font-size:0.82rem;color:var(--gold);font-style:italic;margin-bottom:1.5rem">
+        {{ monument.dynasty }} &nbsp;·&nbsp; {{ monument.era }}
+        &nbsp;·&nbsp; Built by {{ monument.built_by }}
+      </div>
+
+      <p style="color:var(--text-secondary);line-height:1.75;font-size:0.95rem;margin-bottom:1.75rem">
+        {{ monument.description }}
+      </p>
+
+      <!-- Entry fee & hours -->
+      {% if monument.entry_fee %}
+      <div style="display:flex;flex-wrap:wrap;gap:1.5rem;
+                  background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-md);padding:1rem 1.25rem;margin-bottom:1.25rem">
+        <div>
+          <div style="font-size:0.7rem;color:var(--text-muted);
+                      text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.2rem">
+            Indian Citizens
+          </div>
+          <div style="font-size:1.1rem;color:var(--ivory);font-weight:600">
+            {{ monument.entry_fee.indian }}
+          </div>
+        </div>
+        {% if monument.entry_fee.foreign %}
+        <div>
+          <div style="font-size:0.7rem;color:var(--text-muted);
+                      text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.2rem">
+            Foreign Visitors
+          </div>
+          <div style="font-size:1.1rem;color:var(--ivory);font-weight:600">
+            {{ monument.entry_fee.foreign }}
+          </div>
+        </div>
+        {% endif %}
+        {% if monument.visiting_hours %}
+        <div>
+          <div style="font-size:0.7rem;color:var(--text-muted);
+                      text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.2rem">
+            Visiting Hours
+          </div>
+          <div style="font-size:0.85rem;color:var(--ivory)">
+            {{ monument.visiting_hours }}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% if monument.best_time %}
+      <div style="font-size:0.85rem;color:var(--text-secondary)">
+        📅 Best time to visit: <strong style="color:var(--ivory)">{{ monument.best_time }}</strong>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Historical importance -->
+  {% if monument.historical_importance %}
+  <div style="margin-top:2.5rem;background:var(--bg-card);border:1px solid var(--border-gold);
+              border-left:3px solid var(--saffron);border-radius:var(--radius-lg);padding:1.75rem">
+    <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ivory);margin-bottom:0.75rem">
+      Historical Significance
+    </h3>
+    <p style="color:var(--text-secondary);line-height:1.75;font-size:0.92rem">
+      {{ monument.historical_importance }}
+    </p>
+  </div>
+  {% endif %}
+
+  <!-- Tags -->
+  {% if monument.tags %}
+  <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.5rem">
+    {% for tag in monument.tags %}
+    <span style="font-size:0.72rem;padding:3px 10px;
+                 background:var(--saffron-dim);color:var(--saffron);
+                 border:1px solid rgba(249,115,22,0.2);border-radius:20px">
+      {{ tag }}
+    </span>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Sentiment -->
+  <div id="monumentSentiment" style="margin-top:2rem;max-width:500px">
+    <div class="skeleton" style="height:56px;border-radius:8px"></div>
+  </div>
+
+  <!-- Map link -->
+  {% if monument.coordinates %}
+  <div style="margin-top:2rem">
+    <a href="https://www.google.com/maps?q={{ monument.coordinates.lat }},{{ monument.coordinates.lng }}"
+       target="_blank" class="btn-secondary"
+       style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.85rem">
+      📍 View on Google Maps
+    </a>
+  </div>
+  {% endif %}
+
+  <!-- Similar monuments -->
+  {% if similar %}
+  <div style="margin-top:3.5rem">
+    <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:300;
+               color:var(--ivory);margin-bottom:1.5rem">
+      Similar <em style="color:var(--gold-light)">Monuments</em>
+    </h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem">
+      {% for item in similar %}
+      <div class="card" onclick="window.location='/monument/{{ item.id }}'">
+        <div class="card-img-placeholder">🏛️</div>
+        <div class="card-body">
+          <div class="card-title">{{ item.name }}</div>
+          <div class="card-sub">
+            {{ item.state_id | replace('_',' ') | title }} &nbsp;·&nbsp;
+            {{ (item.similarity * 100) | int }}% match
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Back button -->
+  <div style="margin-top:3rem">
+    <a href="/state/{{ monument.state_id }}"
+       style="display:inline-flex;align-items:center;gap:0.5rem;
+              font-size:0.85rem;color:var(--text-muted);transition:color 0.2s"
+       onmouseover="this.style.color='var(--saffron)'"
+       onmouseout="this.style.color='var(--text-muted)'">
+      ← Back to {{ monument.state_id | replace('_',' ') | title }}
+    </a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  BV.loadSentiment('{{ monument.id }}', 'monument', 'monumentSentiment');
+</script>
+{% endblock %}

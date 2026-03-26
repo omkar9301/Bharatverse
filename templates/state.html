@@ -235,7 +235,7 @@
     {% if state.categories.foods %}
     <div class="items-grid">
       {% for food in state.categories.foods %}
-      <div class="card" onclick="window.location='/api/states/food/{{ food.id }}'">
+      <div class="card" onclick="window.location='/food/{{ food.id }}'">
         <div class="card-img-placeholder">🍛</div>
         <div class="card-body">
           <div class="food-badges">

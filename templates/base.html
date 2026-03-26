@@ -27,7 +27,7 @@
     <div class="nav-links">
       <a href="/"         class="nav-link {% if request.endpoint == 'main.index'   %}active{% endif %}">Home</a>
       <a href="/explore"  class="nav-link {% if request.endpoint == 'main.explore' %}active{% endif %}">Explore</a>
-      <a href="#interests" class="nav-link">Categories</a>
+      <a href="/categories" class="nav-link {% if request.endpoint == 'main.categories_page' %}active{% endif %}">Categories</a>
       <a href="/dashboard" class="nav-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}">Dashboard</a>
     </div>
 

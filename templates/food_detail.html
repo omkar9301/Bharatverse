@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block title %}{{ food.name }} — BharatVerse{% endblock %}
+{% block meta_desc %}{{ food.description[:120] }}{% endblock %}
+
+{% block content %}
+<div style="max-width:1100px;margin:0 auto;padding:3rem 2rem 5rem">
+
+  <!-- Breadcrumb -->
+  <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:2rem">
+    <a href="/" style="color:var(--saffron)">Home</a>
+    <span style="margin:0 0.4rem">›</span>
+    <a href="/state/{{ food.state_id }}" style="color:var(--saffron)">
+      {{ food.state_id | replace('_',' ') | title }}
+    </a>
+    <span style="margin:0 0.4rem">›</span>
+    {{ food.name }}
+  </div>
+
+  <!-- Hero row -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
+
+    <!-- Left: image placeholder -->
+    <div style="background:linear-gradient(135deg,var(--bg-card-hover),var(--bg-surface));
+                border-radius:var(--radius-xl);aspect-ratio:4/3;
+                display:flex;align-items:center;justify-content:center;
+                font-size:7rem;border:1px solid var(--border)">
+      🍛
+    </div>
+
+    <!-- Right: info -->
+    <div>
+      <!-- Badges -->
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
+        {% if food.is_vegetarian %}
+        <span class="badge badge-veg">Vegetarian</span>
+        {% else %}
+        <span class="badge badge-nonveg">Non-Vegetarian</span>
+        {% endif %}
+        {% if food.is_vegan %}
+        <span class="badge" style="background:rgba(34,197,94,0.1);color:#4ade80">Vegan</span>
+        {% endif %}
+        <span class="badge badge-spicy">{{ food.spice_level }}</span>
+        <span class="badge" style="background:var(--gold-dim);color:var(--gold-light)">
+          {{ food.type }}
+        </span>
+      </div>
+
+      <!-- Name -->
+      <h1 style="font-family:var(--font-display);font-size:clamp(2.5rem,4vw,3.5rem);
+                 font-weight:300;color:var(--ivory);line-height:1.1;margin-bottom:0.5rem">
+        {{ food.name }}
+      </h1>
+      <div style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1.5rem">
+        {{ food.category }} &nbsp;·&nbsp;
+        {{ food.state_id | replace('_',' ') | title }} &nbsp;·&nbsp;
+        {{ food.meal_time | join(' / ') if food.meal_time }}
+      </div>
+
+      <!-- Description -->
+      <p style="color:var(--text-secondary);line-height:1.75;font-size:0.95rem;margin-bottom:1.75rem">
+        {{ food.description }}
+      </p>
+
+      <!-- Price & Score -->
+      <div style="display:flex;gap:2rem;margin-bottom:1.75rem">
+        <div>
+          <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;
+                      letter-spacing:0.08em;margin-bottom:0.25rem">Price Range</div>
+          <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold-light)">
+            {{ food.price_range }}
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;
+                      letter-spacing:0.08em;margin-bottom:0.25rem">Popularity</div>
+          <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold-light)">
+            ⭐ {{ food.popularity_score }}/10
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+        {% for tag in food.tags %}
+        <span style="font-size:0.72rem;padding:3px 10px;
+                     background:var(--saffron-dim);color:var(--saffron);
+                     border:1px solid rgba(249,115,22,0.2);border-radius:20px">
+          {{ tag }}
+        </span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail cards row -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+              gap:1.25rem;margin-top:3rem">
+
+    <!-- Ingredients -->
+    <div style="background:var(--bg-card);border:1px solid var(--border);
+                border-radius:var(--radius-lg);padding:1.5rem">
+      <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--ivory);
+                 margin-bottom:1rem">Ingredients</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem">
+        {% for ing in food.ingredients %}
+        <li style="display:flex;align-items:center;gap:0.6rem;
+                   font-size:0.85rem;color:var(--text-secondary)">
+          <span style="color:var(--saffron);font-size:0.55rem">●</span>
+          {{ ing }}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <!-- Best Places -->
+    {% if food.best_places %}
+    <div style="background:var(--bg-card);border:1px solid var(--border);
+                border-radius:var(--radius-lg);padding:1.5rem">
+      <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--ivory);
+                 margin-bottom:1rem">Best Places to Try</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.6rem">
+        {% for place in food.best_places %}
+        <li style="display:flex;align-items:flex-start;gap:0.6rem;
+                   font-size:0.85rem;color:var(--text-secondary)">
+          <span style="color:var(--saffron);margin-top:2px">📍</span>
+          {{ place }}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <!-- Nutrition -->
+    {% if food.nutritional_note %}
+    <div style="background:var(--bg-card);border:1px solid var(--border);
+                border-radius:var(--radius-lg);padding:1.5rem">
+      <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--ivory);
+                 margin-bottom:1rem">Nutrition Note</h3>
+      <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.65">
+        {{ food.nutritional_note }}
+      </p>
+    </div>
+    {% endif %}
+
+  </div>
+
+  <!-- Sentiment -->
+  <div id="foodSentiment" style="margin-top:2rem;max-width:500px">
+    <div class="skeleton" style="height:56px;border-radius:8px"></div>
+  </div>
+
+  <!-- Similar dishes -->
+  {% if similar %}
+  <div style="margin-top:3.5rem">
+    <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:300;
+               color:var(--ivory);margin-bottom:1.5rem">
+      Similar <em style="color:var(--gold-light)">Dishes</em>
+    </h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem">
+      {% for item in similar %}
+      <div class="card" onclick="window.location='/food/{{ item.id }}'">
+        <div class="card-img-placeholder">🍛</div>
+        <div class="card-body">
+          <div class="card-title">{{ item.name }}</div>
+          <div class="card-sub">
+            {{ item.state_id | replace('_',' ') | title }} &nbsp;·&nbsp;
+            {{ (item.similarity * 100) | int }}% match
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Back button -->
+  <div style="margin-top:3rem">
+    <a href="/state/{{ food.state_id }}"
+       style="display:inline-flex;align-items:center;gap:0.5rem;
+              font-size:0.85rem;color:var(--text-muted);transition:color 0.2s"
+       onmouseover="this.style.color='var(--saffron)'"
+       onmouseout="this.style.color='var(--text-muted)'">
+      ← Back to {{ food.state_id | replace('_',' ') | title }}
+    </a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  BV.loadSentiment('{{ food.id }}', 'food', 'foodSentiment');
+</script>
+{% endblock %}

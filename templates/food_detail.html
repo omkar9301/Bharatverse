@@ -89,6 +89,9 @@
         </span>
         {% endfor %}
       </div>
+
+      <!-- Save button -->
+      <div id="foodSaveBtn" style="margin-top:1.25rem"></div>
     </div>
   </div>
 
@@ -193,6 +196,8 @@
 {% block extra_js %}
 <script>
   BV.loadSentiment('{{ food.id }}', 'food', 'foodSentiment');
+  BV.logView('{{ food.id }}', 'food', '{{ food.name }}');
+  BV.initSaveButton('foodSaveBtn', '{{ food.id }}', 'food', '{{ food.name }}');
   BV.reviewWidget.init('foodReviewWidget', '{{ food.id }}', 'food',
                        '{{ food.name }}', 'foodSentiment');
 </script>

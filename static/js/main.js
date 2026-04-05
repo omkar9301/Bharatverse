@@ -541,5 +541,69 @@ const reviewWidget = (function () {
   };
 })();
 
+/* ── Log a page view (fire-and-forget) ─────────────────────── */
+function logView(entityId, entityType, entityName) {
+  fetch('/api/auth/history', {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ entity_id: entityId, entity_type: entityType,
+                           entity_name: entityName }),
+  }).catch(() => {});   // silently ignore 401 when not logged in
+}
+
+/* ── Save / unsave button ──────────────────────────────────── */
+async function initSaveButton(containerId, entityId, entityType, entityName) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+
+  let isSaved = false;
+  try {
+    const res  = await fetch(
+      `/api/auth/is_saved?entity_id=${encodeURIComponent(entityId)}&entity_type=${encodeURIComponent(entityType)}`
+    );
+    const data = await res.json();
+    if (data.success) isSaved = data.data.saved;
+  } catch(e) {}
+
+  _renderSaveBtn(c, entityId, entityType, entityName, isSaved);
+}
+
+function _renderSaveBtn(c, entityId, entityType, entityName, saved) {
+  const safeName = entityName.replace(/'/g, "\\'");
+  c.innerHTML = `
+    <button onclick="BV._toggleSave('${c.id}','${entityId}','${entityType}','${safeName}')"
+            style="display:inline-flex;align-items:center;gap:0.4rem;
+                   font-size:0.82rem;padding:0.45rem 1.1rem;
+                   border:1px solid ${saved ? 'var(--saffron)' : 'var(--border)'};
+                   border-radius:20px;
+                   color:${saved ? 'var(--saffron)' : 'var(--text-muted)'};
+                   background:${saved ? 'var(--saffron-dim)' : 'transparent'};
+                   cursor:pointer;font-family:var(--font-body);transition:all 0.2s">
+      🔖 ${saved ? 'Saved' : 'Save'}
+    </button>`;
+}
+
+async function _toggleSave(containerId, entityId, entityType, entityName) {
+  const c   = document.getElementById(containerId);
+  if (!c) return;
+  const btn    = c.querySelector('button');
+  const saving = !btn.textContent.includes('Saved');
+
+  const res  = await fetch('/api/auth/save', {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ entity_id: entityId, entity_type: entityType,
+                           entity_name: entityName,
+                           action: saving ? 'save' : 'unsave' }),
+  });
+  if (res.status === 401) {
+    window.location.href = '/login?next=' + encodeURIComponent(window.location.pathname);
+    return;
+  }
+  const data = await res.json();
+  if (data.success) _renderSaveBtn(c, entityId, entityType, entityName, saving);
+}
+
 /* ── Helpers exposed globally ───────────────────────────────── */
-window.BV = { API, loadSentiment, stateEmoji, reviewWidget };
+window.BV = { API, loadSentiment, stateEmoji, reviewWidget,
+              logView, initSaveButton, _toggleSave };

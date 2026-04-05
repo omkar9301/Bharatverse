@@ -62,8 +62,11 @@
       <div class="skeleton" style="height:50px;border-radius:8px"></div>
     </div>
 
-    <!-- Write a Review (state-level) -->
-    <div id="stateReviewWidget" style="margin-top:1.25rem;max-width:500px"></div>
+    <!-- Save + Review row -->
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.25rem;align-items:center">
+      <div id="stateSaveBtn"></div>
+      <div id="stateReviewWidget" style="max-width:500px"></div>
+    </div>
   </div>
 </section>
 
@@ -440,9 +443,10 @@
 {% block extra_js %}
 <script>
   BV.loadSentiment('{{ state.id }}', 'state', 'stateSentiment');
+  BV.logView('{{ state.id }}', 'state', '{{ state.name }}');
+  BV.initSaveButton('stateSaveBtn', '{{ state.id }}', 'state', '{{ state.name }}');
   document.body.dataset.stateId = '{{ state.id }}';
 
-  // State-level review widget
   BV.reviewWidget.init('stateReviewWidget', '{{ state.id }}', 'state',
                        '{{ state.name }}', 'stateSentiment');
 

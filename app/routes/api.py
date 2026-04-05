@@ -14,6 +14,7 @@ GET  /api/health
 from flask import Blueprint, jsonify, request, current_app
 from app.services import (data_service, recommendation_service as rec_svc,
                            sentiment_service as sent_svc)
+from app.constants import VALID_INTERESTS
 
 api_bp = Blueprint("api", __name__)
 
@@ -70,9 +71,8 @@ def trending():
 @api_bp.route("/recommend/interest")
 def recommend_by_interest():
     tag = request.args.get("tag", "").lower().strip()
-    valid = ["heritage", "foodie", "adventure", "spiritual", "nature"]
-    if tag not in valid:
-        return _err(f"Invalid tag. Choose from: {valid}")
+    if tag not in VALID_INTERESTS:
+        return _err(f"Invalid tag. Choose from: {VALID_INTERESTS}")
     result = rec_svc.by_interest(tag, current_app.ml)
     return _ok(result)
 
@@ -176,6 +176,19 @@ def submit_review():
     }
     # TODO Phase 5: save to MongoDB
     return _ok(review_doc, status=201)
+
+
+# ── Public entity reviews ─────────────────────────────────────────────────────
+@api_bp.route("/reviews")
+def entity_reviews():
+    """Return community reviews for a given entity (public, no auth required)."""
+    entity_id   = request.args.get("entity_id", "").strip()
+    entity_type = request.args.get("entity_type", "").strip()
+    if not entity_id or not entity_type:
+        return _err("entity_id and entity_type are required")
+    from app.services import user_db as db
+    reviews = db.get_entity_reviews(entity_id, entity_type)
+    return _ok({"reviews": reviews, "count": len(reviews)})
 
 
 # ── Suggest (autocomplete) ────────────────────────────────────────────────────

@@ -3,7 +3,7 @@ BharatVerse — app/routes/main.py
 HTML page routes (served via Jinja2 templates).
 """
 
-from flask import Blueprint, render_template, current_app
+from flask import Blueprint, redirect, render_template, current_app, url_for
 from app.services import data_service, recommendation_service as rec_svc
 
 main_bp = Blueprint("main", __name__)
@@ -39,6 +39,10 @@ def categories_page():
 
 @main_bp.route("/dashboard")
 def dashboard():
+    from app.services.auth_helper import get_current_user
+    user = get_current_user()
+    if not user:
+        return redirect(url_for("auth.login_page") + "?next=/dashboard")
     return render_template("dashboard.html")
 
 @main_bp.route("/food/<food_id>")

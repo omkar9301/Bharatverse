@@ -2,107 +2,356 @@
 {% block title %}Dashboard — BharatVerse{% endblock %}
 
 {% block content %}
-<div class="dashboard-layout">
+<div style="max-width:1300px;margin:0 auto;padding:3rem 2rem 5rem">
 
-  <!-- Sidebar -->
-  <aside class="dash-sidebar">
-    <div class="dash-profile">
-      <div class="dash-avatar">U</div>
-      <div style="font-family:var(--font-display);font-size:1.2rem;color:var(--ivory)">Explorer</div>
-      <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.25rem">Cultural Enthusiast</div>
-      <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);
-                  display:flex;justify-content:space-around;font-size:0.78rem;color:var(--text-muted)">
-        <div style="text-align:center">
-          <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold-light)">0</div>
-          <div>States</div>
+  <!-- Loading state shown until JS loads real data -->
+  <div id="dashLoading" style="text-align:center;padding:5rem">
+    <div class="loading-spinner"></div>
+    <p style="color:var(--text-muted);margin-top:1rem">Loading your dashboard…</p>
+  </div>
+
+  <!-- Dashboard content (hidden until data loads) -->
+  <div id="dashContent" style="display:none">
+
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;
+                flex-wrap:wrap;gap:1rem;margin-bottom:3rem">
+      <div style="display:flex;align-items:center;gap:1.25rem">
+        <div id="dashAvatar"
+             style="width:60px;height:60px;border-radius:50%;
+                    background:linear-gradient(135deg,var(--saffron),var(--gold));
+                    display:flex;align-items:center;justify-content:center;
+                    font-family:var(--font-display);font-size:1.6rem;color:#fff">
         </div>
-        <div style="text-align:center">
-          <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold-light)">0</div>
-          <div>Saved</div>
-        </div>
-        <div style="text-align:center">
-          <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold-light)">0</div>
-          <div>Reviews</div>
+        <div>
+          <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:300;
+                     color:var(--ivory);line-height:1">
+            Namaste, <em id="dashName" style="color:var(--gold-light)"></em>
+          </h1>
+          <div id="dashJoined" style="font-size:0.78rem;color:var(--text-muted);margin-top:0.2rem"></div>
         </div>
       </div>
+      <a href="/logout" style="font-size:0.82rem;color:var(--text-muted);
+                                border:1px solid var(--border);border-radius:20px;
+                                padding:0.4rem 1rem;transition:all 0.2s"
+         onmouseover="this.style.borderColor='#f87171';this.style.color='#f87171'"
+         onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">
+        Sign Out
+      </a>
     </div>
 
-    <!-- Nav -->
-    <div>
-      {% set nav = [
-        ('overview',   '🏠', 'Overview'),
-        ('history',    '🗺️', 'Recently Viewed'),
-        ('saved',      '🔖', 'Saved Places'),
-        ('vr',         '🕶️', 'VR History'),
-        ('interests',  '🎯', 'My Interests'),
-        ('reviews',    '📝', 'My Reviews'),
-      ] %}
-      {% for sec, icon, label in nav %}
-      <div class="dash-nav-item {% if loop.first %}active{% endif %}" data-section="{{ sec }}">
-        <span>{{ icon }}</span> {{ label }}
-      </div>
-      {% endfor %}
-    </div>
-  </aside>
-
-  <!-- Main area -->
-  <main class="dash-main">
-
-    <!-- Overview -->
-    <div class="dash-section active" id="dash-overview">
-      <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--ivory);margin-bottom:1.5rem">
-        Welcome back, <em style="color:var(--gold-light)">Explorer</em>
-      </h2>
-      <div class="dash-grid">
-        {% for icon, label, val in [
-          ('🗺️','States Explored','0'),
-          ('🔖','Places Saved','0'),
-          ('📝','Reviews Written','0'),
-          ('🕶️','VR Experiences','0'),
-        ] %}
-        <div class="stat-card">
-          <div style="font-size:1.5rem;margin-bottom:0.5rem">{{ icon }}</div>
-          <div class="stat-card-value">{{ val }}</div>
-          <div class="stat-card-label">{{ label }}</div>
-        </div>
-        {% endfor %}
-      </div>
-
-      <div style="margin-top:2rem;background:var(--bg-card);border:1px solid var(--border);
-                  border-radius:var(--radius-lg);padding:2rem;text-align:center">
-        <div style="font-size:3rem;margin-bottom:0.75rem">🗺️</div>
-        <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--ivory);margin-bottom:0.5rem">
-          Start Exploring India
-        </h3>
-        <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:1.5rem">
-          Click any state on the map to begin your cultural journey.
-          Your history, saves, and recommendations will appear here.
-        </p>
-        <a href="/" class="btn-primary">Go to Map</a>
-      </div>
-    </div>
-
-    <!-- Placeholder sections -->
-    {% for sec, icon, label in [
-      ('history','🗺️','Recently Viewed States'),
-      ('saved','🔖','Saved Places'),
-      ('vr','🕶️','VR History'),
-      ('interests','🎯','My Interests'),
-      ('reviews','📝','My Reviews'),
-    ] %}
-    <div class="dash-section" id="dash-{{ sec }}">
-      <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--ivory);margin-bottom:1.5rem">
-        {{ icon }} {{ label }}
-      </h2>
+    <!-- Stats row -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+                gap:1rem;margin-bottom:2.5rem">
       <div style="background:var(--bg-card);border:1px solid var(--border);
-                  border-radius:var(--radius-lg);padding:2.5rem;text-align:center;color:var(--text-muted)">
-        <div style="font-size:2.5rem;margin-bottom:0.5rem">{{ icon }}</div>
-        <p>Nothing here yet. Start exploring!</p>
-        <a href="/" class="btn-secondary" style="display:inline-flex;margin-top:1rem">Explore India</a>
+                  border-radius:var(--radius-lg);padding:1.25rem">
+        <div style="font-size:1.25rem;margin-bottom:0.3rem">🗺️</div>
+        <div id="statStates"
+             style="font-family:var(--font-display);font-size:2.2rem;
+                    color:var(--gold-light);line-height:1">0</div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem">States Explored</div>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-lg);padding:1.25rem">
+        <div style="font-size:1.25rem;margin-bottom:0.3rem">🔖</div>
+        <div id="statSaved"
+             style="font-family:var(--font-display);font-size:2.2rem;
+                    color:var(--gold-light);line-height:1">0</div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem">Items Saved</div>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-lg);padding:1.25rem">
+        <div style="font-size:1.25rem;margin-bottom:0.3rem">📝</div>
+        <div id="statReviews"
+             style="font-family:var(--font-display);font-size:2.2rem;
+                    color:var(--gold-light);line-height:1">0</div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem">Reviews Written</div>
       </div>
     </div>
-    {% endfor %}
 
-  </main>
+    <!-- Two-column layout -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+
+      <!-- Left: Recently Viewed -->
+      <div style="background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-lg);padding:1.5rem">
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ivory);
+                   margin-bottom:1.25rem">🕐 Recently Viewed</h3>
+        <div id="historyList">
+          <p style="color:var(--text-muted);font-size:0.85rem">
+            Start exploring! Your viewed states will appear here.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Saved Items -->
+      <div style="background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-lg);padding:1.5rem">
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ivory);
+                   margin-bottom:1.25rem">🔖 Saved Places</h3>
+        <div id="savedList">
+          <p style="color:var(--text-muted);font-size:0.85rem">
+            Click the bookmark icon on any food, monument, or state to save it here.
+          </p>
+        </div>
+      </div>
+
+      <!-- Left: My Interests -->
+      <div style="background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-lg);padding:1.5rem">
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ivory);
+                   margin-bottom:1.25rem">🎯 My Interests</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem">
+          Select your interests to get personalised recommendations.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem" id="interestBtns">
+          {% for icon, label, tag in [
+            ('🏛️','Heritage','heritage'),('🍛','Foodie','foodie'),
+            ('🏔️','Adventure','adventure'),('🪔','Spiritual','spiritual'),
+            ('🌿','Nature','nature')
+          ] %}
+          <button type="button" data-tag="{{ tag }}" onclick="toggleDashInterest(this)"
+                  style="display:inline-flex;align-items:center;gap:0.4rem;
+                         padding:0.45rem 0.9rem;border:1px solid var(--border);
+                         border-radius:20px;font-size:0.82rem;color:var(--text-muted);
+                         background:var(--bg-surface);cursor:pointer;font-family:var(--font-body);
+                         transition:all 0.2s">
+            {{ icon }} {{ label }}
+          </button>
+          {% endfor %}
+        </div>
+        <button onclick="saveInterests()"
+                style="margin-top:1rem;padding:0.5rem 1.25rem;
+                       background:var(--saffron);color:#fff;border-radius:20px;
+                       font-size:0.82rem;font-weight:600;font-family:var(--font-body);
+                       cursor:pointer;border:none;transition:all 0.2s">
+          Save Interests
+        </button>
+      </div>
+
+      <!-- Right: My Reviews -->
+      <div style="background:var(--bg-card);border:1px solid var(--border);
+                  border-radius:var(--radius-lg);padding:1.5rem">
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ivory);
+                   margin-bottom:1.25rem">📝 My Reviews</h3>
+        <div id="reviewsList">
+          <p style="color:var(--text-muted);font-size:0.85rem">
+            Your submitted reviews will appear here.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Recommended States (if interests selected) -->
+    <div id="recommendSection" style="display:none;margin-top:2rem">
+      <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--ivory);
+                 margin-bottom:1.25rem">✨ Recommended For You</h3>
+      <div id="recommendGrid"
+           style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem">
+      </div>
+    </div>
+
+  </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let dashData      = null;
+let myInterests   = [];
+
+// ── Load dashboard data ────────────────────────────────────────
+async function loadDashboard() {
+  const res = await fetch('/api/auth/dashboard');
+  if (res.status === 401) {
+    window.location.href = '/login?next=/dashboard'; return;
+  }
+  const json = await res.json();
+  if (!json.success) { window.location.href = '/login'; return; }
+
+  dashData    = json.data;
+  myInterests = dashData.interests || [];
+
+  // Populate UI
+  document.getElementById('dashAvatar').textContent = dashData.user.avatar;
+  document.getElementById('dashName').textContent   = dashData.user.name;
+  document.getElementById('dashJoined').textContent =
+    `Member since ${dashData.user.joined}`;
+
+  document.getElementById('statStates').textContent  = dashData.stats.states_explored;
+  document.getElementById('statSaved').textContent   = dashData.stats.items_saved;
+  document.getElementById('statReviews').textContent = dashData.stats.reviews_written;
+
+  renderHistory(dashData.history);
+  renderSaved(dashData.saved);
+  renderReviews(dashData.reviews);
+  renderInterestBtns(myInterests);
+
+  if (myInterests.length > 0) loadRecommendations();
+
+  document.getElementById('dashLoading').style.display = 'none';
+  document.getElementById('dashContent').style.display = 'block';
+}
+
+// ── Render history ─────────────────────────────────────────────
+function renderHistory(items) {
+  const el = document.getElementById('historyList');
+  if (!items || items.length === 0) return;
+  el.innerHTML = items.map(i => `
+    <div style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;
+                border-bottom:1px solid var(--border);cursor:pointer"
+         onclick="window.location='/${i.entity_type}/${i.entity_id}'">
+      <span style="font-size:1.1rem">${typeEmoji(i.entity_type)}</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:0.85rem;color:var(--ivory);
+                    white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+          ${i.entity_name}
+        </div>
+        <div style="font-size:0.72rem;color:var(--text-muted)">
+          ${i.entity_type} · ${i.viewed_at.slice(0,10)}
+        </div>
+      </div>
+      <span style="color:var(--saffron);font-size:0.7rem">›</span>
+    </div>
+  `).join('');
+}
+
+// ── Render saved ───────────────────────────────────────────────
+function renderSaved(items) {
+  const el = document.getElementById('savedList');
+  if (!items || items.length === 0) return;
+  el.innerHTML = items.map(i => `
+    <div style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;
+                border-bottom:1px solid var(--border)">
+      <span style="font-size:1.1rem">${typeEmoji(i.entity_type)}</span>
+      <div style="flex:1;min-width:0;cursor:pointer"
+           onclick="window.location='/${i.entity_type}/${i.entity_id}'">
+        <div style="font-size:0.85rem;color:var(--ivory);
+                    white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+          ${i.entity_name}
+        </div>
+        <div style="font-size:0.72rem;color:var(--text-muted)">
+          ${i.entity_type} · Saved ${i.saved_at.slice(0,10)}
+        </div>
+      </div>
+      <button onclick="unsaveItem('${i.entity_id}','${i.entity_type}',this)"
+              style="font-size:0.7rem;color:#f87171;padding:2px 6px;
+                     border:1px solid rgba(239,68,68,0.3);border-radius:4px;
+                     cursor:pointer;background:none;font-family:var(--font-body)">
+        Remove
+      </button>
+    </div>
+  `).join('');
+}
+
+// ── Render reviews ─────────────────────────────────────────────
+function renderReviews(items) {
+  const el = document.getElementById('reviewsList');
+  if (!items || items.length === 0) return;
+  el.innerHTML = items.map(i => `
+    <div style="padding:0.75rem 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;justify-content:space-between;align-items:center;
+                  margin-bottom:0.3rem">
+        <div style="font-size:0.85rem;color:var(--ivory);font-weight:500">
+          ${i.entity_name}
+        </div>
+        <div style="color:var(--gold-light);font-size:0.82rem">
+          ${'⭐'.repeat(i.rating)}
+        </div>
+      </div>
+      <div style="font-size:0.8rem;color:var(--text-secondary);line-height:1.5">
+        ${i.review_text.slice(0,100)}${i.review_text.length>100?'…':''}
+      </div>
+      <div style="font-size:0.7rem;color:var(--text-muted);margin-top:0.3rem">
+        ${i.created_at.slice(0,10)}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── Interest buttons ───────────────────────────────────────────
+function renderInterestBtns(active) {
+  document.querySelectorAll('#interestBtns button').forEach(btn => {
+    const isActive = active.includes(btn.dataset.tag);
+    btn.style.background  = isActive ? 'var(--saffron-dim)' : 'var(--bg-surface)';
+    btn.style.borderColor = isActive ? 'var(--saffron)'     : 'var(--border)';
+    btn.style.color       = isActive ? 'var(--saffron)'     : 'var(--text-muted)';
+  });
+}
+
+function toggleDashInterest(btn) {
+  const tag = btn.dataset.tag;
+  if (myInterests.includes(tag)) {
+    myInterests = myInterests.filter(i => i !== tag);
+  } else {
+    myInterests.push(tag);
+  }
+  renderInterestBtns(myInterests);
+}
+
+async function saveInterests() {
+  await fetch('/api/auth/interests', {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify({ interests: myInterests }),
+  });
+  loadRecommendations();
+  // Small success flash
+  const btn = event.target;
+  btn.textContent = '✓ Saved!';
+  setTimeout(() => btn.textContent = 'Save Interests', 1500);
+}
+
+// ── Recommendations ────────────────────────────────────────────
+async function loadRecommendations() {
+  if (myInterests.length === 0) return;
+  const history    = (dashData?.history || [])
+    .filter(h => h.entity_type === 'state')
+    .map(h => h.entity_id)
+    .slice(0, 5);
+
+  const res = await fetch('/api/recommend/personalized', {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify({ interests: myInterests, viewed_states: history }),
+  });
+  const json = await res.json();
+  if (!json.success || !json.data.length) return;
+
+  const grid = document.getElementById('recommendGrid');
+  grid.innerHTML = json.data.map(s => `
+    <div class="card" onclick="window.location='/state/${s.id}'">
+      <div class="card-img-placeholder">${BV.stateEmoji(s.id)}</div>
+      <div class="card-body">
+        <div class="card-tag">${s.region}</div>
+        <div class="card-title">${s.name}</div>
+        <div class="card-sub">${(s.known_for||[]).slice(0,2).join(' · ')}</div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('recommendSection').style.display = 'block';
+}
+
+// ── Unsave ─────────────────────────────────────────────────────
+async function unsaveItem(entityId, entityType, btn) {
+  await fetch('/api/auth/save', {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify({ entity_id: entityId, entity_type: entityType, action: 'unsave' }),
+  });
+  btn.closest('div[style*="border-bottom"]').remove();
+  const stat = document.getElementById('statSaved');
+  stat.textContent = Math.max(0, parseInt(stat.textContent) - 1);
+}
+
+// ── Helpers ────────────────────────────────────────────────────
+function typeEmoji(type) {
+  return { state:'🗺️', food:'🍛', monument:'🏛️', festival:'🎊',
+           tourist:'🌿', tourist_place:'🌿' }[type] || '📍';
+}
+
+// ── Boot ───────────────────────────────────────────────────────
+loadDashboard();
+</script>
 {% endblock %}

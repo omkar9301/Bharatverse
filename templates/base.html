@@ -36,7 +36,9 @@
         <input type="text" id="globalSearch" class="nav-search" placeholder="Search state, food, monument…" autocomplete="off"/>
         <div class="search-dropdown" id="searchDropdown"></div>
       </div>
-      <button class="btn-login">Sign In</button>
+      <div id="navAuthArea">
+        <a href="/login" class="btn-login">Sign In</a>
+      </div>
     </div>
 
     <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
@@ -116,5 +118,65 @@
 <!-- ══════════════════ SCRIPTS ══════════════════ -->
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 {% block extra_js %}{% endblock %}
+<script>
+(async function() {
+  try {
+    const res  = await fetch('/api/auth/me');
+    const data = await res.json();
+    const area = document.getElementById('navAuthArea');
+    if (!area) return;
+    if (data.success) {
+      const user = data.data;
+      area.innerHTML = `
+        <div style="position:relative" id="userMenuWrap">
+          <button onclick="toggleUserMenu()"
+                  style="display:flex;align-items:center;gap:0.5rem;
+                         background:var(--ivory-dim);border:1px solid var(--border-gold);
+                         border-radius:20px;padding:0.3rem 0.75rem 0.3rem 0.3rem;
+                         cursor:pointer;font-family:var(--font-body)">
+            <div style="width:26px;height:26px;border-radius:50%;
+                        background:linear-gradient(135deg,var(--saffron),var(--gold));
+                        display:flex;align-items:center;justify-content:center;
+                        font-size:0.8rem;font-weight:600;color:#fff">
+              ${user.avatar}
+            </div>
+            <span style="font-size:0.82rem;color:var(--ivory);font-weight:500;
+                         max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+              ${user.name.split(' ')[0]}
+            </span>
+            <span style="font-size:0.65rem;color:var(--text-muted)">&#9660;</span>
+          </button>
+          <div id="userMenu"
+               style="display:none;position:absolute;right:0;top:calc(100% + 8px);
+                      background:var(--bg-card);border:1px solid var(--border-gold);
+                      border-radius:var(--radius-md);min-width:160px;
+                      box-shadow:var(--shadow-card);overflow:hidden;z-index:200">
+            <a href="/dashboard"
+               style="display:block;padding:0.65rem 1rem;font-size:0.83rem;
+                      color:var(--text-secondary)">&#127968; Dashboard</a>
+            <div style="height:1px;background:var(--border)"></div>
+            <a href="/logout"
+               style="display:block;padding:0.65rem 1rem;font-size:0.83rem;color:#f87171">
+              &#8617; Sign Out</a>
+          </div>
+        </div>
+      `;
+    }
+  } catch(e) {}
+})();
+
+function toggleUserMenu() {
+  const menu = document.getElementById('userMenu');
+  if (menu) menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+}
+document.addEventListener('click', e => {
+  const wrap = document.getElementById('userMenuWrap');
+  if (wrap && !wrap.contains(e.target)) {
+    const menu = document.getElementById('userMenu');
+    if (menu) menu.style.display = 'none';
+  }
+});
+</script>
+
 </body>
 </html>

@@ -61,6 +61,9 @@
     <div id="stateSentiment" style="max-width:500px;margin-top:1.5rem">
       <div class="skeleton" style="height:50px;border-radius:8px"></div>
     </div>
+
+    <!-- Write a Review (state-level) -->
+    <div id="stateReviewWidget" style="margin-top:1.25rem;max-width:500px"></div>
   </div>
 </section>
 
@@ -219,6 +222,12 @@
         </div>
         <div class="card-footer">
           <span class="card-score">⭐ {{ festival.popularity_score }}</span>
+          <button onclick="event.stopPropagation();openCardReview('{{ festival.id }}','festival','{{ festival.name | replace("'","\\'")}}')"
+                  style="font-size:0.7rem;padding:3px 10px;border:1px solid var(--border-gold);
+                         border-radius:12px;color:var(--gold-light);background:transparent;
+                         cursor:pointer;font-family:var(--font-body)">
+            ✍️ Review
+          </button>
         </div>
       </div>
       {% endfor %}
@@ -278,7 +287,7 @@
     {% if state.categories.monuments %}
     <div class="items-grid">
       {% for mon in state.categories.monuments %}
-      <div class="card">
+      <div class="card" onclick="window.location='/monument/{{ mon.id }}'">
         <div class="card-img-placeholder">🏛️</div>
         <div class="card-body">
           <div class="monument-era">{{ mon.dynasty }} · {{ mon.era }}</div>
@@ -300,6 +309,12 @@
         </div>
         <div class="card-footer">
           <span class="card-score">⭐ {{ mon.popularity_score }}</span>
+          <button onclick="event.stopPropagation();openCardReview('{{ mon.id }}','monument','{{ mon.name | replace("'","\\'")}}')"
+                  style="font-size:0.7rem;padding:3px 10px;border:1px solid var(--border-gold);
+                         border-radius:12px;color:var(--gold-light);background:transparent;
+                         cursor:pointer;font-family:var(--font-body)">
+            ✍️ Review
+          </button>
           {% if mon.vr_available %}
           <button onclick="event.stopPropagation();alert('VR viewer coming in Phase 5!')"
                   style="font-size:0.72rem;padding:4px 10px;background:rgba(99,102,241,0.15);
@@ -347,6 +362,12 @@
         </div>
         <div class="card-footer">
           <span class="card-score">⭐ {{ place.popularity_score }}</span>
+          <button onclick="event.stopPropagation();openCardReview('{{ place.id }}','tourist_place','{{ place.name | replace("'","\\'")}}')"
+                  style="font-size:0.7rem;padding:3px 10px;border:1px solid var(--border-gold);
+                         border-radius:12px;color:var(--gold-light);background:transparent;
+                         cursor:pointer;font-family:var(--font-body)">
+            ✍️ Review
+          </button>
         </div>
       </div>
       {% endfor %}
@@ -394,14 +415,55 @@
 </div>
 
 </div><!-- end data-state-id -->
+
+<!-- ══════════════ CARD REVIEW MODAL ══════════════ -->
+<div id="cardReviewModal"
+     style="display:none;position:fixed;inset:0;z-index:500;
+            background:rgba(0,0,0,0.65);
+            align-items:center;justify-content:center;padding:1rem">
+  <div style="background:var(--bg-card);border:1px solid var(--border-gold);
+              border-radius:var(--radius-lg);padding:1.75rem;
+              width:100%;max-width:460px;position:relative">
+    <button onclick="closeCardReview()"
+            style="position:absolute;top:0.75rem;right:0.9rem;
+                   background:none;border:none;font-size:1.2rem;
+                   color:var(--text-muted);cursor:pointer">×</button>
+    <h3 id="cardReviewTitle"
+        style="font-family:var(--font-display);font-size:1.3rem;
+               color:var(--ivory);margin-bottom:1.25rem"></h3>
+    <div id="cardReviewWidget"></div>
+  </div>
+</div>
+
 {% endblock %}
 
 {% block extra_js %}
 <script>
-  // Load sentiment for this state
   BV.loadSentiment('{{ state.id }}', 'state', 'stateSentiment');
-
-  // Set chatbot context
   document.body.dataset.stateId = '{{ state.id }}';
+
+  // State-level review widget
+  BV.reviewWidget.init('stateReviewWidget', '{{ state.id }}', 'state',
+                       '{{ state.name }}', 'stateSentiment');
+
+  // Card review modal
+  function openCardReview(entityId, entityType, entityName) {
+    document.getElementById('cardReviewTitle').textContent =
+      '✍️ Review: ' + entityName;
+    BV.reviewWidget.init('cardReviewWidget', entityId, entityType,
+                         entityName, 'stateSentiment');
+    // toggle opens the form and triggers auth check
+    BV.reviewWidget.toggle('cardReviewWidget');
+    document.getElementById('cardReviewModal').style.display = 'flex';
+  }
+
+  function closeCardReview() {
+    document.getElementById('cardReviewModal').style.display = 'none';
+  }
+
+  // Close modal on backdrop click
+  document.getElementById('cardReviewModal').addEventListener('click', function(e) {
+    if (e.target === this) closeCardReview();
+  });
 </script>
 {% endblock %}

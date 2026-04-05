@@ -148,6 +148,9 @@
     <div class="skeleton" style="height:56px;border-radius:8px"></div>
   </div>
 
+  <!-- Review widget -->
+  <div id="monumentReviewWidget" style="margin-top:1.25rem;max-width:500px"></div>
+
   <!-- Map link -->
   {% if monument.coordinates %}
   <div style="margin-top:2rem">
@@ -200,5 +203,7 @@
 {% block extra_js %}
 <script>
   BV.loadSentiment('{{ monument.id }}', 'monument', 'monumentSentiment');
+  BV.reviewWidget.init('monumentReviewWidget', '{{ monument.id }}', 'monument',
+                       '{{ monument.name }}', 'monumentSentiment');
 </script>
 {% endblock %}

@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+{% block title %}Create Account — BharatVerse{% endblock %}
+
+{% block content %}
+<div style="min-height:calc(100vh - 64px);display:flex;align-items:center;
+            justify-content:center;padding:2rem;
+            background:radial-gradient(ellipse 60% 50% at 50% 40%,
+              rgba(212,168,67,0.05) 0%, transparent 70%)">
+
+  <div style="width:100%;max-width:440px">
+
+    <!-- Logo -->
+    <div style="text-align:center;margin-bottom:2rem">
+      <div style="font-family:var(--font-devanagari);font-size:3rem;
+                  color:var(--saffron);line-height:1;margin-bottom:0.5rem">भ</div>
+      <div style="font-family:var(--font-display);font-size:1.5rem;
+                  color:var(--ivory);margin-bottom:0.25rem">Join BharatVerse</div>
+      <div style="font-size:0.82rem;color:var(--text-muted)">
+        Your personal guide to India's heritage
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div style="background:var(--bg-card);border:1px solid var(--border);
+                border-radius:var(--radius-xl);padding:2rem">
+
+      <div id="errorMsg" style="display:none;background:rgba(239,68,68,0.1);
+           border:1px solid rgba(239,68,68,0.3);border-radius:var(--radius-md);
+           padding:0.75rem 1rem;font-size:0.83rem;color:#f87171;margin-bottom:1.25rem">
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1rem">
+
+        <!-- Name -->
+        <div>
+          <label style="display:block;font-size:0.78rem;color:var(--text-muted);
+                         text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">
+            Full Name
+          </label>
+          <input type="text" id="nameInput" placeholder="Arjun Sharma"
+                 style="width:100%;background:var(--bg-surface);border:1px solid var(--border);
+                        border-radius:var(--radius-md);padding:0.65rem 1rem;
+                        color:var(--ivory);font-family:var(--font-body);font-size:0.9rem;
+                        outline:none;transition:border-color 0.2s;box-sizing:border-box"
+                 onfocus="this.style.borderColor='var(--saffron)'"
+                 onblur="this.style.borderColor='var(--border)'"/>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label style="display:block;font-size:0.78rem;color:var(--text-muted);
+                         text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">
+            Email
+          </label>
+          <input type="email" id="emailInput" placeholder="you@example.com"
+                 style="width:100%;background:var(--bg-surface);border:1px solid var(--border);
+                        border-radius:var(--radius-md);padding:0.65rem 1rem;
+                        color:var(--ivory);font-family:var(--font-body);font-size:0.9rem;
+                        outline:none;transition:border-color 0.2s;box-sizing:border-box"
+                 onfocus="this.style.borderColor='var(--saffron)'"
+                 onblur="this.style.borderColor='var(--border)'"/>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label style="display:block;font-size:0.78rem;color:var(--text-muted);
+                         text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem">
+            Password
+          </label>
+          <div style="position:relative">
+            <input type="password" id="passwordInput" placeholder="At least 6 characters"
+                   style="width:100%;background:var(--bg-surface);border:1px solid var(--border);
+                          border-radius:var(--radius-md);padding:0.65rem 1rem;
+                          color:var(--ivory);font-family:var(--font-body);font-size:0.9rem;
+                          outline:none;transition:border-color 0.2s;box-sizing:border-box"
+                   onfocus="this.style.borderColor='var(--saffron)'"
+                   onblur="this.style.borderColor='var(--border)'"
+                   oninput="checkStrength(this.value)"/>
+            <button onclick="togglePwd()"
+                    style="position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);
+                           color:var(--text-muted);font-size:0.75rem;padding:0.2rem 0.4rem">
+              Show
+            </button>
+          </div>
+          <!-- Password strength bar -->
+          <div style="margin-top:0.4rem;height:3px;background:var(--border);border-radius:2px;overflow:hidden">
+            <div id="strengthBar" style="height:100%;width:0%;transition:all 0.3s;border-radius:2px"></div>
+          </div>
+          <div id="strengthLabel" style="font-size:0.7rem;color:var(--text-muted);margin-top:0.25rem"></div>
+        </div>
+
+        <!-- Interests -->
+        <div>
+          <label style="display:block;font-size:0.78rem;color:var(--text-muted);
+                         text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.6rem">
+            Your Interests (optional)
+          </label>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+            {% for icon, label, tag in [
+              ('🏛️','Heritage','heritage'),('🍛','Foodie','foodie'),
+              ('🏔️','Adventure','adventure'),('🪔','Spiritual','spiritual'),
+              ('🌿','Nature','nature')
+            ] %}
+            <button type="button" class="interest-toggle" data-tag="{{ tag }}"
+                    onclick="toggleInterest(this)"
+                    style="display:inline-flex;align-items:center;gap:0.4rem;
+                           padding:0.4rem 0.85rem;border:1px solid var(--border);
+                           border-radius:20px;font-size:0.8rem;color:var(--text-muted);
+                           background:var(--bg-surface);cursor:pointer;font-family:var(--font-body);
+                           transition:all 0.2s">
+              {{ icon }} {{ label }}
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <button id="registerBtn" onclick="handleRegister()"
+                style="width:100%;padding:0.75rem;margin-top:0.25rem;
+                       background:var(--saffron);color:#fff;border-radius:var(--radius-xl);
+                       font-weight:600;font-size:0.95rem;font-family:var(--font-body);
+                       cursor:pointer;border:none;transition:all 0.2s;
+                       box-shadow:0 4px 16px rgba(249,115,22,0.35)"
+                onmouseover="this.style.background='var(--saffron-light)'"
+                onmouseout="this.style.background='var(--saffron)'">
+          Create Account
+        </button>
+
+      </div>
+
+      <div style="display:flex;align-items:center;gap:0.75rem;margin:1.5rem 0">
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+        <span style="font-size:0.75rem;color:var(--text-muted)">or</span>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+      </div>
+
+      <div style="text-align:center;font-size:0.85rem;color:var(--text-muted)">
+        Already have an account?
+        <a href="/login" style="color:var(--saffron);font-weight:500">Sign in</a>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:1.5rem">
+      <a href="/" style="font-size:0.8rem;color:var(--text-muted)">← Back to BharatVerse</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let selectedInterests = [];
+
+function toggleInterest(btn) {
+  const tag = btn.dataset.tag;
+  if (selectedInterests.includes(tag)) {
+    selectedInterests = selectedInterests.filter(i => i !== tag);
+    btn.style.background    = 'var(--bg-surface)';
+    btn.style.borderColor   = 'var(--border)';
+    btn.style.color         = 'var(--text-muted)';
+  } else {
+    selectedInterests.push(tag);
+    btn.style.background    = 'var(--saffron-dim)';
+    btn.style.borderColor   = 'var(--saffron)';
+    btn.style.color         = 'var(--saffron)';
+  }
+}
+
+function togglePwd() {
+  const inp = document.getElementById('passwordInput');
+  inp.type  = inp.type === 'password' ? 'text' : 'password';
+}
+
+function checkStrength(val) {
+  const bar   = document.getElementById('strengthBar');
+  const label = document.getElementById('strengthLabel');
+  if (!val) { bar.style.width='0%'; label.textContent=''; return; }
+  let score = 0;
+  if (val.length >= 6)  score++;
+  if (val.length >= 10) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  const levels = [
+    { w:'20%', c:'#ef4444', t:'Too weak' },
+    { w:'40%', c:'#f97316', t:'Weak' },
+    { w:'60%', c:'#eab308', t:'Fair' },
+    { w:'80%', c:'#22c55e', t:'Good' },
+    { w:'100%',c:'#16a34a', t:'Strong' },
+  ];
+  const l = levels[Math.min(score-1, 4)] || levels[0];
+  bar.style.width      = l.w;
+  bar.style.background = l.c;
+  label.textContent    = l.t;
+  label.style.color    = l.c;
+}
+
+function showError(msg) {
+  const el = document.getElementById('errorMsg');
+  el.textContent   = msg;
+  el.style.display = 'block';
+}
+
+async function handleRegister() {
+  const btn      = document.getElementById('registerBtn');
+  const name     = document.getElementById('nameInput').value.trim();
+  const email    = document.getElementById('emailInput').value.trim();
+  const password = document.getElementById('passwordInput').value;
+
+  if (!name || !email || !password) {
+    showError('Please fill in all required fields.'); return;
+  }
+
+  btn.textContent   = 'Creating account…';
+  btn.style.opacity = '0.7';
+  btn.disabled      = true;
+
+  try {
+    const res = await fetch('/api/auth/register', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ name, email, password }),
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      // Save interests if selected
+      if (selectedInterests.length > 0) {
+        await fetch('/api/auth/interests', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ interests: selectedInterests }),
+        });
+      }
+      window.location.href = '/dashboard';
+    } else {
+      showError(data.error || 'Registration failed. Please try again.');
+      btn.textContent   = 'Create Account';
+      btn.style.opacity = '1';
+      btn.disabled      = false;
+    }
+  } catch(e) {
+    showError('Connection error. Is the server running?');
+    btn.textContent   = 'Create Account';
+    btn.style.opacity = '1';
+    btn.disabled      = false;
+  }
+}
+</script>
+{% endblock %}

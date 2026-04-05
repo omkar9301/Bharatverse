@@ -64,20 +64,20 @@ class ModelLoader:
     def _safe_load_joblib(self, *path_parts, label=""):
         path = self._path(*path_parts)
         if not os.path.exists(path):
-            print(f"   ⚠️   Missing: {path}  [{label}]")
+            print(f"   Missing: {path}  [{label}]")
             return None
         try:
             obj = joblib.load(path)
-            print(f"   ✓   Loaded: {os.path.basename(path)}")
+            print(f"   Loaded: {os.path.basename(path)}")
             return obj
         except Exception as e:
-            print(f"   ✗   Failed to load {path}: {e}")
+            print(f"   Failed to load {path}: {e}")
             return None
 
     def _safe_load_json(self, *path_parts, label=""):
         path = self._path(*path_parts)
         if not os.path.exists(path):
-            print(f"   ⚠️   Missing: {path}  [{label}]")
+            print(f"   Missing: {path}  [{label}]")
             return None
         with open(path, encoding="utf-8") as f:
             return json.load(f)
@@ -85,13 +85,13 @@ class ModelLoader:
     def _safe_load_pickle(self, *path_parts, label=""):
         path = self._path(*path_parts)
         if not os.path.exists(path):
-            print(f"   ⚠️   Missing: {path}  [{label}]")
+            print(f"   Missing: {path}  [{label}]")
             return None
         with open(path, "rb") as f:
             return pickle.load(f)
 
     def _load_raw_data(self, m: MLModels):
-        print("\n📂 Loading raw datasets into memory...")
+        print("\n Loading raw datasets into memory...")
         def load_json(filename, key):
             path = os.path.join(self.data_dir, filename)
             if not os.path.exists(path):
@@ -105,20 +105,20 @@ class ModelLoader:
         m.festivals_data = {fv["id"]: fv for fv in load_json("festivals.json",  "festivals")}
         m.tourist_data   = {t["id"]: t for t in load_json("tourist_places.json","tourist_places")}
 
-        print(f"   States: {len(m.states_data)} | Foods: {len(m.foods_data)} | "
+        print(f" States: {len(m.states_data)} | Foods: {len(m.foods_data)} | "
               f"Monuments: {len(m.monuments_data)} | Festivals: {len(m.festivals_data)}")
 
     def _load_sentiment(self, m: MLModels):
-        print("\n🎭 Loading Sentiment Model...")
+        print("\n Loading Sentiment Model...")
         m.sentiment_model  = self._safe_load_joblib("sentiment", "sentiment_model.pkl",   label="LR classifier")
         m.tfidf_vectorizer = self._safe_load_joblib("sentiment", "tfidf_vectorizer.pkl",  label="TF-IDF")
         m.label_encoder    = self._safe_load_joblib("sentiment", "label_encoder.pkl",     label="LabelEncoder")
         m.sentiment_ready  = all([m.sentiment_model, m.tfidf_vectorizer, m.label_encoder])
-        status = "✅ ready" if m.sentiment_ready else "⚠️  degraded (returning defaults)"
-        print(f"   Sentiment model: {status}")
+        status = " ready" if m.sentiment_ready else "degraded (returning defaults)"
+        print(f" Sentiment model: {status}")
 
     def _load_recommender(self, m: MLModels):
-        print("\n🎯 Loading Recommendation Engine...")
+        print("\n Loading Recommendation Engine...")
         m.cosine_states    = self._safe_load_joblib("recommendation", "cosine_states.pkl")
         m.cosine_foods     = self._safe_load_joblib("recommendation", "cosine_foods.pkl")
         m.cosine_monuments = self._safe_load_joblib("recommendation", "cosine_monuments.pkl")
@@ -131,27 +131,27 @@ class ModelLoader:
         m.interest_map     = self._safe_load_json  ("recommendation", "interest_map.json")
         m.cross_entity_map = self._safe_load_json  ("recommendation", "cross_entity_map.json")
         m.recommender_ready = all([m.cosine_states is not None, m.item_index is not None, m.interest_map is not None])
-        status = "✅ ready" if m.recommender_ready else "⚠️  degraded"
+        status = "ready" if m.recommender_ready else "degraded"
         print(f"   Recommender: {status}")
 
     def _load_rag(self, m: MLModels):
-        print("\n🤖 Loading Chatbot RAG...")
+        print("\n Loading Chatbot RAG...")
         try:
             import faiss
             idx_path = self._path("chatbot_rag", "faiss_index.bin")
             if os.path.exists(idx_path):
                 m.faiss_index = faiss.read_index(idx_path)
-                print(f"   ✓   FAISS index: {m.faiss_index.ntotal} vectors")
+                print(f"FAISS index: {m.faiss_index.ntotal} vectors")
             else:
-                print(f"   ⚠️   FAISS index not found")
+                print(f"FAISS index not found")
         except ImportError:
-            print("   ⚠️   faiss not installed — chatbot in keyword-only mode")
+            print(" faiss not installed — chatbot in keyword-only mode")
 
         m.corpus_chunks = self._safe_load_pickle("chatbot_rag", "corpus_chunks.pkl")
         m.rag_metadata  = self._safe_load_json  ("chatbot_rag", "embeddings_metadata.json")
         m.rag_ready     = all([m.faiss_index, m.corpus_chunks, m.rag_metadata])
-        status = "✅ ready" if m.rag_ready else "⚠️  degraded (keyword fallback)"
-        print(f"   RAG pipeline: {status}")
+        status = "ready" if m.rag_ready else " degraded (keyword fallback)"
+        print(f" RAG pipeline: {status}")
 
     def load_all(self) -> MLModels:
         print("\n" + "="*55)

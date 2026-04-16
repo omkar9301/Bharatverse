@@ -19,12 +19,20 @@
   <!-- Hero row -->
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
 
-    <!-- Left: image placeholder -->
-    <div style="background:linear-gradient(135deg,var(--bg-card-hover),var(--bg-surface));
-                border-radius:var(--radius-xl);aspect-ratio:4/3;
+    <!-- Left: image -->
+    <div style="border-radius:var(--radius-xl);aspect-ratio:4/3;overflow:hidden;
+                border:1px solid var(--border);background:var(--bg-card);
                 display:flex;align-items:center;justify-content:center;
-                font-size:7rem;border:1px solid var(--border);position:relative">
+                font-size:7rem;position:relative">
+      {% if monument.image_url %}
+      <img src="{{ monument.image_url }}" alt="{{ monument.name }}"
+           style="width:100%;height:100%;object-fit:cover;display:block"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <span style="display:none;width:100%;height:100%;align-items:center;
+                   justify-content:center;font-size:7rem">🏛️</span>
+      {% else %}
       🏛️
+      {% endif %}
       <button onclick="openVR()"
               style="position:absolute;bottom:1rem;right:1rem;
                      padding:0.5rem 1rem;border-radius:20px;
@@ -206,13 +214,31 @@
 <!-- ═══════════════════════════════════════════════
      VR VIEWER OVERLAY
 ═══════════════════════════════════════════════ -->
+
+{# Collect all VR photos: vr_photos first, then fall back to the main image #}
+{% set vr_all_photos = monument.vr_photos if monument.vr_photos else ([monument.image_url] if monument.image_url else []) %}
+
 <div id="vrViewer" style="display:none;position:fixed;inset:0;z-index:999;
                            background:#000b1e;overflow:hidden">
 
-  <!-- Animated starfield -->
-  <canvas id="vrCanvas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+  <!-- Photo slideshow backgrounds (one per photo, JS cycles them) -->
+  {% for photo in vr_all_photos %}
+  <div class="vr-slide" data-index="{{ loop.index0 }}"
+       style="position:absolute;inset:0;
+              background:url('{{ photo }}') center/cover no-repeat;
+              filter:brightness(0.38) saturate(1.15);
+              transition:opacity 1.2s ease;
+              opacity:{{ '1' if loop.first else '0' }}"></div>
+  {% endfor %}
+  {% if not vr_all_photos %}
+  <div style="position:absolute;inset:0;background:#000b1e"></div>
+  {% endif %}
 
-  <!-- Ambient nebula glow -->
+  <!-- Animated starfield on top -->
+  <canvas id="vrCanvas" style="position:absolute;inset:0;width:100%;height:100%;
+                                 pointer-events:none"></canvas>
+
+  <!-- Ambient glow -->
   <div style="position:absolute;inset:0;pointer-events:none;
               background:radial-gradient(ellipse 55% 45% at 50% 50%,
                 rgba(249,115,22,0.07) 0%,transparent 65%)"></div>
@@ -220,16 +246,12 @@
   <!-- Orbit rings -->
   <div style="position:absolute;top:50%;left:50%;width:520px;height:520px;
               margin:-260px 0 0 -260px;border-radius:50%;
-              border:1px solid rgba(249,115,22,0.18);
+              border:1px solid rgba(249,115,22,0.15);
               animation:vrSpin 28s linear infinite;pointer-events:none"></div>
-  <div style="position:absolute;top:50%;left:50%;width:740px;height:740px;
-              margin:-370px 0 0 -370px;border-radius:50%;
-              border:1px dashed rgba(212,168,67,0.1);
-              animation:vrSpin 50s linear infinite reverse;pointer-events:none"></div>
-  <div style="position:absolute;top:50%;left:50%;width:920px;height:920px;
-              margin:-460px 0 0 -460px;border-radius:50%;
-              border:1px solid rgba(99,102,241,0.06);
-              animation:vrSpin 80s linear infinite;pointer-events:none"></div>
+  <div style="position:absolute;top:50%;left:50%;width:780px;height:780px;
+              margin:-390px 0 0 -390px;border-radius:50%;
+              border:1px dashed rgba(212,168,67,0.08);
+              animation:vrSpin 55s linear infinite reverse;pointer-events:none"></div>
 
   <!-- 3D Scene -->
   <div id="vrScene" style="position:absolute;inset:0;display:flex;
@@ -237,30 +259,53 @@
                              transform-style:preserve-3d;
                              transition:transform 0.08s ease-out">
 
-    <!-- Centre: monument -->
-    <div style="text-align:center;position:relative;z-index:2;user-select:none">
-      <div style="position:relative;display:inline-block">
-        <div style="position:absolute;top:50%;left:50%;width:220px;height:220px;
-                    transform:translate(-50%,-50%);border-radius:50%;
-                    background:radial-gradient(circle,rgba(249,115,22,0.3) 0%,transparent 70%);
-                    animation:vrPulse 3.5s ease-in-out infinite"></div>
-        <div style="font-size:9rem;line-height:1;position:relative;
-                    filter:drop-shadow(0 0 35px rgba(249,115,22,0.65));
-                    animation:vrFloat 6s ease-in-out infinite">🏛️</div>
+    <!-- Centre: monument name + image thumbnail -->
+    <div style="text-align:center;position:relative;z-index:2;user-select:none;
+                animation:vrFadeIn 0.8s ease forwards">
+      {% if monument.image_url %}
+      <div style="width:180px;height:180px;border-radius:50%;overflow:hidden;
+                  margin:0 auto;
+                  border:2px solid rgba(249,115,22,0.5);
+                  box-shadow:0 0 60px rgba(249,115,22,0.35);
+                  animation:vrFloat 6s ease-in-out infinite">
+        <img src="{{ monument.image_url }}" alt="{{ monument.name }}"
+             style="width:100%;height:100%;object-fit:cover"
+             onerror="this.parentElement.innerHTML='<div style=\'font-size:5rem;line-height:180px\'>🏛️</div>'"/>
       </div>
-      <div style="margin-top:1.75rem;font-family:var(--font-display);
+      {% else %}
+      <div style="font-size:8rem;line-height:1;animation:vrFloat 6s ease-in-out infinite;
+                  filter:drop-shadow(0 0 35px rgba(249,115,22,0.65))">🏛️</div>
+      {% endif %}
+
+      <div style="margin-top:1.5rem;font-family:var(--font-display);
                    font-size:clamp(1.4rem,2.5vw,2.4rem);color:#fff;font-weight:300;
-                   text-shadow:0 0 40px rgba(249,115,22,0.55);letter-spacing:0.05em">
+                   text-shadow:0 2px 30px rgba(0,0,0,0.8),0 0 40px rgba(249,115,22,0.4);
+                   letter-spacing:0.05em">
         {{ monument.name }}
       </div>
-      <div style="font-size:0.82rem;color:rgba(255,255,255,0.45);margin-top:0.35rem">
-        {{ monument.city }}
-        &nbsp;·&nbsp; {{ monument.state_id | replace('_',' ') | title }}
+      <div style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:0.35rem">
+        {{ monument.city }} &nbsp;·&nbsp; {{ monument.state_id | replace('_',' ') | title }}
       </div>
-      <div style="font-size:0.75rem;color:rgba(249,115,22,0.65);
+      <div style="font-size:0.75rem;color:rgba(249,115,22,0.7);
                    margin-top:0.2rem;font-style:italic">
         {{ monument.dynasty }} &nbsp;·&nbsp; {{ monument.era }}
       </div>
+
+      <!-- Video button (only shown if youtube ID exists) -->
+      {% if monument.vr_youtube %}
+      <button onclick="openVRVideo('{{ monument.vr_youtube }}')"
+              style="margin-top:1.2rem;padding:0.55rem 1.4rem;
+                     background:rgba(220,38,38,0.85);color:#fff;
+                     border:none;border-radius:24px;font-size:0.82rem;
+                     cursor:pointer;display:inline-flex;align-items:center;gap:0.5rem;
+                     font-family:var(--font-body);font-weight:600;
+                     box-shadow:0 4px 20px rgba(220,38,38,0.4);
+                     transition:transform 0.15s,box-shadow 0.15s"
+              onmouseover="this.style.transform='scale(1.05)';this.style.boxShadow='0 6px 28px rgba(220,38,38,0.6)'"
+              onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 20px rgba(220,38,38,0.4)'">
+        ▶ Watch Video Tour
+      </button>
+      {% endif %}
     </div>
 
     <!-- Panel: top-left — Dynasty -->
@@ -312,6 +357,20 @@
 
   </div><!-- /vrScene -->
 
+  <!-- Photo counter (shown only if > 1 photo) -->
+  {% if vr_all_photos | length > 1 %}
+  <div id="vrPhotoCounter"
+       style="position:absolute;bottom:5.5rem;left:50%;transform:translateX(-50%);
+              z-index:10;display:flex;gap:6px;pointer-events:none">
+    {% for p in vr_all_photos %}
+    <span class="vr-dot" data-index="{{ loop.index0 }}"
+          style="width:7px;height:7px;border-radius:50%;
+                 background:{{ 'rgba(249,115,22,0.9)' if loop.first else 'rgba(255,255,255,0.3)' }};
+                 transition:background 0.4s"></span>
+    {% endfor %}
+  </div>
+  {% endif %}
+
   <!-- HUD: top-left -->
   <div style="position:absolute;top:1.5rem;left:1.5rem;z-index:10;pointer-events:none">
     <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.7rem;
@@ -323,12 +382,13 @@
       VR Mode &mdash; BharatVerse
     </div>
     <div style="font-size:0.65rem;color:rgba(255,255,255,0.25);margin-top:0.3rem">
-      Move mouse to orbit &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; ESC to exit
+      Drag to orbit &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; ESC to exit
     </div>
   </div>
 
   <!-- HUD: top-right -->
-  <div style="position:absolute;top:1.5rem;right:1.5rem;z-index:10">
+  <div style="position:absolute;top:1.5rem;right:1.5rem;z-index:10;
+              display:flex;align-items:center;gap:0.6rem">
     <button onclick="exitVR()"
             style="padding:0.45rem 1.1rem;background:rgba(255,255,255,0.07);
                    border:1px solid rgba(255,255,255,0.15);border-radius:20px;
@@ -348,6 +408,23 @@
                max-width:620px;line-height:1.75;margin:0 auto;text-align:center">
       {{ monument.description[:180] }}…
     </p>
+  </div>
+
+  <!-- YouTube video overlay -->
+  <div id="vrVideoOverlay"
+       style="display:none;position:absolute;inset:0;z-index:20;
+              background:rgba(0,0,0,0.92);align-items:center;justify-content:center">
+    <div style="position:relative;width:min(860px,92vw);aspect-ratio:16/9">
+      <iframe id="vrYouTube" src="" frameborder="0" allowfullscreen
+              allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope"
+              style="width:100%;height:100%;border-radius:12px"></iframe>
+      <button onclick="closeVRVideo()"
+              style="position:absolute;top:-2.2rem;right:0;
+                     background:none;border:none;color:rgba(255,255,255,0.6);
+                     font-size:1.4rem;cursor:pointer;line-height:1"
+              onmouseover="this.style.color='#fff'"
+              onmouseout="this.style.color='rgba(255,255,255,0.6)'">✕</button>
+    </div>
   </div>
 
 </div><!-- /vrViewer -->
@@ -414,26 +491,67 @@
                        '{{ monument.name }}', 'monumentSentiment');
 
   /* ── VR Viewer ─────────────────────────────────────────────── */
-  let _vrRAF   = null;
-  let _vrZoom  = 1;
-  let _vrMX    = 0, _vrMY = 0;
-  let _vrTX    = 0, _vrTY = 0;   // touch
+  let _vrRAF        = null;
+  let _vrZoom       = 1;
+  let _vrMX         = 0, _vrMY = 0;
+  let _vrTX         = 0, _vrTY = 0;
+  let _vrSlideIdx   = 0;
+  let _vrSlideTimer = null;
+
+  const _vrSlides = Array.from(document.querySelectorAll('.vr-slide'));
+  const _vrDots   = Array.from(document.querySelectorAll('.vr-dot'));
+
+  function _vrShowSlide(idx) {
+    _vrSlides.forEach((s, i) => s.style.opacity = i === idx ? '1' : '0');
+    _vrDots.forEach((d, i) => {
+      d.style.background = i === idx
+        ? 'rgba(249,115,22,0.9)'
+        : 'rgba(255,255,255,0.3)';
+    });
+    _vrSlideIdx = idx;
+  }
+
+  function _vrStartSlideshow() {
+    if (_vrSlides.length < 2) return;
+    _vrSlideTimer = setInterval(() => {
+      _vrShowSlide((_vrSlideIdx + 1) % _vrSlides.length);
+    }, 5000);
+  }
 
   function openVR() {
     const v = document.getElementById('vrViewer');
     v.style.display = 'block';
     document.body.style.overflow = 'hidden';
     _vrZoom = 1; _vrMX = 0; _vrMY = 0;
+    _vrShowSlide(0);
+    _vrStartSlideshow();
     _startStarfield();
     if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
   }
 
   function exitVR() {
+    closeVRVideo();
     document.getElementById('vrViewer').style.display = 'none';
     document.body.style.overflow = '';
-    if (_vrRAF) { cancelAnimationFrame(_vrRAF); _vrRAF = null; }
+    if (_vrRAF)        { cancelAnimationFrame(_vrRAF); _vrRAF = null; }
+    if (_vrSlideTimer) { clearInterval(_vrSlideTimer); _vrSlideTimer = null; }
     if (document.exitFullscreen && document.fullscreenElement)
       document.exitFullscreen();
+  }
+
+  function openVRVideo(ytId) {
+    const overlay = document.getElementById('vrVideoOverlay');
+    document.getElementById('vrYouTube').src =
+      'https://www.youtube.com/embed/' + ytId + '?autoplay=1&rel=0';
+    overlay.style.display = 'flex';
+  }
+
+  function closeVRVideo() {
+    const overlay = document.getElementById('vrVideoOverlay');
+    if (overlay) {
+      overlay.style.display = 'none';
+      document.getElementById('vrYouTube').src = '';
+    }
   }
 
   function _startStarfield() {

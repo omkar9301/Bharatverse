@@ -217,3 +217,71 @@ def suggest():
                          "id": m["id"], "state": m.get("state_id","")})
 
     return _ok(hits[:12])
+
+
+# CDN domains that browsers can fetch directly (no hotlinking block)
+_DIRECT_DOMAINS = (
+    "upload.wikimedia.org",
+    "commons.wikimedia.org",
+    "upload.wikipedia.org",
+    "i.imgur.com",
+    "images.unsplash.com",
+    "cdn.pixabay.com",
+    "live.staticflickr.com",
+    "farm",   # Flickr farm CDN
+)
+
+
+@api_bp.route("/img")
+def image_proxy():
+    """
+    Smart image loader:
+    - CDN / open-access domains  → 302 redirect (browser fetches directly, no rate-limit risk)
+    - Everything else            → server-side proxy (bypasses hotlinking protection)
+
+    Usage: /api/img?url=https://example.com/photo.jpg
+    """
+    import urllib.request
+    from flask import Response, redirect
+    from urllib.parse import urlparse
+
+    url = request.args.get("url", "").strip()
+    if not url or not url.startswith("http"):
+        return Response(status=400)
+
+    # For open CDNs the browser can access directly — just redirect
+    host = urlparse(url).netloc
+    if any(d in host for d in _DIRECT_DOMAINS):
+        return redirect(url, code=302)
+
+    # For everything else, proxy server-side to bypass hotlinking headers
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/124.0 Safari/537.36"
+                ),
+                "Accept":  "image/webp,image/apng,image/*,*/*;q=0.8",
+                "Referer": url,
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            content_type = resp.headers.get("Content-Type", "image/jpeg")
+            if not content_type.startswith("image/"):
+                return Response(status=415)
+            data = resp.read(10 * 1024 * 1024)   # max 10 MB
+
+        return Response(
+            data,
+            status=200,
+            headers={
+                "Content-Type":          content_type,
+                "Cache-Control":         "public, max-age=86400",
+                "X-Content-Type-Options":"nosniff",
+            },
+        )
+    except Exception:
+        return Response(status=502)

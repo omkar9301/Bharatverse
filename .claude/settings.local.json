@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -n \"Content-Security\\\\|CSP\\\\|X-Frame\\\\|after_request\\\\|headers\" app/__init__.py app/routes/*.py)"
+    ]
+  }
+}

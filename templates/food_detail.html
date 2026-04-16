@@ -19,12 +19,19 @@
   <!-- Hero row -->
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
 
-    <!-- Left: image placeholder -->
-    <div style="background:linear-gradient(135deg,var(--bg-card-hover),var(--bg-surface));
-                border-radius:var(--radius-xl);aspect-ratio:4/3;
-                display:flex;align-items:center;justify-content:center;
-                font-size:7rem;border:1px solid var(--border)">
+    <!-- Left: image -->
+    <div style="border-radius:var(--radius-xl);aspect-ratio:4/3;overflow:hidden;
+                border:1px solid var(--border);background:var(--bg-card);
+                display:flex;align-items:center;justify-content:center;font-size:7rem">
+      {% if food.image_url %}
+      <img src="{{ food.image_url }}" alt="{{ food.name }}"
+           style="width:100%;height:100%;object-fit:cover;display:block"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <span style="display:none;width:100%;height:100%;align-items:center;
+                   justify-content:center;font-size:7rem">🍛</span>
+      {% else %}
       🍛
+      {% endif %}
     </div>
 
     <!-- Right: info -->

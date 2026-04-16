@@ -1,0 +1,290 @@
+{
+  "states": {
+    "maharashtra": "https://s7ap1.scene7.com/is/image/incredibleindia/1-pratapgarh-fort-mahabaleshwar-maharashtra-2-city-hero?qlt=82&ts=1726668937680",
+    "rajasthan": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Thar_Khuri.jpg/800px-Thar_Khuri.jpg",
+    "kerala": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Boathouse_%287063399547%29.jpg/800px-Boathouse_%287063399547%29.jpg",
+    "tamil_nadu": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/800px-Mamallapuram_view.jpg",
+    "gujarat": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Rani_ki_vav_02.jpg/800px-Rani_ki_vav_02.jpg",
+    "west_bengal": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Dakhineshwar_Temple_beside_the_Hoogly%2C_West_Bengal.JPG/800px-Dakhineshwar_Temple_beside_the_Hoogly%2C_West_Bengal.JPG",
+    "uttar_pradesh": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/800px-Taj_Mahal_%28Edited%29.jpeg",
+    "karnataka": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Hampi_virupaksha_temple.jpg/800px-Hampi_virupaksha_temple.jpg",
+    "punjab": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Golden_Temple%2C_Amritsar%2C_Punjab_UNAG.jpg/800px-Golden_Temple%2C_Amritsar%2C_Punjab_UNAG.jpg",
+    "himachal_pradesh": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Kinnaur_Kailash.jpg/800px-Kinnaur_Kailash.jpg",
+    "goa": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/BeachFun.jpg/800px-BeachFun.jpg",
+    "odisha": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/800px-Konarka_Temple.jpg",
+    "madhya_pradesh": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/India-5749_-_Visvanatha_Temple_-_Flickr_-_archer10_%28Dennis%29.jpg/800px-India-5749_-_Visvanatha_Temple_-_Flickr_-_archer10_%28Dennis%29.jpg",
+    "assam": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Beauty_of_Kaziranga_National_Park.jpg/800px-Beauty_of_Kaziranga_National_Park.jpg",
+    "telangana": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Master_piece_of_ramappa_temple.jpg/800px-Master_piece_of_ramappa_temple.jpg",
+    "uttarakhand": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Auli%2C_India.jpg/800px-Auli%2C_India.jpg",
+    "bihar": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Mahabodhitemple.jpg/800px-Mahabodhitemple.jpg",
+    "andhra_pradesh": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Tirumala_090615.jpg/800px-Tirumala_090615.jpg",
+    "nagaland": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Kapamodzu.jpg/800px-Kapamodzu.jpg",
+    "meghalaya": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Dawki_River%2C_Meghalaya%2C_India.jpg/800px-Dawki_River%2C_Meghalaya%2C_India.jpg",
+    "sikkim": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Buddha_statue_at_Buddha_Park_of_Ravangla%2C_Sikkim%2C_India_%281%29.jpg/800px-Buddha_statue_at_Buddha_Park_of_Ravangla%2C_Sikkim%2C_India_%281%29.jpg",
+    "manipur": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_%28edit%29.jpg/800px-Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_%28edit%29.jpg",
+    "arunachal_pradesh": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/The_Tawang_Monastery.jpg/800px-The_Tawang_Monastery.jpg",
+    "mizoram": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Embossed_Figures_Kawtchhuah_Ropui_Vangchhia_Mapuia_Hnamte_%281%29.JPG/800px-Embossed_Figures_Kawtchhuah_Ropui_Vangchhia_Mapuia_Hnamte_%281%29.JPG",
+    "tripura": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Tripura_State_Museum_Agartala_Tripura_India.jpg/800px-Tripura_State_Museum_Agartala_Tripura_India.jpg",
+    "jharkhand": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Views_of_Shikharji_on_way_to_Anantnatha_Tonk_3.jpg/800px-Views_of_Shikharji_on_way_to_Anantnatha_Tonk_3.jpg",
+    "chhattisgarh": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Bhoramdeo_Temple%2C_Kawardha.jpg/800px-Bhoramdeo_Temple%2C_Kawardha.jpg",
+    "haryana": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Cyber_City_View.jpg/800px-Cyber_City_View.jpg"
+  },
+  "monuments": {
+    "taj_mahal": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/800px-Taj_Mahal_%28Edited%29.jpeg",
+    "agra_fort": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Agra_03-2016_10_Agra_Fort.jpg/800px-Agra_03-2016_10_Agra_Fort.jpg",
+    "varanasi_ghats": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Dasaswamedh_ghat-varanasi_india-andres_larin.jpg/800px-Dasaswamedh_ghat-varanasi_india-andres_larin.jpg",
+    "ajanta_caves": "https://s7ap1.scene7.com/is/image/incredibleindia/ajanta-caves-chhatrapati-sambhaji-nagar-maharashtra-attr-hero-1?qlt=82&ts=1727010611256",
+    "ellora_caves": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Kailash_Temple_Ellora.jpg/800px-Kailash_Temple_Ellora.jpg",
+    "meenakshi_temple": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg/800px-An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg",
+    "mysore_palace": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/800px-Mysore_Palace_Morning.jpg",
+    "golden_temple": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/The_Golden_Temple_of_Amrithsar_7.jpg/800px-The_Golden_Temple_of_Amrithsar_7.jpg",
+    "victoria_memorial": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Victoria_Memorial_situated_in_Kolkata.jpg/800px-Victoria_Memorial_situated_in_Kolkata.jpg",
+    "charminar": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Charminar_Hyderabad_1.jpg/800px-Charminar_Hyderabad_1.jpg",
+    "konark_sun_temple": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/800px-Konarka_Temple.jpg",
+    "khajuraho": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/1_Khajuraho.jpg/800px-1_Khajuraho.jpg",
+    "hampi": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/800px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg",
+    "qutub_minar": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Qutb_Minar_2022.jpg/800px-Qutb_Minar_2022.jpg",
+    "red_fort": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Delhi_fort.jpg/800px-Delhi_fort.jpg",
+    "mahabodhi_temple": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Mahabodhitemple.jpg/800px-Mahabodhitemple.jpg",
+    "brihadeeswarar_temple": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg/800px-Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg",
+    "hawa_mahal": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/800px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+    "fatehpur_sikri": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg/800px-Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg",
+    "elephanta_caves": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Elephanta_Caves_Trimurti.jpg/800px-Elephanta_Caves_Trimurti.jpg",
+    "mehrangarh_fort": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Mehrangarh_Fort_sanhita.jpg/800px-Mehrangarh_Fort_sanhita.jpg",
+    "amber_fort": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg/800px-20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg",
+    "mahabalipuram": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/A_collage_of_Mamallapuram_town_Tamil_Nadu_India.jpg/800px-A_collage_of_Mamallapuram_town_Tamil_Nadu_India.jpg",
+    "somnath_temple": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Somanath_mandir_%28cropped%29.jpg/800px-Somanath_mandir_%28cropped%29.jpg",
+    "hadimba_temple": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Hidimba_Devi_Temple_-_North-east_View_-_Manali_2014-05-11_2648-2649.TIF/lossy-page1-330px-Hidimba_Devi_Temple_-_North-east_View_-_Manali_2014-05-11_2648-2649.TIF.jpg"
+  },
+  "foods": {
+    "vada_pav": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Vada_Pav-Indian_street_food.JPG/800px-Vada_Pav-Indian_street_food.JPG",
+    "misal_pav": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Kolhapuri_Misal_Pav.jpg/800px-Kolhapuri_Misal_Pav.jpg",
+    "kolhapuri_chicken": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Rogan_Josh_Kashmiri.jpg/800px-Rogan_Josh_Kashmiri.jpg",
+    "biryani": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/%22Hyderabadi_Dum_Biryani%22.jpg/800px-%22Hyderabadi_Dum_Biryani%22.jpg",
+    "hyderabadi_biryani": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Hyderabadi_Chicken_Biryani.jpg/800px-Hyderabadi_Chicken_Biryani.jpg",
+    "dosa": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Dosa_at_Sri_Ganesha_Restauran%2C_Bangkok_%2844570742744%29.jpg/800px-Dosa_at_Sri_Ganesha_Restauran%2C_Bangkok_%2844570742744%29.jpg",
+    "masala_dosa": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Rameshwaram_Cafe_Dosa.jpg/800px-Rameshwaram_Cafe_Dosa.jpg",
+    "idli_sambar": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Idli_Sambar.JPG/800px-Idli_Sambar.JPG",
+    "butter_chicken": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg/800px-Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg",
+    "dal_makhani": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Punjabi_style_Dal_Makhani.jpg/800px-Punjabi_style_Dal_Makhani.jpg",
+    "sarson_da_saag": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Saagroti.jpg/800px-Saagroti.jpg",
+    "rogan_josh": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Rogan_Josh_Kashmiri.jpg/800px-Rogan_Josh_Kashmiri.jpg",
+    "modak": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Ukadiche_Modak_%28Rice%29.jpg/800px-Ukadiche_Modak_%28Rice%29.jpg",
+    "puran_poli": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Holige1.JPG/800px-Holige1.JPG",
+    "dhokla": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Dhokla_on_Gujrart.jpg/800px-Dhokla_on_Gujrart.jpg",
+    "thepla": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Thepla_main.jpg/800px-Thepla_main.jpg",
+    "rasogolla": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Rasgulla.jpg/800px-Rasgulla.jpg",
+    "sandesh": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Bengali_Sandesh_-_1.jpg/800px-Bengali_Sandesh_-_1.jpg",
+    "pongal": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Ven_pongal_with_sambar_and_chutney.jpg/800px-Ven_pongal_with_sambar_and_chutney.jpg",
+    "chettinad_chicken": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/ChickenChettinad.JPG/800px-ChickenChettinad.JPG",
+    "appam": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg/800px-Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg",
+    "fish_curry": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Alappuzha_Boat_Beauty_W.jpg/800px-Alappuzha_Boat_Beauty_W.jpg",
+    "litti_chokha": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Litti_Chokha_2.jpg/800px-Litti_Chokha_2.jpg",
+    "thukpa": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Thukpa%2C_Tibetan_noodle_in_Osaka%2C_Japan.jpg/800px-Thukpa%2C_Tibetan_noodle_in_Osaka%2C_Japan.jpg",
+    "momo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Momo_nepal.jpg/800px-Momo_nepal.jpg",
+    "puri_sabzi": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Fluffy_Poori_%28cropped%29.JPG/800px-Fluffy_Poori_%28cropped%29.JPG",
+    "chole_bhature": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Chole_Bhature_from_Nagpur.JPG/800px-Chole_Bhature_from_Nagpur.JPG",
+    "dal_baati_churma": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/DalBati.jpg/800px-DalBati.jpg",
+    "laal_maas": "https://upload.wikimedia.org/wikipedia/commons/9/97/Laal-Maans.jpg",
+    "pyaaz_kachori": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Rajasthani_Raj_Kachori.jpg/800px-Rajasthani_Raj_Kachori.jpg",
+    "kerala_sadhya": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Sadhya_DSW.jpg/800px-Sadhya_DSW.jpg",
+    "fish_molee": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg/800px-Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg",
+    "puttu_kadala": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Puttu_%28Rice_Flour_steamed_cake%29.jpg/800px-Puttu_%28Rice_Flour_steamed_cake%29.jpg",
+    "hilsa_mustard": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/BHilsa123.jpg/800px-BHilsa123.jpg",
+    "mishti_doi": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Mishti_Doi.jpg/800px-Mishti_Doi.jpg",
+    "lucknowi_biryani": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Hyderabadi_Chicken_Biryani.jpg/800px-Hyderabadi_Chicken_Biryani.jpg",
+    "tunday_kebab": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Tunday_Kebabs.jpg/800px-Tunday_Kebabs.jpg",
+    "amritsari_kulcha": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Chole_Kulcha_Meal_-_Order_Food_Online_in_Mumbai_%2831013272937%29.jpg/800px-Chole_Kulcha_Meal_-_Order_Food_Online_in_Mumbai_%2831013272937%29.jpg",
+    "bisi_bele_bath": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Bisi_Bele_Bath_%28Bisibelebath%29.JPG/800px-Bisi_Bele_Bath_%28Bisibelebath%29.JPG",
+    "duck_banana_flower": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg/800px-Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg",
+    "dalma": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Traditional_Odial_Lunch_Thali.jpg/800px-Traditional_Odial_Lunch_Thali.jpg",
+    "poha_jalebi": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Basavanagudi_Kadalekai_Parishe_%282025%29_Bangalore_%2886%29.jpg/800px-Basavanagudi_Kadalekai_Parishe_%282025%29_Bangalore_%2886%29.jpg",
+    "smoked_pork_axone": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Rogan_Josh_Kashmiri.jpg/800px-Rogan_Josh_Kashmiri.jpg"
+  },
+  "festivals": {
+    "ganesh_chaturthi": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Khairathabad_Vinayakudu_2021.jpg/800px-Khairathabad_Vinayakudu_2021.jpg",
+    "gudi_padwa": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra.jpg/800px-A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra.jpg",
+    "durga_puja": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg/800px-%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg",
+    "diwali": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/The_Rangoli_of_Lights.jpg/800px-The_Rangoli_of_Lights.jpg",
+    "holi": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Shardiya_Navratri_Festival_in_Pune_2020.jpg/800px-Shardiya_Navratri_Festival_in_Pune_2020.jpg",
+    "navratri": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Shardiya_Navratri_Festival_in_Pune_2020.jpg/800px-Shardiya_Navratri_Festival_in_Pune_2020.jpg",
+    "onam": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Onapookkalam.jpg/800px-Onapookkalam.jpg",
+    "pongal": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Pongal_fest.jpg/800px-Pongal_fest.jpg",
+    "baisakhi": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Lohri_bonfire.png/800px-Lohri_bonfire.png",
+    "rath_yatra": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Rath_Yatra_Puri_07-11027.jpg/800px-Rath_Yatra_Puri_07-11027.jpg",
+    "hornbill_festival": "https://upload.wikimedia.org/wikipedia/en/5/57/HornbillFest2014logo.png",
+    "pushkar_fair": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/%28A%29_Camel_Pushkar_fair.jpg/800px-%28A%29_Camel_Pushkar_fair.jpg",
+    "kumbh_mela": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Third_Shahi_Snan_in_Hari_Ki_Pauri.jpg/800px-Third_Shahi_Snan_in_Hari_Ki_Pauri.jpg",
+    "bihu": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Bihu-Dance-assam.jpg/800px-Bihu-Dance-assam.jpg",
+    "losar": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Gumpa.jpg/800px-Gumpa.jpg",
+    "ugadi": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/A_Happy_Ugadi_puja_tray_Telugu_Hindu_New_Year_Vaisakhi.jpg/800px-A_Happy_Ugadi_puja_tray_Telugu_Hindu_New_Year_Vaisakhi.jpg",
+    "vishu": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Vishu_Kani_foods.jpg/800px-Vishu_Kani_foods.jpg",
+    "puri_rath_yatra": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Shri_Jagannath_temple.jpg/800px-Shri_Jagannath_temple.jpg",
+    "lohri": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Lohri_bonfire.png/800px-Lohri_bonfire.png",
+    "makar_sankranti": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Photo_of_makar_sankranti_devootees.jpg/800px-Photo_of_makar_sankranti_devootees.jpg",
+    "thrissur_pooram": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Kudamatom_at_thrissur_pooram_2013_7618.JPG/800px-Kudamatom_at_thrissur_pooram_2013_7618.JPG",
+    "lavani_festival": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Lavani_1.jpg/800px-Lavani_1.jpg",
+    "desert_festival": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Jaisalmer_forteresse.jpg/800px-Jaisalmer_forteresse.jpg",
+    "teej": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Teej.jpg/800px-Teej.jpg",
+    "chithirai_festival": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Mariage_of_Shiva_and_Parvati_%28Meenakshi%29_witnessed_by_Vishnu%2C_Meenakshi_Temple%2C_Madurai_%282%29_%2836857653813%29.jpg/800px-Mariage_of_Shiva_and_Parvati_%28Meenakshi%29_witnessed_by_Vishnu%2C_Meenakshi_Temple%2C_Madurai_%282%29_%2836857653813%29.jpg",
+    "navratri_garba": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Garba_%28dance%29.jpg/800px-Garba_%28dance%29.jpg",
+    "rann_utsav": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Prag_Mahal_Back_side_view%2C_Bhuj%2C_Gujarat%2C_India.jpg/800px-Prag_Mahal_Back_side_view%2C_Bhuj%2C_Gujarat%2C_India.jpg",
+    "poila_boishakh": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Mangal_Shobhajatra_in_Dhaka.jpg/800px-Mangal_Shobhajatra_in_Dhaka.jpg",
+    "dev_deepawali": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Kartiki_Punam.JPG/800px-Kartiki_Punam.JPG",
+    "mysore_dasara": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Mysore_Palace_Dussera_%2829633564994%29.jpg/800px-Mysore_Palace_Dussera_%2829633564994%29.jpg",
+    "bathukamma": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/%E0%B0%AC%E0%B0%A4%E0%B1%81%E0%B0%95%E0%B0%AE%E0%B1%8D%E0%B0%AE.jpg/800px-%E0%B0%AC%E0%B0%A4%E0%B1%81%E0%B0%95%E0%B0%AE%E0%B1%8D%E0%B0%AE.jpg",
+    "khajuraho_dance": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Shinjini_kathak_dance_indian_classical_khajuraho_festival.jpg/800px-Shinjini_kathak_dance_indian_classical_khajuraho_festival.jpg"
+  },
+  "tourist_places": {
+    "spiti_valley": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg/800px-Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg",
+    "kasol": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Kasol_mountain_view.jpg/800px-Kasol_mountain_view.jpg",
+    "coorg": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Tadiandamol_Valley%2C_Western_Ghats.jpg/800px-Tadiandamol_Valley%2C_Western_Ghats.jpg",
+    "andaman_islands": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Andaman_Islands.PNG/800px-Andaman_Islands.PNG",
+    "valley_of_flowers": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Valley_of_flowers_national_park%2C_Uttarakhand%2C_India_03_%28edit%29.jpg/800px-Valley_of_flowers_national_park%2C_Uttarakhand%2C_India_03_%28edit%29.jpg",
+    "rann_of_kutch": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Rann_of_Kutch_-_White_Desert.jpg/800px-Rann_of_Kutch_-_White_Desert.jpg",
+    "kaziranga": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Beauty_of_Kaziranga_National_Park.jpg/800px-Beauty_of_Kaziranga_National_Park.jpg",
+    "hampi": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/800px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg",
+    "darjeeling": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/DarjeelingTrainFruitshop_%282%29.jpg/800px-DarjeelingTrainFruitshop_%282%29.jpg",
+    "munnar": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Munnar_Overview.jpg/800px-Munnar_Overview.jpg",
+    "jaisalmer": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Jaisalmer_Fort.jpg/800px-Jaisalmer_Fort.jpg",
+    "leh_ladakh": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Leh_City_seen_from_Shanti_Stupa.JPG/800px-Leh_City_seen_from_Shanti_Stupa.JPG",
+    "rishikesh": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Trayambakeshwar_Temple_VK.jpg/800px-Trayambakeshwar_Temple_VK.jpg",
+    "alleppey_backwaters": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Alappuzha_Boat_Beauty_W.jpg/800px-Alappuzha_Boat_Beauty_W.jpg",
+    "ranthambore": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ranthambore_National_Park.JPG/800px-Ranthambore_National_Park.JPG",
+    "gurudongmar_lake": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Gurudongmar_Lake_Sikkim%2C_India_%28edit%29.jpg/800px-Gurudongmar_Lake_Sikkim%2C_India_%28edit%29.jpg",
+    "living_root_bridges": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Living_root_bridges%2C_Nongriat_village%2C_Meghalaya2.jpg/800px-Living_root_bridges%2C_Nongriat_village%2C_Meghalaya2.jpg",
+    "kanha_tiger_reserve": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Tiger_Kanha_National_Park.jpg/800px-Tiger_Kanha_National_Park.jpg",
+    "chilika_lake": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Birds_eyeview_of_Chilika_Lake.jpg/800px-Birds_eyeview_of_Chilika_Lake.jpg",
+    "dudhsagar_falls": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Doodhsagar_Fall.jpg/800px-Doodhsagar_Fall.jpg"
+  },
+  "vr_media": {
+    "taj_mahal": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1280px-Taj_Mahal_%28Edited%29.jpeg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Taj_Mahal_Evening.jpg/1280px-Taj_Mahal_Evening.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Taj-Mahal.jpg/1280px-Taj-Mahal.jpg"
+      ],
+      "youtube": "pzMXFLp1CjE"
+    },
+    "red_fort": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Delhi_fort.jpg/1280px-Delhi_fort.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Red_Fort_Delhi.jpg/1280px-Red_Fort_Delhi.jpg"
+      ],
+      "youtube": "VxVPALGUwrg"
+    },
+    "qutub_minar": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Qutb_Minar_2022.jpg/1280px-Qutb_Minar_2022.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Qutab_Minar%2C_Delhi.jpg/1280px-Qutab_Minar%2C_Delhi.jpg"
+      ],
+      "youtube": "Zq8E5YUMhJI"
+    },
+    "golden_temple": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/The_Golden_Temple_of_Amrithsar_7.jpg/1280px-The_Golden_Temple_of_Amrithsar_7.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Golden_temple_at_night_hamansutra.jpg/1280px-Golden_temple_at_night_hamansutra.jpg"
+      ],
+      "youtube": "VVPMxJPvLOg"
+    },
+    "mysore_palace": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/1280px-Mysore_Palace_Morning.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Mysore_palace_illuminated.jpg/1280px-Mysore_palace_illuminated.jpg"
+      ],
+      "youtube": "GYLyMjf4UZ8"
+    },
+    "hampi": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/1280px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Hampi_Elephant_Stables.jpg/1280px-Hampi_Elephant_Stables.jpg"
+      ],
+      "youtube": "W5vUyT7BmNQ"
+    },
+    "ajanta_caves": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/AJANTA_CAVES_-_C.SHELARE_%282%29.jpg/330px-AJANTA_CAVES_-_C.SHELARE_%282%29.jpg",
+        "https://realitytoursandtravel.com/wp-content/uploads/2025/12/unnamed.jpg"
+      ],
+      "youtube": "https://youtu.be/kgu6vcNLEC0?si=EAz_NYeLU4isrKRC"
+    },
+    "khajuraho": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/1_Khajuraho.jpg/1280px-1_Khajuraho.jpg"
+      ],
+      "youtube": "Nfe8Jg5j9eY"
+    },
+    "meenakshi_temple": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg/1280px-An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg"
+      ],
+      "youtube": "HzNMet4DGUM"
+    },
+    "victoria_memorial": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Victoria_Memorial_situated_in_Kolkata.jpg/1280px-Victoria_Memorial_situated_in_Kolkata.jpg"
+      ],
+      "youtube": "PGZL_kRt7Nc"
+    },
+    "hawa_mahal": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/800px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg"
+      ],
+      "youtube": "ceFgHgAMCN8"
+    },
+    "agra_fort": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Agra_03-2016_10_Agra_Fort.jpg/1280px-Agra_03-2016_10_Agra_Fort.jpg"
+      ],
+      "youtube": "aQm6HioAkok"
+    },
+    "amber_fort": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg/1280px-20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg"
+      ],
+      "youtube": "Xp2YXBG2Knw"
+    },
+    "mehrangarh_fort": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Mehrangarh_Fort_sanhita.jpg/1280px-Mehrangarh_Fort_sanhita.jpg"
+      ],
+      "youtube": "nTFP5zrGFl8"
+    },
+    "konark_sun_temple": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/1280px-Konarka_Temple.jpg"
+      ],
+      "youtube": "JHRb4Wy-4ms"
+    },
+    "charminar": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Charminar_Hyderabad_1.jpg/1280px-Charminar_Hyderabad_1.jpg"
+      ],
+      "youtube": "Cg2SuoMeRBk"
+    },
+    "fatehpur_sikri": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg/1280px-Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg"
+      ],
+      "youtube": "EBNDMGNxbTs"
+    },
+    "mahabodhi_temple": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Mahabodhitemple.jpg/1280px-Mahabodhitemple.jpg"
+      ],
+      "youtube": "TEdnzNqHGMY"
+    },
+    "varanasi_ghats": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Dasaswamedh_ghat-varanasi_india-andres_larin.jpg/1280px-Dasaswamedh_ghat-varanasi_india-andres_larin.jpg"
+      ],
+      "youtube": "WrF-VN_YWOA"
+    },
+    "ellora_caves": {
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Ajanta_%2863%29.jpg/1280px-Ajanta_%2863%29.jpg"
+      ],
+      "youtube": "WlmIiJ8HVU4"
+    }
+  }
+}

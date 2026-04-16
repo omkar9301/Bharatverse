@@ -100,7 +100,7 @@ def init_db():
     """)
     conn.commit()
     conn.close()
-    print("   ✓   users.db initialised")
+    print("   OK  users.db initialised")
 
 
 # ── Password utils ────────────────────────────────────────────────
